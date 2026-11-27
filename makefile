@@ -15,7 +15,7 @@ EXEFS_SRC := exefs_src
 
 APP_TITLE := Postal
 APP_DESCRIPTION := Postal
-APP_AUTHOR := MVG
+APP_AUTHOR := SkibbleBip
 APP_VERSION := 1.0.0
 ICON := res/postal.jpg
 
@@ -25,8 +25,15 @@ $(error "Please set DEVKITPRO in your environment. export DEVKITPRO=<path to>/de
 endif
 
 TOPDIR ?= $(CURDIR)
+
+
+CC := $(DEVKITPRO)/devkitPPC/bin/powerpc-eabi-gcc
+CXX := $(DEVKITPRO)/devkitPPC/bin/powerpc-eabi-g++
+LD := $(DEVKITPRO)/devkitPPC/bin/powerpc-eabi-g++
+
+LINKER := $(LD)
  
-include $(DEVKITPRO)/libnx/switch_rules
+# include $(DEVKITPRO)/libogc/share/rvl.specs
 
 export BUILD_EXEFS_SRC := $(TOPDIR)/$(EXEFS_SRC)
 
@@ -36,9 +43,28 @@ endif
 
 
 OUTPUT := postal
-LINKER := aarch64-none-elf-g++ 
-LIBS := -specs=$(DEVKITPRO)/libnx/switch.specs -g -march=armv8-a -mtune=cortex-a57 -mtp=soft -fPIE -L$(DEVKITPRO)/libnx/lib -L$(DEVKITPRO)/portlibs/switch/lib -lSDL2 -lnx
-CFLAGS += -march=armv8-a -mtune=cortex-a57 -mtp=soft -fPIE
+LINKER := $(DEVKITPRO)/devkitPPC/bin/powerpc-eabi-g++
+#LIBS := -specs=$(DEVKITPRO)/libnx/switch.specs -g -march=armv8-a -mtune=cortex-a57 -mtp=soft -fPIE -L$(DEVKITPRO)/libnx/lib -L$(DEVKITPRO)/portlibs/switch/lib -lSDL2 -lnx
+LIBS := -specs=$(DEVKITPRO)/libogc/share/rvl.specs \
+        -L$(DEVKITPRO)/portlibs/wii/lib \
+        -L$(DEVKITPRO)/libogc/lib/wii \
+        -Wl,--start-group \
+        -lSDL2 \
+        -laesnd \
+        -lwiiuse \
+        -lwiikeyboard \
+        -lbte \
+        -logc \
+        -Wl,--end-group \
+        -lm
+
+# CFLAGS += -march=armv8-a -mtune=cortex-a57 -mtp=soft -fPIE
+CFLAGS += -DGEKKO -D__WII__ \
+           #-mrvl \
+          -mcpu=750 \
+          # -meabi \
+          -mhard-float \
+          -O2
 CLIENTEXE := $(BINDIR)/$(OUTPUT).elf
  
  
@@ -399,36 +425,19 @@ clean:
 #---------------------------------------------------------------------------------
 # main targets
 #---------------------------------------------------------------------------------
-all	:	$(BINDIR)/$(OUTPUT).pfs0 $(BINDIR)/$(OUTPUT).nro
 
-$(BINDIR)/$(OUTPUT).pfs0	:	$(BINDIR)/$(OUTPUT).nso
+DOLFILE := $(BINDIR)/$(OUTPUT).dol
 
-$(BINDIR)/$(OUTPUT).nso	:	$(BINDIR)/$(OUTPUT).elf
+.PHONY: all debug
 
-ifeq ($(strip $(NO_NACP)),)
-$(BINDIR)/$(OUTPUT).nro	:	$(BINDIR)/$(OUTPUT).elf $(BINDIR)/$(OUTPUT).nacp
-else
-$(BINDIR)/$(OUTPUT).nro	:	$(BINDIR)/$(OUTPUT).elf
-endif
+all: $(DOLFILE)
 
-$(BINDIR)/$(OUTPUT).elf	:	$(OFILES)
+debug: $(DOLFILE)
 
-$(OFILES_SRC)	: $(HFILES_BIN)
-	
+$(DOLFILE): $(BINDIR)/$(OUTPUT).elf
+	$(DEVKITPRO)/tools/bin/elf2dol $< $@
 
-debug	:	$(BINDIR)/$(OUTPUT).pfs0 $(BINDIR)/$(OUTPUT).nro
+$(BINDIR)/$(OUTPUT).elf: $(OFILES)
 
-$(BINDIR)/$(OUTPUT).pfs0	:	$(BINDIR)/$(OUTPUT).nso
-
-$(BINDIR)/$(OUTPUT).nso	:	$(BINDIR)/$(OUTPUT).elf
-
-ifeq ($(strip $(NO_NACP)),)
-$(BINDIR)/$(OUTPUT).nro	:	$(BINDIR)/$(OUTPUT).elf $(BINDIR)/$(OUTPUT).nacp
-else
-$(BINDIR)/$(OUTPUT).nro	:	$(BINDIR)/$(OUTPUT).elf
-endif
-
-$(BINDIR)/$(OUTPUT).elf	:	$(OFILES)
-
-$(OFILES_SRC)	: $(HFILES_BIN)	
+$(OFILES_SRC): $(HFILES_BIN)
 # end of Makefile ...
