@@ -18,7 +18,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 //
 //	bdisp.cpp
-// 
+//
 // History:
 //		06/04/04 RCG	Started.
 //
@@ -70,14 +70,14 @@ static U8					au8MapRed[256];			// Map of red intensities to hardware
 														// values.  Initially an identity
 														// mapping.
 static U8					au8MapGreen[256];			// Map of green intensities to
-														// hardware values.  Initially an 
+														// hardware values.  Initially an
 														// identity mapping.
 static U8					au8MapBlue[256];			// Map of blue intensities to hardware
 														// values.  Initially an identity
 														// mapping.
 
 static int16_t				asPalEntryLocks[256];	// TRUE, if an indexed entry is locked.
-														// FALSE, if not.  Implemented as 
+														// FALSE, if not.  Implemented as
 														// shorts in case we ever do levels of
 														// locking.
 
@@ -98,12 +98,12 @@ extern bool mouse_grabbed;
 //////////////////////////////////////////////////////////////////////////////
 extern int16_t Clip(	// Returns non-zero if image entirely clipped out.
 	int16_t*	px,		// Rectangle to be clipped.
-	int16_t*	py, 
-	int16_t*	pw, 
+	int16_t*	py,
+	int16_t*	pw,
 	int16_t*	ph,
 	int16_t		sx,		// Bounding rectangle.
-	int16_t		sy, 
-	int16_t		sw, 
+	int16_t		sy,
+	int16_t		sw,
 	int16_t		sh)
 	{
 	if (*px < sx)
@@ -137,8 +137,8 @@ extern int16_t Clip(	// Returns non-zero if image entirely clipped out.
 		// Adjust height.
 		*ph -= ((*py + *ph) - sh);
 		}
-	
-	// Return 0 (success) if there's a width and a height left.	
+
+	// Return 0 (success) if there's a width and a height left.
 	return (int16_t)(*pw > 0 && *ph > 0 ? 0 : -1);
 	}
 
@@ -149,12 +149,12 @@ extern int16_t Clip(	// Returns non-zero if image entirely clipped out.
 //////////////////////////////////////////////////////////////////////////////
 extern int16_t ClipQuiet(	// Returns non-zero if image entirely clipped out.
 	int16_t*	px,			// Rectangle to be clipped.
-	int16_t*	py, 
-	int16_t*	pw, 
+	int16_t*	py,
+	int16_t*	pw,
 	int16_t*	ph,
 	int16_t		sx,			// Bounding rectangle.
-	int16_t		sy, 
-	int16_t		sw, 
+	int16_t		sy,
+	int16_t		sw,
 	int16_t		sh)
 	{
 	if (*px < sx)
@@ -184,8 +184,8 @@ extern int16_t ClipQuiet(	// Returns non-zero if image entirely clipped out.
 		// Adjust height.
 		*ph -= ((*py + *ph) - sh);
 		}
-	
-	// Return 0 (success) if there's a width and a height left.	
+
+	// Return 0 (success) if there's a width and a height left.
 	return (int16_t)(*pw > 0 && *ph > 0 ? 0 : -1);
 	}
 
@@ -197,12 +197,12 @@ extern int16_t ClipQuiet(	// Returns non-zero if image entirely clipped out.
 //////////////////////////////////////////////////////////////////////////////
 extern int16_t ClipQuiet(	// Returns non-zero if image entirely clipped out.
 	int32_t* px,				// Rectangle to be clipped.
-	int32_t* py, 
-	int32_t*	pw, 
+	int32_t* py,
+	int32_t*	pw,
 	int32_t*	ph,
 	int32_t	sx,			// Bounding rectangle.
-	int32_t	sy, 
-	int32_t	sw, 
+	int32_t	sy,
+	int32_t	sw,
 	int32_t	sh)
 	{
 	int16_t	sX	= (int16_t)(*px);
@@ -210,7 +210,7 @@ extern int16_t ClipQuiet(	// Returns non-zero if image entirely clipped out.
 	int16_t	sW	= (int16_t)(*pw);
 	int16_t	sH	= (int16_t)(*ph);
 
-	int16_t	sRes	= ClipQuiet(&sX, &sY, &sW, &sH, 
+	int16_t	sRes	= ClipQuiet(&sX, &sY, &sW, &sH,
 									(int16_t)sx, (int16_t)sy, (int16_t)sw, (int16_t)sh);
 
 	*px	= sX;
@@ -340,13 +340,13 @@ extern int16_t CompareModes(	// Returns as described above.
 //
 // Attempts to find a mode that is sWidth by sHeight or larger
 // with the given color depth.  An available mode that closest matches
-// the width and height is chosen, if successful.  If no mode is found, 
+// the width and height is chosen, if successful.  If no mode is found,
 // *psWidth, *psHeight.  If psPixelDoubling is not NULL and *psPixelDoubling
-// is TRUE, a mode may be returned that requires pixel doubling.  If a 
+// is TRUE, a mode may be returned that requires pixel doubling.  If a
 // mode requires pixel doubling, *psPixelDoubling will be TRUE on return;
 // otherwise, it will be FALSE.  Passing psPixelDoubling as NULL is
 // equivalent to passing *psPixelDoubling with FALSE.
-// Utilizes rspQueryVideoMode to find the mode.  Does not affect the current 
+// Utilizes rspQueryVideoMode to find the mode.  Does not affect the current
 // rspQueryVideoMode.
 // This function should not be a part of Blue.  It is always implementable
 // via rspQueryVideoMode.
@@ -412,9 +412,9 @@ extern int16_t rspSuggestVideoMode(		// Returns 0 if successfull, non-zero other
 			// If pixel doubling is allowed . . .
 			if (sScaling != FALSE)
 				{
-				// If the chosen mode is more than or equal to twice the 
-				// requested mode . . . 
-				if (sWidth * 2 <= sBestModeWidth 
+				// If the chosen mode is more than or equal to twice the
+				// requested mode . . .
+				if (sWidth * 2 <= sBestModeWidth
 					&& sHeight * 2 <= sBestModeHeight)
 					{
 					// Okay to pixel double.  Leave *psPixelDoubling as TRUE.
@@ -445,27 +445,27 @@ extern int16_t rspSuggestVideoMode(		// Returns 0 if successfull, non-zero other
 //////////////////////////////////////////////////////////////////////////////
 //
 // Puts parameters about the hardware video mode into your shorts.
-// You may call this function even when in "no mode" (e.g., before 
+// You may call this function even when in "no mode" (e.g., before
 // rspSetVideoMode is first called, after it fails, or after rspKillVideMode
 // is called).  This way you can get information on the user's current mode.
 // If in "no mode", psWidth, psHeight, and psPages will receive 0, if not NULL.
 //
 //////////////////////////////////////////////////////////////////////////////
 extern int16_t rspGetVideoMode(
-	int16_t*	psDeviceDepth,				// Hardware display color depth returned here 
+	int16_t*	psDeviceDepth,				// Hardware display color depth returned here
 												// (unless NULL).
-	int16_t*	psDeviceWidth,				// Hardware display width returned here 
+	int16_t*	psDeviceWidth,				// Hardware display width returned here
 												// (unless NULL).
-	int16_t*	psDeviceHeight,			// Hardware display height returned here 
+	int16_t*	psDeviceHeight,			// Hardware display height returned here
 												// (unless NULL).
 	int16_t*	psDevicePages,				// Hardware display back buffers returned here
 												// (unless NULL).
-	int16_t*	psWidth,						// Display area width returned here 
+	int16_t*	psWidth,						// Display area width returned here
 												// (unless NULL).
 	int16_t*	psHeight,					// Display area height returned here
 												// (unless NULL).
-	int16_t*	psPages/*= NULL*/,			// Number of pages (1 to n) returned here 
-												// (unless NULL).  More than 1 indicates a 
+	int16_t*	psPages/*= NULL*/,			// Number of pages (1 to n) returned here
+												// (unless NULL).  More than 1 indicates a
 												// page flipping scenario.
 	int16_t*	psPixelScaling/*= NULL*/)	// Pixel scaling in effect (1) or not (0)
 													// (unless NULL).
@@ -595,15 +595,15 @@ extern int16_t rspQueryVideoMode(			// Returns 0 for each valid mode, then non-z
 static SDL_Renderer *createRendererToggleVsync(SDL_Window *window, const int index, bool vsync)
 {
     SDL_Renderer *retval = NULL;
-	
-#ifdef SWITCH	
+
+#ifdef SWITCH
 	retval = SDL_CreateRenderer(window, index, SDL_RENDERER_SOFTWARE);
 #else
     if (vsync)
         retval = SDL_CreateRenderer(window, index, SDL_RENDERER_PRESENTVSYNC);
     if (!retval)
         retval = SDL_CreateRenderer(window, index, 0);
-#endif		
+#endif
     return retval;
 }
 
@@ -636,7 +636,7 @@ static SDL_Renderer *createRendererByName(SDL_Window *window, const char *name)
 // display areas; instead, the previous buffer is destroyed and a new buffer
 // is created to take it's place.
 // If pixel doubling is allowed (with rspAllowPixelDoubling) and the requested
-// display area is less than or equal to half the requested hardware resolution, 
+// display area is less than or equal to half the requested hardware resolution,
 // pixel doubling will be activated.
 // If this function fails, you will be in no mode; meaning you may not access
 // the display (i.e., call display/palette functions) even if you were in a mode
@@ -797,10 +797,10 @@ extern void rspKillVideoMode(void)
 //////////////////////////////////////////////////////////////////////////////
 //
 // Frees the memory (and, perhaps, structure(s)) associated with the memory
-// stored in system RAM that is allocate rspSetVideoMode.  If you are not 
-// using the system buffer (i.e., you are not calling rspLockVideoBuffer), 
-// you can call this to free up some additional memory.  Calls to 
-// rspLockVideoBuffer will fail after a call to this function without a 
+// stored in system RAM that is allocate rspSetVideoMode.  If you are not
+// using the system buffer (i.e., you are not calling rspLockVideoBuffer),
+// you can call this to free up some additional memory.  Calls to
+// rspLockVideoBuffer will fail after a call to this function without a
 // subsequent call to rspSetVideoMode.
 //
 //////////////////////////////////////////////////////////////////////////////
@@ -840,7 +840,12 @@ extern void rspPresentFrame(void)
     for (int y = 0; y < FramebufferHeight; y++)
     {
         for (int x = 0; x < FramebufferWidth; x++, src++, dst++)
+#ifdef GEKKO
+// wii is big-endian, which messes up the byte order for the RGB
+            *dst = __builtin_bswap32(apeApp[*src].argb);
+#else
             *dst = apeApp[*src].argb;
+#endif // GEKKO
         }
 
     SDL_UpdateTexture(sdlTexture, NULL, TexturePointer, FramebufferWidth * 4);
@@ -925,7 +930,7 @@ extern void rspUnlockVideoPage(void)	// Returns nothing.
 // See function comment in appropriate CPP (BGDisp/BXDisp).
 //
 ///////////////////////////////////////////////////////////////////////////////
-extern int16_t rspLockVideoFlipPage(	// Returns 0 if flip screen memory could be 
+extern int16_t rspLockVideoFlipPage(	// Returns 0 if flip screen memory could be
 											// locked.  Returns non-zero otherwise.
 	void**	ppvMemory,				// Pointer to flip screen memory returned here.
 											// NULL returned on failure.
@@ -1127,13 +1132,13 @@ extern void rspUpdatePalette(void)
     }
 ///////////////////////////////////////////////////////////////////////////////
 //
-// Set entries in the color map used to tweak values set via 
+// Set entries in the color map used to tweak values set via
 // rspSetPaletteEntries().  Those colors' values will be used as indices
 // into this map when rspUpdatePalette() is called.  The resulting values
 // will be updated to the hardware.
-// rspGetPaletteEntries/Entry() will still return the original values set 
+// rspGetPaletteEntries/Entry() will still return the original values set
 // (not mapped values).
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 extern void rspSetPaletteMaps(
 	int16_t sStartIndex,			// Map entry to start copying to (has no effect on source!)
@@ -1162,13 +1167,13 @@ extern void rspSetPaletteMaps(
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-// Get entries in the color map used to tweak values set via 
+// Get entries in the color map used to tweak values set via
 // rspSetPaletteEntries().  Those colors' values will be used as indices
 // into this map when rspUpdatePalette() is called.  The resulting values
 // will be updated to the hardware.
-// rspGetPaletteEntries/Entry() will still return the original values set 
+// rspGetPaletteEntries/Entry() will still return the original values set
 // (not mapped values).
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 extern void rspGetPaletteMaps(
 	int16_t sStartIndex,			// Map entry to start copying from (has no effect on dest!)
