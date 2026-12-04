@@ -18,7 +18,7 @@
 //////////////////////////////////////////////////////////////////////////////
 //
 // IFF.H
-// 
+//
 // History:
 //		08/14/96 JMI	Started.
 //
@@ -61,7 +61,7 @@
 // paths to a header file.  In this case we generally go off of our
 // RSPiX root directory.  System.h MUST be included before this macro
 // is evaluated.  System.h is the header that, based on the current
-// platform (or more so in this case on the compiler), defines 
+// platform (or more so in this case on the compiler), defines
 // PATHS_IN_INCLUDES.  Blue.h includes system.h so you can include that
 // instead.
 #ifdef PATHS_IN_INCLUDES
@@ -118,7 +118,7 @@ class RIff : public RFile
 		////////////////////////////////////////////////////////////////////////
 		// General.
 		////////////////////////////////////////////////////////////////////////
-		
+
 		// Closes the file.  We hook this from CNFile to avoid chunks being
 		// left open.
 		// Returns 0 on success.
@@ -160,13 +160,17 @@ class RIff : public RFile
 			{ return m_chunk.ulSize; }
 
 		// Get the file position of the next to the specified chunk.
-		int32_t	GetNextChunkPos(		// Returns the position of the next to the 
+		int32_t	GetNextChunkPos(		// Returns the position of the next to the
 											// chunk specified below.
 			CHUNK* pchunk)				// Chunk to evaluate.
 			{
 			// The freshly initialized chunk is a special case . . .
 			if (pchunk->lSizePos == 0)
-				return Tell();
+                                return Tell();
+				//return 0;
+				// this was a bug in the original code
+				/// @todo see if we want to return 0 or Tell(), because of what the code
+				/// comments say
 			else
 				return pchunk->lSizePos							// File position of size.
 						+ sizeof(pchunk->ulSize)				// Size of size field.
@@ -185,41 +189,41 @@ class RIff : public RFile
 		// For example, ".WAVE.fmt " or "fmt ".
 		// Things to note:
 		// 1) Relative paths are searched starting at the current level (i.e., the
-		// current chunk is NOT descended into before searching) and the first 
+		// current chunk is NOT descended into before searching) and the first
 		// chunk checked is the one FOLLOWING the current.
 		// 2) Any path ending in "." is descended into.
-		// Examples: ".WAVE." puts you inside the "WAVE" FORM.  ".WAVE" 
-		// puts you at the "WAVE" FORM.  The path "." puts you above the "RIFF" 
+		// Examples: ".WAVE." puts you inside the "WAVE" FORM.  ".WAVE"
+		// puts you at the "WAVE" FORM.  The path "." puts you above the "RIFF"
 		// or "AIFF" chunk.
 		int16_t Find(char* pszPath);	// Returns 0 on success.
 
-		// Move from current chunk to the next chunk at this level.  This must 
+		// Move from current chunk to the next chunk at this level.  This must
 		// be called before calling Get* functions after an Open.  You
-		// must call this before calling Descend.  You must descend into chunks 
+		// must call this before calling Descend.  You must descend into chunks
 		// that contain multiple sub chunks if you want to use Next to traverse
 		// them.
-		int16_t Next(void);			// Returns 0 if successful, 1 if no more chunks, 
+		int16_t Next(void);			// Returns 0 if successful, 1 if no more chunks,
 										// negative on error.
-		
+
 		// Descend into current chunk.  This must be called for the top-level
 		// chunk in the file in order to parse the sub chunks.  It can be called
 		// for any chunk that contains sub chunks.
 		// After calling Descend, there is no current chunk until Next is called.
 		int16_t Descend(void);		// Returns 0 if successful, 1 if no subchunks,
-										// negative on error.                           
+										// negative on error.
 
 		// Ascend out of a chunk previously Descend'ed into.  LIFO ordering, of
 		// course.  You must call Next after calling Ascend before any values
 		// are valid.
 		int16_t Ascend(void);		// Returns 0 if successful, 1 if no more chunks,
-										// negative on error.                           
+										// negative on error.
 
 		////////////////////////////////////////////////////////////////////////
 		// Writing.
 		////////////////////////////////////////////////////////////////////////
-		
-		// Creates a chunk header of type fccChunk with room for a 32 bit size 
-		// field to later be filled in by EndChunk.  If fccForm is not 0, a new 
+
+		// Creates a chunk header of type fccChunk with room for a 32 bit size
+		// field to later be filled in by EndChunk.  If fccForm is not 0, a new
 		// form is created.
 		// Returns 0 on success.
 		int16_t CreateChunk(FCC fccChunk, FCC fccForm = 0);
@@ -236,7 +240,7 @@ class RIff : public RFile
 		// Platform independent.  Open IFF files as ENDIAN_BIG.
 		static uint32_t IffStr2FCC(char* pszFCC)
 			{ return (pszFCC[0] << 24) | (pszFCC[1] << 16) | (pszFCC[2] << 8) | (pszFCC[3]); }
-			
+
 		// Create FCC code for an RIFF file based on a 4-characater string
 		// Platform independent.  Open RIFF files as ENDIAN_LITTLE.
 		static uint32_t RiffStr2FCC(char* pszFCC)
@@ -246,26 +250,26 @@ class RIff : public RFile
 		// Platform independent.  Open IFF files as ENDIAN_BIG.
 		static void IffFCC2Str(	uint32_t ulFCC,	// FCC to convert.
 										char* pszFCC)	// String of at least 5 bytes.
-			{	
+			{
 			pszFCC[0]	= (char)(ulFCC >> 24);
 			pszFCC[1]	= (char)(ulFCC >> 16);
 			pszFCC[2]	= (char)(ulFCC >> 8);
-			pszFCC[3]	= (char)(ulFCC);	
+			pszFCC[3]	= (char)(ulFCC);
 			pszFCC[4]	= '\0';
 			}
-		
+
 		// Create 4-character string for an RIFF file based on FCC.
 		// Platform independent.  Open RIFF files as ENDIAN_LITTLE.
-		static void RiffFCC2Str(uint32_t ulFCC,	// FCC to convert.            
+		static void RiffFCC2Str(uint32_t ulFCC,	// FCC to convert.
 										char* pszFCC)	// String of at least 5 bytes.
-			{	
+			{
 			pszFCC[3]	= (char)(ulFCC >> 24);
 			pszFCC[2]	= (char)(ulFCC >> 16);
 			pszFCC[1]	= (char)(ulFCC >> 8);
-			pszFCC[0]	= (char)(ulFCC);	
+			pszFCC[0]	= (char)(ulFCC);
 			pszFCC[4]	= '\0';
 			}
-		
+
 
 //////////////////////////////////////////////////////////////////////////////
 
@@ -274,11 +278,11 @@ class RIff : public RFile
 //////////////////////////////////////////////////////////////////////////////
 
 	protected:	// Internal functions.
-		// Seek to non-relative position lPos but check current position first 
+		// Seek to non-relative position lPos but check current position first
 		// and do a relative seek (SEEK_CUR).  This should be better for reading
 		// from CD.  Won't seek if the distance is 0.
 		// Returns 0 on success.
-		int16_t RelSeek(int32_t lPos);		
+		int16_t RelSeek(int32_t lPos);
 
 		// Initialize members.
 		void Init(void);
@@ -288,7 +292,7 @@ class RIff : public RFile
 
 		// Determine if fcc is a FORM type.
 		int16_t IsForm(	// Returns TRUE if fcc is a form; FALSE otherwise.
-			FCC fcc);			
+			FCC fcc);
 
 //////////////////////////////////////////////////////////////////////////////
 
@@ -299,10 +303,10 @@ class RIff : public RFile
 		RStack <PCHUNK>	m_stack;
 		CHUNK					m_chunk;
 
-		static FCC			ms_afccIffForms[MAX_FORMS];	// Chunk FCC recognized 
+		static FCC			ms_afccIffForms[MAX_FORMS];	// Chunk FCC recognized
 																		// as being FORMs in IFF
 																		// files.
-		static FCC			ms_afccRiffForms[MAX_FORMS];	// Chunk FCC recognized 
+		static FCC			ms_afccRiffForms[MAX_FORMS];	// Chunk FCC recognized
 																		// as being FORMs in RIFF
 																		// files.
 

@@ -18,7 +18,7 @@
 //////////////////////////////////////////////////////////////////////////////
 //
 // File.CPP
-// 
+//
 // History:
 //		07/29/95 JMI	Started.
 //
@@ -32,7 +32,7 @@
 //		09/19/95	JMI	Altered ASSERT in Close to work with memory files.
 //
 //		09/22/95	JMI	Added Open and Close hooks.
-//		
+//
 //		10/04/95	JMI	Added automagic reopen ability.
 //
 //		10/14/96 MJR	Removed <SMRTHEAP.HPP> since it will be taken care of
@@ -59,7 +59,7 @@
 //							that was listed in comment before each swap algorithm.
 //
 //		10/25/96	JMI	Now reads and writes PIXEL24 which is a 24 bit type
-//							defined in <Sys>System.h.  It can vary in order on big 
+//							defined in <Sys>System.h.  It can vary in order on big
 //							and little endian systems, but it may, in some cases,
 //							not vary.  I'm just not sure.  For now, this module
 //							byte swaps if the file's endianness varies from the
@@ -97,7 +97,7 @@
 //							ful for descended classes such as RIff (so they can sub-
 //							class an existing RFile).
 //
-//		05/30/97	JMI	Added FILE_VERBOSE.  Which, when defined, 
+//		05/30/97	JMI	Added FILE_VERBOSE.  Which, when defined,
 //							causes the resmgr to output TRACEs when a file
 //							is not found.  Although we all love this feature
 //							for debugging purposes, it gets bad when we're
@@ -107,7 +107,7 @@
 //							16k, but commented it out pending further testing to
 //							determine whether it's a good idea.
 //
-//		08/23/97	JMI	Now will call the criticallback for disk files every 
+//		08/23/97	JMI	Now will call the criticallback for disk files every
 //							MAX_CALLBACK_GRANULARITY_BYTES bytes at a maximum to
 //							ensure a certain amount of callback granularity.
 //
@@ -354,12 +354,26 @@ extern const char *FindCorrectFile(const char *_pszName, const char *pszMode)
     char *pszName = (char *) alloca(strlen(_pszName) + 1);
     strcpy(pszName, _pszName);
 
+#if defined(GEKKO)
+    // The original INI and resource paths sometimes use Windows separators.
+    // libfat/newlib paths should use forward slashes.
+    for (char *p = pszName; *p; ++p)
+        if (*p == '\\')
+            *p = '/';
+#endif
+
     static bool initialized = false;
     static bool nohomedir = false;
     static char prefpath[PATH_MAX];
     if (!initialized)
     {
         TRACE("FindCorrectFile initializing...\n");
+        #if defined(GEKKO)
+        // Wii game data and writable preferences live beside boot.dol on SD.
+        // The current working directory is set by PostalInitFilesystem().
+        nohomedir = true;
+        strcpy(prefpath, "./");
+        #else
         if (rspCommandLine("nohomedir"))
         {
             TRACE("--nohomedir is on the command line.\n");
@@ -449,6 +463,7 @@ extern const char *FindCorrectFile(const char *_pszName, const char *pszMode)
 
             TRACE("prefpath is \"%s\"\n", prefpath);
         }
+        #endif // GEKKO
         initialized = true;
     }
 
@@ -524,7 +539,7 @@ extern const char *FindCorrectFile(const char *_pszName, const char *pszMode)
             locateCorrectCase(finalname);
         }
     }
-	
+
 	TRACE("finalname is \"%s\"\n", finalname);
 
     return finalname;
@@ -557,7 +572,7 @@ int16_t RFile::Open(		// Returns 0 on success.
 		ASSERT( (flags & (Ascii | Binary)) != 0);
 
 		m_flags	= flags;
-		
+
 		// If hook defined . . .
 		if (ms_hOpen != NULL)
 			{
@@ -565,9 +580,9 @@ int16_t RFile::Open(		// Returns 0 on success.
 			if (m_sOpenSem == 0)
 				{
 				m_sOpenSem++;
-				
+
 				sOpen = (*ms_hOpen)(this, pszFileName, pszFlags, endian, ms_lOpenUser);
-				
+
 				m_sOpenSem--;
 				}
 			}
@@ -598,7 +613,7 @@ int16_t RFile::Open(		// Returns 0 on success.
 						// Store file flags.
 						ASSERT(strlen(pszFlags) < sizeof(m_szFlags));
 						strcpy(m_szFlags, pszFlags);
-						
+
 						// Store file name.
 						ASSERT(strlen(pszFileName) < sizeof(m_szFileName));
 						strcpy(m_szFileName, pszFileName);
@@ -615,7 +630,7 @@ int16_t RFile::Open(		// Returns 0 on success.
 						else
 							{
 							TRACE("Open(\"%s\", \"%s\", %s): Unable to add to open list.\n",
-									pszFileName, pszFlags, 
+									pszFileName, pszFlags,
 									ms_apszEndian[endian]);
 							sRes = -3;
 							}
@@ -624,7 +639,7 @@ int16_t RFile::Open(		// Returns 0 on success.
 				else
 					{
 					TRACE("Open(\"%s\", \"%s\", %s): Error returned by setvbuf()!\n",
-							pszFileName, pszFlags, 
+							pszFileName, pszFlags,
 							ms_apszEndian[endian]);
 					sRes = -5; // Is there any REAL sense to these error numbers???
 					}
@@ -640,7 +655,7 @@ int16_t RFile::Open(		// Returns 0 on success.
 				{
 #ifdef FILE_VERBOSE
 				TRACE("Open(\"%s\", \"%s\", %s): Unable to open file.\n",
-						pszFileName, pszFlags, 
+						pszFileName, pszFlags,
 						ms_apszEndian[endian]);
 #endif // FILE_VERBOSE
 				sRes = -1;
@@ -677,7 +692,7 @@ int16_t RFile::Open(		// Returns 0 on success.
 		{
 		// Store flags for this file.
 		m_flags	= Binary;
-		
+
 		// Set endian type.
 		SetEndian(endian);
 
@@ -725,7 +740,7 @@ int16_t RFile::Open(	// Returns 0 on success.
 		{
 		// Store flags for this file.
 		m_flags	= Binary;
-		
+
 		// Set endian type.
 		SetEndian(endian);
 
@@ -772,7 +787,7 @@ int16_t RFile::Open(	// Returns 0 on success.
 int16_t RFile::Open(		// Returns 0 on success.
 	FILE*	fs,				// FILE* stream to open.
 	Endian endian,			// { RFile::BigEndian | RFile::LittleEndian | RFile::NeutralEndian }.
-	Flags flags	/*=		// See comments in Typedefs & Enums section 
+	Flags flags	/*=		// See comments in Typedefs & Enums section
 		Binary*/)			// above.
 	{
 	int16_t sRes	= 0;	// Assume success.
@@ -786,7 +801,7 @@ int16_t RFile::Open(		// Returns 0 on success.
 		ASSERT( (flags & (Ascii | Binary)) != 0);
 
 		m_flags	= flags;
-		
+
 		// Set endian.
 		SetEndian(endian);
 
@@ -828,7 +843,7 @@ int16_t RFile::Open(		// Returns 0 on success.
 	m_pucCur			= pfile->m_pucCur;
 	m_lSize			= pfile->m_lSize;
 	m_lGrowSize		= pfile->m_lGrowSize;
-					
+
 	m_sMemError		= pfile->m_sMemError;
 	m_endian			= pfile->m_endian;
 	m_flags			= pfile->m_flags;
@@ -846,7 +861,7 @@ int16_t RFile::Open(		// Returns 0 on success.
 //
 //////////////////////////////////////////////////////////////////////////////
 void RFile::SetEndian(Endian endian)
-	{	
+	{
 	ASSERT(endian == BigEndian || endian == NeutralEndian || endian == LittleEndian);
 	m_endian = endian;
 	}
@@ -873,7 +888,7 @@ int16_t RFile::Close(void)
 		m_pfileSynch->m_pucCur			= m_pucCur;
 		m_pfileSynch->m_lSize			= m_lSize;
 		m_pfileSynch->m_lGrowSize		= m_lGrowSize;
-						
+
 		m_pfileSynch->m_sMemError		= m_sMemError;
 		m_pfileSynch->m_endian			= m_endian;
 		m_pfileSynch->m_flags			= m_flags;
@@ -890,7 +905,7 @@ int16_t RFile::Close(void)
 	else
 		{
 		int16_t sClose	= TRUE;
-		
+
 		// If hook defined . . .
 		if (ms_hClose != NULL)
 			{
@@ -898,9 +913,9 @@ int16_t RFile::Close(void)
 			if (m_sCloseSem == 0)
 				{
 				m_sCloseSem++;
-				
+
 				sClose = (*ms_hClose)(this, ms_lCloseUser);
-				
+
 				m_sCloseSem--;
 				}
 			}
@@ -915,7 +930,7 @@ int16_t RFile::Close(void)
 					{
 					// Success.
 					m_fs	= NULL;
-					
+
 					#ifdef ALLOW_RFILE_REOPEN
 						// Remove from open list.
 						if (ms_listOpen.Remove(this) == 0)
@@ -1020,7 +1035,7 @@ int32_t RFile::Read(void* pData, int32_t lNum)
 //				TRACE("Read(): Attempt to read passed end of memory file.\n");
 				m_sMemError	= 1;
 				}
-			
+
 			// "Read" data.
 			memcpy(pData, m_pucCur, lRes);
 
@@ -1045,7 +1060,7 @@ int32_t RFile::Read(void* pData, int32_t lNum)
 template <
 	class TYPE>			// Type for storing and overflow checking.
 inline					// Speed.
-int32_t ReadASCII(		// Returns number of complete TYPE items successfully read 
+int32_t ReadASCII(		// Returns number of complete TYPE items successfully read
 							// and stored.
 	TYPE*		ptData,	// Out: Pointer to array of TYPE items for read data.
 	int32_t		lNum,		// In:  Number of TYPE items to read.
@@ -1061,7 +1076,7 @@ int32_t ReadASCII(		// Returns number of complete TYPE items successfully read
 		if (fscanf(pfsIn, " %le", &dTemp) == 1)
 			{
 			// Successfully read an item.
-			
+
 			// Check size . . .
 			if (ABS(dTemp) < dMax)
 				{
@@ -1196,7 +1211,7 @@ int32_t RFile::Read(RPixel24* ppix24, int32_t lNum /*= 1L*/)
 
 	if ((m_flags & Ascii) != 0)
 		{
-		ASSERT(0 && "**Cannot read 24 bit types in ASCII**"); 
+		ASSERT(0 && "**Cannot read 24 bit types in ASCII**");
 		// Read ASCII data.
 //		lRes = ReadASCII(ppix24, lNum, m_fs, (double)(1 << 24));
 		}
@@ -1269,7 +1284,7 @@ int32_t RFile::Read(U64* pu64Data, int32_t lNum /*= 1L*/)
 
 	if ((m_flags & Ascii) != 0)
 		{
-		ASSERT(0 && "**Cannot read 64 bit types other than double in ASCII**"); 
+		ASSERT(0 && "**Cannot read 64 bit types other than double in ASCII**");
 		}
 	else
 		{
@@ -1292,7 +1307,7 @@ int32_t RFile::Read(S64* ps64Data, int32_t lNum /*= 1L*/)
 
 	if ((m_flags & Ascii) != 0)
 		{
-		ASSERT(0 && "**Cannot read 64 bit types other than double in ASCII**"); 
+		ASSERT(0 && "**Cannot read 64 bit types other than double in ASCII**");
 		}
 	else
 		{
@@ -1357,8 +1372,8 @@ int32_t RFile::Read(double* pdData, int32_t lNum /*= 1L*/)
 //////////////////////////////////////////////////////////////////////////////
 //
 // ASCII MODE:
-// Reads a quotes or white-space delimited string.  Quotes preceded by back- 
-// slash are ignored and are stored as just quotes (without the backslash).  
+// Reads a quotes or white-space delimited string.  Quotes preceded by back-
+// slash are ignored and are stored as just quotes (without the backslash).
 // Strings are either whitespace or quotes delimited (e.g., a string beginning
 // with quotes can only be ended by quotes, and a string beginning without
 // quotes can only be ended by whitespace).
@@ -1394,7 +1409,7 @@ int32_t RFile::Read(char* pszString)
 				}
 
 			lRes++;
-			
+
 			// Do this until we hit the NULL or an error occurs.
 			} while (*pszString++ != '\0');
 		}
@@ -1569,7 +1584,7 @@ int32_t RFile::Write(const void* pData, int32_t lNum)
 						}
 					}
 				}
-		
+
 			// "Write" data.
 			memcpy(m_pucCur, pData, lRes);
 
@@ -1594,7 +1609,7 @@ int32_t RFile::Write(const void* pData, int32_t lNum)
 template <
 	class TYPE>			// Type for storing and overflow checking.
 inline					// Speed.
-int32_t WriteASCII(		// Returns number of complete TYPE items successfully 
+int32_t WriteASCII(		// Returns number of complete TYPE items successfully
 							// written.
 	TYPE*		ptData,	// In:  Pointer to array of TYPE items for write data.
 	int32_t		lNum,		// In:  Number of TYPE items to read.
@@ -1608,7 +1623,7 @@ int32_t WriteASCII(		// Returns number of complete TYPE items successfully
 		if (fprintf(pfsOut, pszFrmt, *ptData++) > 0)
 			{
 			// Successfully wrote an item.
-			
+
 			// Increment number written.
 			lRes++;
 			}
@@ -1731,7 +1746,7 @@ int32_t RFile::Write(const RPixel24* ppix24, int32_t lNum /*= 1L*/)
 
 	if ((m_flags & Ascii) != 0)
 		{
-		ASSERT(0 && "**Cannot write 24 bit types in ASCII**"); 
+		ASSERT(0 && "**Cannot write 24 bit types in ASCII**");
 		// Write ASCII data.
 //		lRes = WriteASCII(ppix24, lNum, m_fs, "%06lX ");
 		}
@@ -1852,7 +1867,7 @@ int32_t RFile::Write(const U64* pu64Data, int32_t lNum /*= 1L*/)
 
 	if ((m_flags & Ascii) != 0)
 		{
-		ASSERT(0 && "**Cannot write 64 bit types other than double in ASCII**"); 
+		ASSERT(0 && "**Cannot write 64 bit types other than double in ASCII**");
 		}
 	else
 		{
@@ -1875,7 +1890,7 @@ int32_t RFile::Write(const S64* ps64Data, int32_t lNum /*= 1L*/)
 
 	if ((m_flags & Ascii) != 0)
 		{
-		ASSERT(0 && "**Cannot write 64 bit types other than double in ASCII**"); 
+		ASSERT(0 && "**Cannot write 64 bit types other than double in ASCII**");
 		}
 	else
 		{
@@ -1892,9 +1907,9 @@ int32_t RFile::Write(const S64* ps64Data, int32_t lNum /*= 1L*/)
 //////////////////////////////////////////////////////////////////////////////
 //
 // ASCII MODE:
-// Writes a NULL terminated string.  The string is surrounded by quotes in 
+// Writes a NULL terminated string.  The string is surrounded by quotes in
 // the file.  Quotes in your string will be converted to \".
-// Returns number of characters from your string successfully written (which 
+// Returns number of characters from your string successfully written (which
 // is less than the total amount written) (this value should be the same
 // as that returned from strlen() on success).
 //
@@ -1907,7 +1922,7 @@ int32_t RFile::Write(const S64* ps64Data, int32_t lNum /*= 1L*/)
 int32_t RFile::Write(const char* pszString)
 	{
 	int32_t	lRes	= 0;	// Assume nothing.
-	
+
 	if (m_flags & Binary)
 		{
 		lRes	= Write(pszString, strlen(pszString) + 1);
@@ -1937,7 +1952,7 @@ int32_t RFile::Write(const char* pszString)
 					break;
 					}
 				}
-			
+
 			// Write trailing quotes.
 			Write("\"", 1);
 			}
@@ -2069,7 +2084,7 @@ int32_t RFile::GetSize(void)
 			{
 			// Current pos is size of file.
 			lRes = Tell();
-			
+
 			// Seek back.
 			if (Seek(lPos, SEEK_SET) == 0)
 				{
@@ -2230,7 +2245,7 @@ int32_t RFile::Read32(	// Returns number of 32 bit items read.
 			*(pu8 + 3)	= *(pu8 + 0);
 			// Put second to beginning into second to end.
 			*(pu8	+ 2)	= *(pu8 + 1);
-			
+
 			// Put end in beginning.
 			*(pu8 + 0)	= u8_0;
 			// Put second to end into second to beginning.
@@ -2267,19 +2282,19 @@ int32_t RFile::Read64(	// Returns number of 64 bit items read.
 		U8*	pu8	= (U8*)pu64;
 		for (int32_t l = 0L; l < lRes; l++, pu8 += sizeof(U64))
 			{
-			u8Tmp			= *(pu8 + 0); 
+			u8Tmp			= *(pu8 + 0);
 			*(pu8 + 0)	= *(pu8 + 7);
 			*(pu8 + 7)	= u8Tmp;
 
-			u8Tmp			= *(pu8 + 1); 
+			u8Tmp			= *(pu8 + 1);
 			*(pu8 + 1)	= *(pu8 + 6);
 			*(pu8 + 6)	= u8Tmp;
 
-			u8Tmp			= *(pu8 + 2); 
+			u8Tmp			= *(pu8 + 2);
 			*(pu8 + 2)	= *(pu8 + 5);
 			*(pu8 + 5)	= u8Tmp;
 
-			u8Tmp			= *(pu8 + 3); 
+			u8Tmp			= *(pu8 + 3);
 			*(pu8 + 3)	= *(pu8 + 4);
 			*(pu8 + 4)	= u8Tmp;
 			}
@@ -2326,7 +2341,7 @@ int32_t RFile::Write16(	// Returns number of 16 bit items written.
 		// Convert.
 		// Note that this could be sped up a bit more by using a variable to store
 		// the current lSrc position before entering the inner loop and then subtract
-		// that from lSrc after exiting the inner loop to determine the amount of 
+		// that from lSrc after exiting the inner loop to determine the amount of
 		// items to write.
 		// No template is used b/c it would be necessary to loop on sizeof(U32)
 		// which would negate much of the effort of this algorithm.
@@ -2342,14 +2357,14 @@ int32_t RFile::Write16(	// Returns number of 16 bit items written.
 			{
 			pu8Dst	= ms_au8SwapBuf;
 			for (
-				lDst = 0L; 
-				lSrc < lNum && lDst < sizeof(ms_au8SwapBuf); 
+				lDst = 0L;
+				lSrc < lNum && lDst < sizeof(ms_au8SwapBuf);
 				lDst += sizeof(U16), lSrc++, pu8Src += sizeof(U16), pu8Dst += sizeof(U16) )
 				{
 				*(pu8Dst	+ 1)	= *(pu8Src + 0);
 				*(pu8Dst + 0)	= *(pu8Src + 1);
 				}
-		
+
 			// Write data subportion.
 			lWritten = Write((void*)ms_au8SwapBuf, lDst);
 			}
@@ -2380,7 +2395,7 @@ int32_t RFile::Write24(	// Returns number of 24 bit items written.
 		// Convert.
 		// Note that this could be sped up a bit more by using a variable to store
 		// the current lSrc position before entering the inner loop and then subtract
-		// that from lSrc after exiting the inner loop to determine the amount of 
+		// that from lSrc after exiting the inner loop to determine the amount of
 		// items to write.
 		// No template is used b/c it would be necessary to loop on sizeof(U32)
 		// which would negate much of the effort of this algorithm.
@@ -2396,15 +2411,15 @@ int32_t RFile::Write24(	// Returns number of 24 bit items written.
 			{
 			pu8Dst	= ms_au8SwapBuf;
 			for (
-				lDst = 0L; 
-				lSrc < lNum && lDst < sizeof(ms_au8SwapBuf); 
+				lDst = 0L;
+				lSrc < lNum && lDst < sizeof(ms_au8SwapBuf);
 				lDst += sizeof(RPixel24), lSrc++, pu8Src += sizeof(RPixel24), pu8Dst += sizeof(RPixel24) )
 				{
 				*(pu8Dst	+ 2)	= *(pu8Src + 0);
 				*(pu8Dst + 1)	= *(pu8Src + 1);
 				*(pu8Dst + 0)	= *(pu8Src + 2);
 				}
-		
+
 			// Write data subportion.
 			lWritten = Write((void*)ms_au8SwapBuf, lDst);
 			}
@@ -2435,7 +2450,7 @@ int32_t RFile::Write32(	// Returns number of 32 bit items written.
 		// Convert.
 		// Note that this could be sped up a bit more by using a variable to store
 		// the current lSrc position before entering the inner loop and then subtract
-		// that from lSrc after exiting the inner loop to determine the amount of 
+		// that from lSrc after exiting the inner loop to determine the amount of
 		// items to write.
 		// No template is used b/c it would be necessary to loop on sizeof(U32)
 		// which would negate much of the effort of this algorithm.
@@ -2451,8 +2466,8 @@ int32_t RFile::Write32(	// Returns number of 32 bit items written.
 			{
 			pu8Dst	= ms_au8SwapBuf;
 			for (
-				lDst = 0L; 
-				lSrc < lNum && lDst < sizeof(ms_au8SwapBuf); 
+				lDst = 0L;
+				lSrc < lNum && lDst < sizeof(ms_au8SwapBuf);
 				lDst += sizeof(U32), lSrc++, pu8Src += sizeof(U32), pu8Dst += sizeof(U32) )
 				{
 				*(pu8Dst	+ 3)	= *(pu8Src + 0);
@@ -2460,7 +2475,7 @@ int32_t RFile::Write32(	// Returns number of 32 bit items written.
 				*(pu8Dst + 1)	= *(pu8Src + 2);
 				*(pu8Dst + 0)	= *(pu8Src + 3);
 				}
-		
+
 			// Write data subportion.
 			lWritten = Write((void*)ms_au8SwapBuf, lDst);
 			}
@@ -2490,7 +2505,7 @@ int32_t RFile::Write64(	// Returns number of 64 bit items written.
 		{
 		// Note that this could be sped up a bit more by using a variable to store
 		// the current lSrc position before entering the inner loop and then subtract
-		// that from lSrc after exiting the inner loop to determine the amount of 
+		// that from lSrc after exiting the inner loop to determine the amount of
 		// items to write.
 		// No template is used b/c it would be necessary to loop on sizeof(U32)
 		// which would negate much of the effort of this algorithm.
@@ -2506,8 +2521,8 @@ int32_t RFile::Write64(	// Returns number of 64 bit items written.
 			{
 			pu8Dst	= ms_au8SwapBuf;
 			for (
-				lDst = 0L; 
-				lSrc < lNum && lDst < sizeof(ms_au8SwapBuf); 
+				lDst = 0L;
+				lSrc < lNum && lDst < sizeof(ms_au8SwapBuf);
 				lDst += sizeof(U64), lSrc++, pu8Src += sizeof(U64), pu8Dst += sizeof(U64) )
 				{
 				*(pu8Dst	+ 0)	= *(pu8Src + 7);
@@ -2519,7 +2534,7 @@ int32_t RFile::Write64(	// Returns number of 64 bit items written.
 				*(pu8Dst	+ 6)	= *(pu8Src + 1);
 				*(pu8Dst + 7)	= *(pu8Src + 0);
 				}
-		
+
 			// Write data subportion.
 			lWritten = Write((void*)ms_au8SwapBuf, lDst);
 			}
@@ -2538,7 +2553,7 @@ int32_t RFile::Write64(	// Returns number of 64 bit items written.
 	int16_t RFile::Disconnect(void)
 		{
 		int16_t	sRes	= 0;	// Assume success.
-		
+
 		// Must be disk file and must be connected.
 		ASSERT(IsFile()			== TRUE);
 		ASSERT(m_sDisconnected	== FALSE);
@@ -2572,7 +2587,7 @@ int32_t RFile::Write64(	// Returns number of 64 bit items written.
 
 		// Must be disk file.
 		ASSERT(IsFile()			== TRUE);
-		
+
 		// If disconnected . . .
 		if (m_sDisconnected	== TRUE)
 			{
@@ -2604,7 +2619,7 @@ int32_t RFile::Write64(	// Returns number of 64 bit items written.
 
 	//////////////////////////////////////////////////////////////////////////////
 	//
-	// Disconnect the RFile attached to disk file that was accessed 
+	// Disconnect the RFile attached to disk file that was accessed
 	// longest ago.
 	// Returns 0 on success.
 	// (static)

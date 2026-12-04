@@ -40,10 +40,10 @@
 //		02/02/97	JMI	Now calls StartTitle() and EndTitle() after launching an
 //							edit session, a user game, or a demo game.
 //
-//		02/02/97	JMI	Now, before exiting, makes sure all samples are done 
+//		02/02/97	JMI	Now, before exiting, makes sure all samples are done
 //							playing.
 //
-//		02/03/97	JMI	Changed DoMenu() called to new DoMenuInput() and 
+//		02/03/97	JMI	Changed DoMenu() called to new DoMenuInput() and
 //							DoMenuOutput() calls.
 //
 //		02/03/97	JMI	Now sets the base path for g_resmgrGame, Shell, & Menus.
@@ -86,7 +86,7 @@
 //
 //		04/22/97	JMI	No longer uses chdir().
 //
-//		04/22/97	JMI	Now sets g_GameSettings.m_sServer and 
+//		04/22/97	JMI	Now sets g_GameSettings.m_sServer and
 //							g_GameSettings.m_sClient to 0 before running the demo.
 //
 //		04/24/97	JMI	Currently, aborting the PalTranOff() is a bad idea, so
@@ -119,8 +119,8 @@
 //
 //		06/04/97	JMI	Added AbortAllSamples() call when exitting.
 //
-//		06/04/97	JMI	Added MUST_BE_ON_CD, EDITOR_DISABLED, and CHECK_FOR_COOKIE 
-//							conditional compilation macros and added a check for a 
+//		06/04/97	JMI	Added MUST_BE_ON_CD, EDITOR_DISABLED, and CHECK_FOR_COOKIE
+//							conditional compilation macros and added a check for a
 //							specific U32 in the COOKIE file.
 //
 //		06/12/97 MJR	Reworked the callbacks so that the game-specific code now
@@ -179,7 +179,7 @@
 //							of having them live on the stack.  They are very large,
 //							and caused local (stack) data to exceed 32k on the mac.
 //
-//		07/03/97	JMI	Converted calls to rspOpen/SaveBox() to new parm 
+//		07/03/97	JMI	Converted calls to rspOpen/SaveBox() to new parm
 //							conventions.
 //
 //		07/03/97	JMI	Added Game_ControlsMenu() and actions for editting input
@@ -187,12 +187,12 @@
 //
 //		07/05/97 MJR	Changed to RSP_BLACK_INDEX instead of 0.
 //
-//		07/06/97	JMI	Changed ACTION_EDIT_MOUSE_SETTINGS and 
+//		07/06/97	JMI	Changed ACTION_EDIT_MOUSE_SETTINGS and
 //							ACTION_EDIT_KEY_SETTINGS to ACTION_EDIT_INPUT_SETTINGS.
 //							Also, now only one function is called no matter which type
 //							of input settings are to be editted, EditInputSettings().
 //
-//		07/11/97 BRH	Finished up the expiration date checking for the 
+//		07/11/97 BRH	Finished up the expiration date checking for the
 //							Registry.  Still need to add something for the Mac
 //							version.
 //
@@ -234,7 +234,7 @@
 //							Also changed so demo mode will not start if app is in BG.
 //
 //		07/23/97 BRH	Changed calls to Title functions to use the new array of
-//							title screen durations.	 
+//							title screen durations.
 //
 //		07/23/97 BRH	Changed expiration date display for PC back to asctime(gmtime())
 //							since ctime didn't work correctly.
@@ -242,7 +242,7 @@
 //		07/26/97	JMI	Added g_fontPostal to replace g_fontSmall.  Got rid of
 //							g_fontSmall.
 //
-//		07/28/97	JMI	Now displays a different message for non-marketing 
+//		07/28/97	JMI	Now displays a different message for non-marketing
 //							releases.
 //
 //		08/01/97 BRH	Cycles through 3 demos rather than just 1. Also added
@@ -260,7 +260,7 @@
 //		08/08/97 MJR	Background and foreground callbacks are now installed here
 //							so they are in effect for the entire app.
 //
-//		08/08/97	JMI	Now passes parameter to start musak in title to 
+//		08/08/97	JMI	Now passes parameter to start musak in title to
 //							StartTitle().
 //
 //		08/12/97	JMI	m_szDemoFile was FullPath()'ed twice so the demo wouldn't
@@ -272,24 +272,24 @@
 //		08/13/97 MJR	We now pass difficulty level to Play().
 //
 //		08/13/97	JMI	No longer remembers the previous demo file you recorded as
-//							a patch to either improper usage or problem in 
+//							a patch to either improper usage or problem in
 //							SubPathOpenBox().
 //
 //		08/14/97	JMI	Added prealm parameter to Game_Save/LoadPlayersGame() so
 //							they can query/modify realm settings/flags.
-//							Also, changed questionable access on m_action in 
-//							Game_SavePlayersGame() and Game_LoadPlayersGame() which 
+//							Also, changed questionable access on m_action in
+//							Game_SavePlayersGame() and Game_LoadPlayersGame() which
 //							were casting &m_action to a (short*) even though ACTION is
 //							a 32 bit value.  May not have worked on the Mac although it
-//							would for values less than 32767 and greater than 0 on the 
+//							would for values less than 32767 and greater than 0 on the
 //							little endian PC.
 //							Also, added an ACTION_LOAD_GAME so that could be part of
-//							the main loop with the intent of making the loaded 
+//							the main loop with the intent of making the loaded
 //							difficulty a local variable but this turned out to be error
 //							prone with keeping this value up to date with the proper
 //							value (either the INI difficulty or the loaded difficulty)
 //							and it was annoying to determine which one to use on each
-//							Play() call so I made a function that returns the 
+//							Play() call so I made a function that returns the
 //							appropriate value (but only once...ick).  If you feel like
 //							it try it the other way, but be aware that on any iteration
 //							g_GameSettings.m_sDifficulty may change via a menu.
@@ -317,30 +317,30 @@
 //					MJR	Added support for new MP flags.
 //
 //		08/20/97	JMI	Modified Game_LoadPlayersGame() to receive the ptr to the
-//							action to fill with the Player's saved action so the 
+//							action to fill with the Player's saved action so the
 //							function would not have to use the global m_action.
 //							Also, Moved Game_LoadPlayersGame() proto into game.cpp b/c
 //							it now takes an ACTION* but ACTION is defined in game.cpp
 //							and since no one currently calls this function externally,
-//							what the hell.         
+//							what the hell.
 //
 //		08/21/97 BRH	Changed the game sak to be loaded from the GAME_PATH_GAME
 //							directory, getting it ready for the installation process.
 //							Also changed the demos to HD path to make it easier for
 //							people to load their own demos.  Changed the sound res
-//							manager path to the GAME_PATH_SOUND for installation.                                       
+//							manager path to the GAME_PATH_SOUND for installation.
 //
 //		08/21/97	JMI	Changed call to Update() to UpdateSystem() and occurrences
 //							of rspUpdateDisplay() to UpdateDisplay().
 //
-//		08/22/97	JMI	Changed occurrences of UpdateDisplay() back to 
-//							rspUpdateDisplay().  Now that we are using the lock 
+//		08/22/97	JMI	Changed occurrences of UpdateDisplay() back to
+//							rspUpdateDisplay().  Now that we are using the lock
 //							functions correctly, we don't need them.
 //							Also, removed rspLockBuffer() and rspUnlockBuffer() that
 //							were used to encapsulate the entire app in a lock.
 //
 //		08/22/97 BRH	Changed the cookie position for use with a new smaller
-//							res.sak file since we now have Direct X and more sound, 
+//							res.sak file since we now have Direct X and more sound,
 //							we needed more space on the CD.
 //
 //		08/23/97	JMI	Now gets callbacks from the initialization and killing of
@@ -356,10 +356,10 @@
 //							audio mode, complains.
 //
 //		08/26/97 BRH	Merged in changes from a branched game.cpp which has the
-//							special cases for the ending demo level of the game.  
+//							special cases for the ending demo level of the game.
 //							Added a function GameEndingSequence which is called
 //							when the global flag that indicates the player has won is
-//							set.  It plays the demo file and then calls the 
+//							set.  It plays the demo file and then calls the
 //							Title_EndingSequence.
 //
 //		08/26/97	JMI	Now any menu can be restore in the GameCore() loop instead
@@ -385,7 +385,7 @@
 //
 //		09/04/97	JMI	Now Game_ControlsMenu() only sets a new action if one is
 //							not already set.  This keeps the controls menu from setting
-//							the action when it is launched from Play.cpp instead of 
+//							the action when it is launched from Play.cpp instead of
 //							here.
 //
 //		09/05/97 PPL	In CorrectifyBasePath, made sure we allocate the buffer for the
@@ -408,7 +408,7 @@
 //							on the start single player and start challenge level
 //							dialogs.  This bug only showed up on the Mac.
 //
-//		09/11/97 BRH	Added different cookie and file position for 
+//		09/11/97 BRH	Added different cookie and file position for
 //							COMP_USA_VERSION only.
 //
 //		09/11/97	JMI	Removed old code for PLAY_SPECIFIC_LEVEL_ONLY macro which
@@ -431,8 +431,8 @@
 //		09/29/97	JMI	Now will try to load any samples SAK in the case that there
 //							is no audio mode, the specified mode's samples SAK is not
 //							present, and there's no 'NoSak' dir specification.
-//							If absolutely no samples SAK is found, a message is 
-//							displayed that does not mention whether or not your 
+//							If absolutely no samples SAK is found, a message is
+//							displayed that does not mention whether or not your
 //							hardware supports the specified mode.
 //
 //		10/01/97 BRH	Changed res.sak location so it would fit on the disk.
@@ -452,16 +452,16 @@
 //
 //		10/15/97	JMI	Changed the %g used to fprintf() SynchLog() expr values
 //							to %0.8f b/c the Mac and PC formats differed slightly.  The
-//							Mac one often contains as many as four zeroes after the 
+//							Mac one often contains as many as four zeroes after the
 //							last significant decimal, sometimes less, and most of the
 //							time none.  The PC never seems to put trailing zeroes.
 //
-//		10/16/97	JMI	Now mac demo basename is mdefault.dmo (instead of 
+//		10/16/97	JMI	Now mac demo basename is mdefault.dmo (instead of
 //							default.dmo) since the game plays slightly differently on
 //							the Mac than on the PC.
 //
 //		10/22/97	JMI	In the call to Play() for recording demos, FullPathHD() was
-//							being called on the passed in path but now that 
+//							being called on the passed in path but now that
 //							CRealm::Open() tries all the deluxe path stuff we don't
 //							need that (and cannot use it b/c Open() does a conversion
 //							to system path format as does FullPathHD() ).
@@ -469,7 +469,7 @@
 //		11/20/97	JMI	Added cooperative flag to Play() calls.
 //
 //		12/01/97 BRH	Added flags for Add On levels to play calls, and
-//							added ACTION_PLAY_ADDON as one of the options. 
+//							added ACTION_PLAY_ADDON as one of the options.
 //
 //		12/04/97 BRH	Added Single player menu option to play add on levels
 //							or original levels.
@@ -478,7 +478,7 @@
 //							uses the source bits per sample (instead of the device
 //							setting) to determine which sample resources to use.
 //							Note that the quality is still set based on the device bits
-//							per sample though so that the volumes could be tuned 
+//							per sample though so that the volumes could be tuned
 //							accordingly in SampleMaster's ms_asQualityCategoryAdjustors.
 //
 //		01/21/98	JMI	Now the foreground and background callbacks use a value,
@@ -499,13 +499,13 @@
 //							the copy protection would flag it as invalid.  So an
 //							additional check is now made and if the PostalSD disc
 //							is in the drive, it will display a message to tell them
-//							to put the PostalCD in the drive.  
+//							to put the PostalCD in the drive.
 //
 //		06/04/98 BRH	Removed the demo timeout check from the SPAWN build since
 //							the spawn version doesn't have any demo files available
 //							it shouldn't try to run them when the user is idle.  It
 //							was attempting to do so, and when it can't find a demo
-//							file, a message box pops up which would cause much 
+//							file, a message box pops up which would cause much
 //							confusion to the user.
 //
 //		07/08/98	JMI	Removed extra Close() in checking for add on CD.  Also,
@@ -513,17 +513,17 @@
 //							CD.  These were only annoying in Debug mode when it is
 //							flagged.
 //
-//		09/27/99	JMI	Changed to allow ending sequence only in any locale 
+//		09/27/99	JMI	Changed to allow ending sequence only in any locale
 //							satisfying the CompilerOptions macro VIOLENT_LOCALE.
 //
-//		10/07/99	JMI	Conditional remove Add On start menu option when in 
+//		10/07/99	JMI	Conditional remove Add On start menu option when in
 //							SUPER_POSTAL target.
 //
-//		10/11/99	JMI	Changed the audio sak name to be RATEjBITS instead of 
+//		10/11/99	JMI	Changed the audio sak name to be RATEjBITS instead of
 //							RATE_BITS to differentiate it from Orig & SD Postal sound
 //							saks.
 //
-//		02/04/00 MJR	Added dialog box to prompt for original CD if 
+//		02/04/00 MJR	Added dialog box to prompt for original CD if
 //							PROMPT_FOR_ORIGINAL_CD is defined.
 //
 //					MJR	Changed so that it now checks the HD first and the VD
@@ -581,6 +581,8 @@
 #include "encrypt.h"
 #include "credits.h"
 
+#include "WiiLogger.h"
+
 #include "CompileOptions.h"
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -634,7 +636,7 @@ extern bool EnableSteamCloud;
 #define CHECK_FOR_ASSETS_FILENAME	"res/res.sak"
 #define CHECK_FOR_POSTALSD_FILENAME "res/hoods/ezmart.sak"
 #define COOKIE_VALUE						0x9504cc39 //0xb5cf76dd
-#define COOKIE_FILE_POSITION			289546856 //323290320  
+#define COOKIE_FILE_POSITION			289546856 //323290320
 #define COOKIE_XOR_MASK					0x6afb39e5 //0x66666666
 
 // Exponent used to define gamma curve.
@@ -824,9 +826,9 @@ static void ForegroundCall(void);
 // and then it goes back to the default (g_GameSettings value).
 static int16_t GetGameDifficulty(void);	// Returns cached game difficulty.
 
-// Opens the synchronization log with the specified access flags if in a 
+// Opens the synchronization log with the specified access flags if in a
 // TRACENASSERT mode and synchronization logging is enabled.
-// Also, opens the random log, if it is enabled via 
+// Also, opens the random log, if it is enabled via
 // g_GameSettings.m_szDebugMovie or something.
 static void OpenSynchLogs(			// Returns nothing.
 	bool	bWriteLogs);				// In:  true to create log, false to compare.
@@ -983,7 +985,7 @@ extern void TheGame(void)
 #endif
 	g_lReleaseTime = RELEASE_DATE;
 
-// To make it more confusing for someone debugging through the code, 
+// To make it more confusing for someone debugging through the code,
 // the flag for the cookie check will be this large number SAFE_DATE.
 // Once the game determines elsewhere that the cookie is correct, it will
 // in some way modify the flag so that it is not SAFE_DATE, then later
@@ -1003,7 +1005,7 @@ extern void TheGame(void)
 	// Lock the RSPiX composite buffer so we can rect it.
 	rspLockBuffer();
 	// Clear screen buffer
-	rspRect(RSP_BLACK_INDEX, g_pimScreenBuf, 
+	rspRect(RSP_BLACK_INDEX, g_pimScreenBuf,
 		0, 0, g_pimScreenBuf->m_sWidth, g_pimScreenBuf->m_sHeight);
 	// Unlock now that we're done with the composite buffer.
 	rspUnlockBuffer();
@@ -1014,7 +1016,7 @@ extern void TheGame(void)
 	// Read all settings from preference file
 	sResult = CSettings::LoadPrefs(g_pszPrefFileName);
 	RFile file;
-
+        Log("CSettings::LoadPrefs(g_pszPrefFileName): %d", sResult);
 	if (sResult == 0)
 		{
 #ifdef PROMPT_FOR_ORIGINAL_CD
@@ -1051,13 +1053,13 @@ extern void TheGame(void)
 					sCorrectCD = -2;
 				else
 					sCorrectCD = -3;
-				}	
+				}
 			}
 		// If we have the correct CD in the drive, then we can proceed
 		sResult = sCorrectCD;
 
 #endif // REQUIRE_POSTAL_CD
-		
+
 		// Try loading special file that exists solely for the purpose of checking for
 		// valid paths in the prefs file.  We do this for each of the paths.
 		if (sResult == 0)
@@ -1120,7 +1122,7 @@ extern void TheGame(void)
 		// Check for special file, COOKIE, and size.
 		if (sResult == 0)
 			{
-			ms_u32Cookie	^= COOKIE_XOR_MASK; 
+			ms_u32Cookie	^= COOKIE_XOR_MASK;
 
 			if (file.Open(FullPathCD(CHECK_FOR_ASSETS_FILENAME), "rb", RFile::LittleEndian) == 0)
 				{
@@ -1134,7 +1136,7 @@ extern void TheGame(void)
 							{
 							// Okay, you can play.
 							// This can be any number, the check will verify that the
-							// g_lCookieMonster is not SAFE_DATE.  
+							// g_lCookieMonster is not SAFE_DATE.
 							g_lCookieMonster += 15;
 							}
 						else
@@ -1197,7 +1199,7 @@ extern void TheGame(void)
 				}
 #endif
 			}
-
+                Log("Past all the CD rom crap");
 		if (sResult == 0)
 			{
 
@@ -1213,16 +1215,19 @@ extern void TheGame(void)
 
 			// Open SAKs or setup equivalent paths.
 			sResult = OpenSaks();
+			Log("OpenSaks(): %d", sResult);
 			if (sResult == 0)
 				{
 				// Start title, passing the "total units" for its progress meter
 				sResult = StartTitle(1, true, &ms_siMusak);
+				Log("StartTitle() == %d", sResult);
 				if (sResult == 0)
 					{
 
 					// Load assets that we want to keep around at all times
 					sResult = LoadAssets();
-					
+					Log("LoadAssets() == %d", sResult);
+
 					// End title (regardless of previous result)
 					EndTitle();
 					if (sResult == 0)
@@ -1259,12 +1264,15 @@ extern void TheGame(void)
 				else
 					{
 					TRACE("Game(): Error returned by StartTitle()!\n");
+					Log(LOG_TYPE::LOG_ERROR,"Game(): Error returned by StartTitle()!\n");
 					rspMsgBox(RSP_MB_ICN_STOP | RSP_MB_BUT_OK, g_pszCriticalErrorTitle, g_pszTitleError);
 					}
 				}
 			else
 				{
 				TRACE("Game(): Error returned by OpenSaks().\n");
+				Log(LOG_TYPE::LOG_ERROR, "Game(): Error returned by OpenSaks().\n");
+				Log("SDL_GetError(): %s", SDL_GetError());
 				}
 
 #if 0
@@ -1486,7 +1494,7 @@ static int16_t GameCore(void)		// Returns 0 on success.
 		// If there's no user action and the demo timer expired, simulate the
 		// appropriate action to start the self-running demo.
 #ifndef AUTO_DEMOS_REMOVED // It's time to stop.
-		if ((m_action == ACTION_NOTHING) && 
+		if ((m_action == ACTION_NOTHING) &&
 		    ((rspGetMilliseconds() - m_lDemoBaseTime) >= m_lDemoTimeOut) &&
 			 g_GameSettings.m_sNumAvailableDemos > 0)
 			m_action = ACTION_DEMO_PLAYBACK;
@@ -1550,7 +1558,7 @@ static int16_t GameCore(void)		// Returns 0 on success.
 						g_bLastLevelDemo = false;
 #endif
 					break;
-				
+
 				//------------------------------------------------------------------------------
 				// Join a multiplayer game
 				//------------------------------------------------------------------------------
@@ -1884,11 +1892,11 @@ static int16_t GameCore(void)		// Returns 0 on success.
 
 						// clear the end of game flag just to be safe
 						g_bLastLevelDemo = false;
-					break;			
+					break;
 #endif // SPAWN
-#endif // POSTAL_2015		
+#endif // POSTAL_2015
 
-				
+
 				//------------------------------------------------------------------------------
 				// Playback demo
 				//------------------------------------------------------------------------------
@@ -1917,7 +1925,7 @@ static int16_t GameCore(void)		// Returns 0 on success.
 
 					if (InputDemoInit() == 0)
 						{
-						// If no specific filename has been set for the demo, then load one of 
+						// If no specific filename has been set for the demo, then load one of
 						// the default demos.
 						if (m_szDemoFile[0] == '\0')
 							{
@@ -1927,7 +1935,7 @@ static int16_t GameCore(void)		// Returns 0 on success.
 								sprintf(m_szDemoFile, "%s%d%s", FullPathHD(DEFAULT_DEMO_PREFIX), usDemoCount % MAX((int16_t) 1, g_GameSettings.m_sNumAvailableDemos), DEFAULT_DEMO_SUFFIX);
 								}
 							}
-					
+
 						// If there is now a demo filename . . .
 						if (m_szDemoFile[0] != '\0')
 							{
@@ -2293,7 +2301,7 @@ static void ResetDemoTimer(void)
 	{
 	// Reset base time
 	m_lDemoBaseTime = rspGetMilliseconds();
-	
+
 	// Change timeout to use persistant timeout
 	m_lDemoTimeOut = g_GameSettings.m_lPersistentDemoTimeOut;
 	}
@@ -2304,9 +2312,9 @@ static void ResetDemoTimer(void)
 // Get realm to be recorded
 //
 ////////////////////////////////////////////////////////////////////////////////
-static int16_t GetRealmToRecord(	// Returns 0 on success, negative on error, 1 if      
+static int16_t GetRealmToRecord(	// Returns 0 on success, negative on error, 1 if
 											// not subpathable (i.e., returned path is full path).
-	char* pszRealmFile,				
+	char* pszRealmFile,
 	int16_t sMaxFileLen)
 	{
 	int16_t sResult = 0;
@@ -2334,7 +2342,7 @@ static int16_t GetRealmToRecord(	// Returns 0 on success, negative on error, 1 i
 			sResult = -1;
 			TRACE("GetRealmToRecord(): File name too long to return in specified buffer!\n");
 			}
-	
+
 		}
 	return sResult;
 	}
@@ -2344,7 +2352,7 @@ static int16_t GetRealmToRecord(	// Returns 0 on success, negative on error, 1 i
 // Get a subpath relative to the specified game path.
 //
 ////////////////////////////////////////////////////////////////////////////////
-extern int16_t SubPathOpenBox(		// Returns 0 on success, negative on error, 1 if 
+extern int16_t SubPathOpenBox(		// Returns 0 on success, negative on error, 1 if
 											// not subpathable (i.e., returned path is full path).
 	char*	pszFullPath,				// In:  Full path to be relative to (system format).
 	char* pszBoxTitle,				// In:  Title of box.
@@ -2432,7 +2440,7 @@ static int16_t GetDemoFile(
 	int16_t sMaxFileLen)
 	{
 	int16_t sResult = 0;
-	
+
 	// Static so dialog will "remember" the previously-used name
 	static char szFile[RSP_MAX_PATH] = "";
 
@@ -2468,7 +2476,7 @@ inline void GetSoundPaths(		// Returns nothing.
 	char* pszSakPath,				// Out: The subpath and name of the sound SAK.
 										// Should be able to store at least RSP_MAX_PATH
 										// characters here.
-	char* pszNoSakDir)			// Out: The full path of the sound dir to use when 
+	char* pszNoSakDir)			// Out: The full path of the sound dir to use when
 										// there is no sak.
 										// Should be able to store at least RSP_MAX_PATH
 										// characters here.
@@ -2534,8 +2542,10 @@ static int16_t OpenSaks(void)
 	time_t lTime;
 	struct tm * timeinfo;
 	RFile file;
-	if (file.Open(FullPathSound(XMAS_SAK_FILENAME), "r", RFile::LittleEndian) == 0) 
+	LOG(LOG_DEBUG, "OpenSaks() before file open");
+	if (file.Open(FullPathSound(XMAS_SAK_FILENAME), "r", RFile::LittleEndian) == 0)
 	{
+                Log(LOG_DEBUG, "file.Open()");
 		// file is there, test if date is correct
 		file.Close();
 		time(&lTime);
@@ -2544,7 +2554,7 @@ static int16_t OpenSaks(void)
 		if(timeinfo->tm_mon==11 && (timeinfo->tm_mday>=17 && timeinfo->tm_mday<=31))
 			sXmasMode = 1;
 	}
-#endif	
+#endif
 
 	// Set base paths.
 	g_resmgrShell.SetBasePath(g_GameSettings.m_szNoSakDir);
@@ -2554,6 +2564,7 @@ static int16_t OpenSaks(void)
 	// Attempt to load the Game SAK . . .
 	if (g_resmgrGame.OpenSak(FullPath(GAME_PATH_GAME, GAME_SAK_FILENAME) ) == 0)
 		{
+                        Log("g_resmgrGame.OpenSak(FullPath(GAME_PATH_GAME, GAME_SAK_FILENAME) ) == 0");
 		}
 
 #if TARGET == POSTAL_2015
@@ -2568,6 +2579,7 @@ static int16_t OpenSaks(void)
 	if ((g_resmgrShell.OpenSak(FullPath(GAME_PATH_HD, SHELL_SAK_FILENAME) ) == 0) ||
 		 (g_resmgrShell.OpenSak(FullPath(GAME_PATH_VD, SHELL_SAK_FILENAME) ) == 0))
 		{
+                        Log("WHatever's going on here");
 		}
 
 	////////////////////////////////////////////////////////////////////////////
@@ -2581,20 +2593,20 @@ static int16_t OpenSaks(void)
 	int32_t	lDevBitsPerSample;
 	int32_t	lSrcBitsPerSample;
 	int32_t	lMixBitsPerSample;
-	if (RMix::GetMode(				// Returns 0 on success;            
-											// nonzero if no mode.              
+	if (RMix::GetMode(				// Returns 0 on success;
+											// nonzero if no mode.
 			&lSamplesPerSec,			// Sample rate in samples per second
 											// returned here, if not NULL.
 			&lDevBitsPerSample,		// Bits per sample of device,
 											// returned here, if not NULL.
-			NULL,							// Number of channels (1 == mono, 
-											// 2 == stereo) returned here, 
+			NULL,							// Number of channels (1 == mono,
+											// 2 == stereo) returned here,
 											// if not NULL.
-			NULL,							// Amount of time in ms to lead the 
+			NULL,							// Amount of time in ms to lead the
 											// current play cursor returned here,
-											// if not NULL.  This could also be 
+											// if not NULL.  This could also be
 											// described as the maximum amount of
-											// time in ms that can occur between 
+											// time in ms that can occur between
 											// calls to rspDoSound.
 			NULL,							// Maximum buffer time.  This is the amt
 											// that *plBufferTime can be increased to.
@@ -2604,7 +2616,7 @@ static int16_t OpenSaks(void)
 			&lMixBitsPerSample,		// Bits per sample at which samples are
 											// mixed, if not NULL.
 			&lSrcBitsPerSample)		// Bits per sample at which samples must
-											// be to be mixed (0 if no requirement), 
+											// be to be mixed (0 if no requirement),
 											// if not NULL.
 		== 0)
 		{
@@ -2620,6 +2632,7 @@ static int16_t OpenSaks(void)
 
 		// Note that there is a real sound mode.
 		sInSoundMode	= TRUE;
+		Log("sInSoundMode	= TRUE;");
 		}
 	else
 		{
@@ -2627,9 +2640,10 @@ static int16_t OpenSaks(void)
 		// samples so we assume Vanilla settings b/c these use less memory.
 		lSamplesPerSec	= MAIN_VANILLA_AUDIO_RATE;
 		lDevBitsPerSample	= lMixBitsPerSample = lSrcBitsPerSample = MAIN_VANILLA_AUDIO_BITS;
-		
+
 		// Note that there is no real sound mode.
 		sInSoundMode	= FALSE;
+		Log("InSoundMode	= FALSE;");
 		}
 
 	// Actual sample rates can (and do) vary from system to system.  We need
@@ -2651,9 +2665,13 @@ static int16_t OpenSaks(void)
 	char	szSamplesNoSakFullPath[RSP_MAX_PATH];
 	GetSoundPaths(lSamplesPerSec, lSrcBitsPerSample, szSamplesSakSubPath, szSamplesNoSakFullPath);
 
+	Log("szSamplesSakSubPath=%s szSamplesNoSakFullPath=%s", szSamplesSakSubPath, szSamplesNoSakFullPath);
+
 	// Attempt to load the Sample SAK . . .
 	if (g_resmgrSamples.OpenSak(FullPath(GAME_PATH_SOUND, szSamplesSakSubPath) ) == 0)
 		{
+
+		Log("On Jah?");
 		// Wahoo.  No worries.
 #if TARGET == POSTAL_2015
 			// Is Xmas mode activated? Is the audio setting on English (there is no Japanese audio for Christmas)?
@@ -2692,9 +2710,12 @@ static int16_t OpenSaks(void)
 
 			// Failure.
 			sResult	= 1;
+			Log(LOG_ERROR, g_pszCannotOpenSoundFiles_s_s, szSoundQuality);
 			}
 		else
 			{
+
+			Log("Last try I guess?");
 			// We've one last chance.  Try 'em all.  Technically, we've already
 			// tried 22050, 8 (the 'Vanilla mode') if we got here, but let's try
 			// them all to make sure.
@@ -2717,7 +2738,7 @@ static int16_t OpenSaks(void)
 				{
 				// Get the appropriate sample SAK name.
 				GetSoundPaths(amodes[sModeIndex].lSamplesPerSec, amodes[sModeIndex].lBitsPerSample, szSamplesSakSubPath, szSamplesNoSakFullPath);
-			
+
 				// Attempt to load the Sample SAK . . .
 				if (g_resmgrSamples.OpenSak(FullPath(GAME_PATH_SOUND, szSamplesSakSubPath) ) == 0)
 					{
@@ -2777,10 +2798,10 @@ static void CloseSaks(void)
 	{
 	g_resmgrShell.Purge();
 	g_resmgrShell.CloseSak();
-	
+
 	g_resmgrGame.Purge();
 	g_resmgrGame.CloseSak();
-	
+
 	g_resmgrSamples.Purge();
 	g_resmgrSamples.CloseSak();
 
@@ -2940,7 +2961,7 @@ extern void Game_StartSinglePlayerGame(
 				m_action	= ACTION_LOAD_GAME;
 				break;
 			case 7:
-				Game_StartChallengeGame(0); 
+				Game_StartChallengeGame(0);
 				break;
 		}
 
@@ -3090,7 +3111,7 @@ extern void Game_StartDemoGame(
 	TRACE("sMenuItem = %d\n", sMenuItem);
 	switch (sMenuItem)
 		{
-#if TARGET == POSTAL_2015			
+#if TARGET == POSTAL_2015
 		case 0:
 			sprintf(m_szDemoFile, "%s/default0.dmo", FullPathHD(DEMO_LEVEL_DIR));
 			m_action = ACTION_DEMO_PLAYBACK;
@@ -3126,7 +3147,7 @@ extern void Game_StartDemoGame(
 
 		// Play auto demo.
 		case 1:
-			// Clear demo filename.  This signifies that we should play one of 
+			// Clear demo filename.  This signifies that we should play one of
 			// the auto demos.
 			m_szDemoFile[0]	= '\0';
 			m_action = ACTION_DEMO_PLAYBACK;
@@ -3296,7 +3317,7 @@ extern void Game_StartChallengeGame(	// Returns nothing.
 		m_sRealmNum = (sChallengeNum - 1); //Values in INI are 1-23, but RealmNum is zero-based
 		m_bJustOneRealm = true;
 	}
-	
+
 	// The main game loop resets the demo timer whenever it notices any user input.
 	// However, when the user is in a dialog or message box, the OS handles all the
 	// user input, and the main game loop won't know anything about what's going on
@@ -3364,7 +3385,7 @@ extern int16_t Game_SavePlayersGame(
 ////////////////////////////////////////////////////////////////////////////////
 //
 // Game_LoadPlayersGame - Load a previously saved game, restore the settings
-//								  
+//
 ////////////////////////////////////////////////////////////////////////////////
 
 extern int16_t Game_LoadPlayersGame(
@@ -3584,9 +3605,9 @@ static char* GetFileNameFromPath(	// Returns file name.
 	}
 
 ////////////////////////////////////////////////////////////////////////////////
-// Opens the synchronization log with the specified access flags if in a 
+// Opens the synchronization log with the specified access flags if in a
 // TRACENASSERT mode and synchronization logging is enabled.
-// Also, opens the random log, if it is enabled via 
+// Also, opens the random log, if it is enabled via
 // g_GameSettings.m_szDebugMovie or something.
 ////////////////////////////////////////////////////////////////////////////////
 static void OpenSynchLogs(			// Returns nothing.
@@ -3597,8 +3618,8 @@ static void OpenSynchLogs(			// Returns nothing.
 		{
 		m_pfileRandom = new RFile;
 		if (m_pfileRandom->Open(
-				g_GameSettings.m_szDemoDebugMovie, 
-				bWriteLogs ? "wb" : "rb", 
+				g_GameSettings.m_szDemoDebugMovie,
+				bWriteLogs ? "wb" : "rb",
 				RFile::LittleEndian) != 0)
 			{
 			delete m_pfileRandom;
@@ -3611,8 +3632,8 @@ static void OpenSynchLogs(			// Returns nothing.
 		if (g_GameSettings.m_szSynchLogFile[0] != '\0')
 			{
 			if (ms_fileSynchLog.Open(
-					g_GameSettings.m_szSynchLogFile, 
-					bWriteLogs ? "wb" : "rb", 
+					g_GameSettings.m_szSynchLogFile,
+					bWriteLogs ? "wb" : "rb",
 					RFile::LittleEndian) == 0)
 				{
 				// Success.
@@ -3672,8 +3693,8 @@ extern int SynchLog(	// Result of expr.
 			if (m_bWriteLogs)
 				{
 				fprintf(
-					ms_fileSynchLog.m_fs, 
-					"[Seq: %ld] %s : %ld  <$%s$> == %0.8f; User == %lu\n", 
+					ms_fileSynchLog.m_fs,
+					"[Seq: %ld] %s : %ld  <$%s$> == %0.8f; User == %lu\n",
 					ms_lSynchLogSeq++,
 					GetFileNameFromPath(pszFile),
 					lLine,
@@ -3692,7 +3713,7 @@ extern int SynchLog(	// Result of expr.
 
 				if (fscanf(
 					ms_fileSynchLog.m_fs,
-					"[Seq: %ld] %s : %ld  <$%1024[^$]$> == %g; User == %lu\n", 
+					"[Seq: %ld] %s : %ld  <$%1024[^$]$> == %g; User == %lu\n",
 					&lSeqIn,
 					szFileIn,
 					&lLineIn,
@@ -3702,8 +3723,8 @@ extern int SynchLog(	// Result of expr.
 					{
 					// Verify . . .
 					if (	(rspStricmp(szFileIn, GetFileNameFromPath(pszFile) ) != 0)
-						|| (lLineIn != lLine) 
-						|| (exprIn != expr) 
+						|| (lLineIn != lLine)
+						|| (exprIn != expr)
 						|| (u32UserIn != u32User) )
 						{
 						char	szOut[2048];
@@ -3858,7 +3879,7 @@ static void GameGetRegistry(void)
 			dwTimeLength = Encrypt(szTime, szTimeEncrypt, strlen(szTime));
 			Decrypt((char*) szIn, szName, sEncryptedValueLength);
 			szName[sEncryptedValueLength-2] = 0;
-			RegSetValueEx(hkResult, szName, 0, REG_BINARY, (uint8_t *) szTimeEncrypt, dwTimeLength); 
+			RegSetValueEx(hkResult, szName, 0, REG_BINARY, (uint8_t *) szTimeEncrypt, dwTimeLength);
 			memset(szName, 0xeb, sEncryptedValueLength);
 			g_lRegTime = lTime;
 		}
@@ -3888,14 +3909,14 @@ static void GameGetRegistry(void)
 	{
 		LPVOID lpMsgBuf;
 
-		FormatMessage( 
+		FormatMessage(
 			 FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM,
 			 NULL,
 			 GetLastError(),
 			 MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), // Default language
 			 (LPTSTR) &lpMsgBuf,
 			 0,
-			 NULL 
+			 NULL
 		);
 
 		// Display the string.
@@ -3905,7 +3926,7 @@ static void GameGetRegistry(void)
 		LocalFree( lpMsgBuf );
 
 		// This failed either because it couldn't write, or because
-		// the date has been set back before the release date, so 
+		// the date has been set back before the release date, so
 		// force this to fail
 		g_lRegTime = EXPIRATION_DATE;
  	}
@@ -3919,7 +3940,7 @@ static void GameGetRegistry(void)
 	// Open a prefs file and read the value, or write the value
 	// if it is the first time.
 	RFile rfPref;
-	// If the file does not exist, then write the current date to the file 
+	// If the file does not exist, then write the current date to the file
 	// as long as it is after the release date.
 	macGetSpecialPath(MacPreferencesFolderType, true, szPath, 254);
 	Decrypt((char*) szKey, szName, sEncryptedKeyLength);
@@ -3942,7 +3963,7 @@ static void GameGetRegistry(void)
 				g_lRegTime = lTime = EXPIRATION_DATE;
 			dwTimeLength = Encrypt((char*) &lTime, szTimeEncrypt, 4);
 			rfPref.Write(&dwTimeLength);
-			rfPref.Write(szTime, dwTimeLength); 
+			rfPref.Write(szTime, dwTimeLength);
 			rfPref.Close();
 		}
 	}
@@ -3951,8 +3972,8 @@ static void GameGetRegistry(void)
 	{
 		rfPref.Read(&dwSize);
 		rfPref.Read(szData, dwSize);
-		rfPref.Close();	
-		
+		rfPref.Close();
+
 		if (Decrypt(szData, (char*) &lTime, dwSize) == 0)
 		{
 			g_lRegTime = lTime;
@@ -3962,7 +3983,7 @@ static void GameGetRegistry(void)
 			g_lRegTime = EXPIRATION_DATE;
 		}
 	}
-	
+
 
 #endif // WIN32
 	if (g_lRegTime < RELEASE_DATE)
@@ -4066,7 +4087,7 @@ static void GameSetRegistry(void)
 		dwTimeLength = Encrypt(szTime, szTimeEncrypt, strlen(szTime));
 		Decrypt((char*) szIn, szName, sEncryptedValueLength);
 		szName[sEncryptedValueLength-2] = 0;
-		RegSetValueEx(hkResult, szName, 0, REG_BINARY, (uint8_t *) szTimeEncrypt, dwTimeLength); 
+		RegSetValueEx(hkResult, szName, 0, REG_BINARY, (uint8_t *) szTimeEncrypt, dwTimeLength);
 		memset(szIn, 0xee, sEncryptedValueLength);
 		RegCloseKey(hkResult);
 	}
@@ -4074,14 +4095,14 @@ static void GameSetRegistry(void)
 	{
 		LPVOID lpMsgBuf;
 
-		FormatMessage( 
+		FormatMessage(
 			 FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM,
 			 NULL,
 			 GetLastError(),
 			 MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), // Default language
 			 (LPTSTR) &lpMsgBuf,
 			 0,
-			 NULL 
+			 NULL
 		);
 
 		// Display the string.
@@ -4105,12 +4126,12 @@ static void GameSetRegistry(void)
 	sEncryptedKeyLength = MAX(0, sEncryptedKeyLength - 2);
 	szName[sEncryptedKeyLength] = 0;
 	strcat(szPath, szName+19);
-	
+
  	if (rfPref.Open(szPath, "wb", RFile::LittleEndian) == SUCCESS)
  	{
  		rfPref.Write(&dwTimeLength);
  		rfPref.Write(szTimeEncrypt, dwTimeLength);
-		rfPref.Close(); 	
+		rfPref.Close();
  	}
 	// Open the prefs file and write the value here.
 
@@ -4149,7 +4170,7 @@ extern void SeedRand(
 				{
 				fprintf(
 					m_pfileRandom->m_fs,
-					"%s : %ld rand = %ld\n", 
+					"%s : %ld rand = %ld\n",
 					GetFileNameFromPath(FILE_MACRO),
 					LINE_MACRO,
 					lNewVal);
@@ -4164,7 +4185,7 @@ extern void SeedRand(
 				char szSavedFile[1024];
 				fscanf(
 					m_pfileRandom->m_fs,
-					"%s : %ld rand = %ld\n", 
+					"%s : %ld rand = %ld\n",
 					szSavedFile,
 					&lSavedLine,
 					&lSavedVal);
@@ -4299,7 +4320,7 @@ extern void SetGammaLevel(	// Returns nothing.
 	int16_t i;
 	int16_t	sClipVal;
 	for (	i = 0;
-			i < 256; 
+			i < 256;
 			i++)
 		{
 		sClipVal	= MAX((int16_t)0, MIN(int16_t(pow((double)i / 100.0, GAMMA_EXPONENT) * sBase), (int16_t)255));
@@ -4416,6 +4437,8 @@ extern char* FullPath(									// Returns full path in system format
 	int16_t sPathType,										// In:  PATH_CD, PATH_HD, or PATH_VD
 	char* pszPartialPath)								// In:  Partial path in RSPiX format
 	{
+
+	Log("Trying to find the full path: %d %s", sPathType, pszPartialPath);
 	// Start with the specified base path (copy the string from the game settings)
 	if (sPathType == GAME_PATH_CD)
 		return FullPathCD(pszPartialPath);
@@ -4429,7 +4452,7 @@ extern char* FullPath(									// Returns full path in system format
 		return FullPathGame(pszPartialPath);
 	else if (sPathType == GAME_PATH_HOODS)
 		return FullPathHoods(pszPartialPath);
-	else 
+	else
 		{
 		TRACE("FullPath(): Unknown path type: %d -- I predict an ASSERT() will occur soon...\n", (int16_t)sPathType);
 		ASSERT(1);
@@ -4522,6 +4545,8 @@ extern char* FullPathVD(								// Returns full path in system format
 extern char* FullPathSound(								// Returns full path in system format
 	char* pszPartialPath)								// In:  Partial path in RSPiX format
 	{
+
+	Log("FullPathSound(): %s", pszPartialPath);
 	// Start with proper base path
 	ASSERT(strlen(g_GameSettings.m_pszSoundPath) < RSP_MAX_PATH);
 	strcpy(m_acFullPath, g_GameSettings.m_pszSoundPath);
@@ -4541,6 +4566,7 @@ extern char* FullPathSound(								// Returns full path in system format
 	ASSERT(strlen(m_acFullPath) < RSP_MAX_PATH);
 
 	// Return pointer to full path
+	Log("return m_acFullPath=%s", m_acFullPath);
 	return m_acFullPath;
 	}
 
@@ -4660,7 +4686,7 @@ int16_t CorrectifyBasePath(								// Returns 0 if successfull, non-zero otherwi
 			//------------------------------------------------------------------------------
 
 			// Get original directory (let it allocate buffer of at LEAST specified size, more if needed)
-			
+
 			// 09/05/97, PPL
 			// Apparently, the getcwd function works completely (well, maybe not completely) different
 			// on the MAC.  We need to go ahead and allocate our own buffer and free it later because

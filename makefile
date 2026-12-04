@@ -54,17 +54,20 @@ LIBS := -specs=$(DEVKITPRO)/libogc/share/rvl.specs \
         -lwiiuse \
         -lwiikeyboard \
         -lbte \
+        -lfat \
         -logc \
         -Wl,--end-group \
         -lm
 
 # CFLAGS += -march=armv8-a -mtune=cortex-a57 -mtp=soft -fPIE
-CFLAGS += -DGEKKO -D__WII__ \
-           #-mrvl \
+CFLAGS += -DGEKKO -D__WII__ -D__wii__ \
+          -DSD_LOGGING \
+	  #-mrvl \
           -mcpu=750 \
           # -meabi \
           -mhard-float \
-          -O2
+          -O2 \
+	  -DSYS_ENDIAN_BIG=1
 CLIENTEXE := $(BINDIR)/$(OUTPUT).elf
  
  
@@ -163,7 +166,8 @@ SRCS := \
 	menus.cpp \
 	play.cpp \
 	SampleMaster.cpp \
-	title.cpp
+	title.cpp \
+	WiiLogger.cpp
 
 RSSRCS := \
 	RSPiX/Src/BLUE/unix/Bdebug.cpp \
@@ -281,11 +285,12 @@ ifeq ($(strip $(macosx)),true)
 endif
 
 # defines the game needs...
-CFLAGS += -DLOCALE=US -DTARGET=POSTAL_2015 -DSWITCH
+CFLAGS += -DLOCALE=US -DTARGET=POSTAL_2015 # -DSWITCH
 
 # includes ...
 CFLAGS += -I$(SRCDIR)
-CFLAGS += -I$(SRCDIR)/SDL2/include
+# CFLAGS += -I$(SRCDIR)/SDL2/include
+CFLAGS += -I$(DEVKITPRO)/portlibs/wii/include/SDL2
 CFLAGS += -I$(SRCDIR)/RSPiX
 CFLAGS += -I$(SRCDIR)/RSPiX/Inc
 CFLAGS += -I$(SRCDIR)/RSPiX/Src
@@ -301,9 +306,8 @@ CFLAGS += -I$(SRCDIR)/RSPiX/Src/ORANGE/Multigrid
 CFLAGS += -I$(SRCDIR)/RSPiX/Src/GREEN/Image
 CFLAGS += -I$(SRCDIR)/WishPiX
 CFLAGS += -I$(SRCDIR)/WishPiX/Spry
-CFLAGS += -I$(DEVKITPRO)/libnx/include
- 
-
+# CFLAGS += -I$(DEVKITPRO)/libnx/include/
+CFLAGS += -I$(DEVKITPRO)/libogc/include/ 
 CFLAGS += -DALLOW_TWINSTICK
 
 .PHONY: all bindir

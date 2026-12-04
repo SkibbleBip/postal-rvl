@@ -18,7 +18,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 //
 //	bdebug.cpp
-// 
+//
 // History:
 //		05/30/96 JMI	Started.
 //
@@ -37,7 +37,7 @@
 //							1024 bytes.  Changed ASSERT's string to same.
 //
 //		11/19/97	JMI	Added more debug output options via macros:
-//							RSP_DEBUG_OUT_MESSAGEBOX, RSP_DEBUG_OUT_FILE, 
+//							RSP_DEBUG_OUT_MESSAGEBOX, RSP_DEBUG_OUT_FILE,
 //							RSP_DEBUG_ASSERT_PASSIVE, & RSP_TRACE_LOG_NAME.
 //							See below for details.
 //
@@ -110,22 +110,28 @@ char* Debug_FileName(char* pszPath)
 // Output a formatted debug string to the debug terminal/window.
 //
 ///////////////////////////////////////////////////////////////////////////////
+
+#include "WiiLogger.h"
 void rspTrace(char *frmt, ... )
 	{
- 
-#if 0 
-		va_list varp;
-		  
-		va_start(varp, frmt);    
- 
-		vfprintf(stderr, frmt, varp);
- 
 
- 
-	 FILE*	fs	= NULL;	// NOTE that we never fclose this so we can get 
+	va_list args;
+        va_start(args, frmt);
+        Log(LOG_TYPE::LOG_NOTICE, frmt, args);
+        va_end(args);
+#if 0
+		va_list varp;
+
+		va_start(varp, frmt);
+
+		vfprintf(stderr, frmt, varp);
+
+
+
+	 FILE*	fs	= NULL;	// NOTE that we never fclose this so we can get
 										// EVERY LAST TRACE -- so this may show up as
 										// a leak.  The system will close it though.
-	// If not yet open . . . 
+	// If not yet open . . .
 	if (fs == NULL)
 		{
 		// Attempt to open (Note that we never close this -- the system does).
@@ -133,14 +139,14 @@ void rspTrace(char *frmt, ... )
 		fs	= fopen("TRACE.TXT", "a+");
 		if (fs)
 		{
-			 
+
 			char szOutput[512];
 			vsnprintf(szOutput, 512, frmt, varp);
 			fprintf(fs, szOutput);
-			fclose(fs);				
+			fclose(fs);
 		}
 		}
-	
+
 
 		va_end(varp);
  #endif

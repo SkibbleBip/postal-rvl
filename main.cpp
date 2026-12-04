@@ -26,7 +26,7 @@
 //		02/04/97	JMI	Now defaults to using RSP_DOSYSTEM_SLEEP instead of
 //							RSP_DOSYSTEM_HOGCPU for rspSetDoSystemMode().
 //
-//		02/19/97	JMI	rspInitBlue was being called before 
+//		02/19/97	JMI	rspInitBlue was being called before
 //							rspSetWin32Video/AudioType().
 //
 //		02/21/97	JMI	Now gets specific display settings from game settings(INI).
@@ -89,18 +89,18 @@
 //		09/09/97	JMI	Added check of INI flag in setting of Blue Shield Cursor
 //							Mode on PC.
 //
-//		09/25/97	JMI	Now, on the PC, when setting the video type, sets the 
+//		09/25/97	JMI	Now, on the PC, when setting the video type, sets the
 //							rspLock/Unlock behavior to be strict even when in simpler
 //							modes that don't require that level of behavior (like GDI).
 //
 //		10/09/97	JMI	Added g_pszVideoChangeDepthErrorUnderGDI_s in the event
-//							the colordepth could not be changed and the user had 
+//							the colordepth could not be changed and the user had
 //							specified to use GDI (i.e., not DirectX).
 //
 //		10/21/97	JMI	Put back the play movie hack.  Also, added ability to turn
 //							it off via the INI.
 //
-//		10/21/97	JMI	Now disables RipCord static logo only if movie successfully 
+//		10/21/97	JMI	Now disables RipCord static logo only if movie successfully
 //							plays.
 //
 //		10/24/97	JMI	Now switches the video mode back if AVI changes (this seems
@@ -117,11 +117,96 @@
 //
 ////////////////////////////////////////////////////////////////////////////////
 #define MAIN_CPP
+#define SDL_MAIN_HANDLED // friggin SDL hijacks main()
 
 #ifdef WIN32
     #include <direct.h>
 #else
     #include <sys/time.h>
+#endif
+
+
+#include <gccore.h>
+#include <ogc/console.h>
+#include <fat.h>
+#include <errno.h>
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include "WiiLogger.h"
+
+
+static void InitDebugConsole()
+{
+    VIDEO_Init();
+
+    GXRModeObj* rmode = VIDEO_GetPreferredMode(NULL);
+
+    void* xfb = MEM_K0_TO_K1(
+        SYS_AllocateFramebuffer(rmode)
+    );
+
+    console_init(
+        xfb,
+        20, 20,
+        rmode->fbWidth,
+        rmode->xfbHeight,
+        rmode->fbWidth * VI_DISPLAY_PIX_SZ
+    );
+
+    VIDEO_Configure(rmode);
+    VIDEO_SetNextFramebuffer(xfb);
+    VIDEO_SetBlack(FALSE);
+    VIDEO_Flush();
+    VIDEO_WaitVSync();
+
+    if (rmode->viTVMode & VI_NON_INTERLACE)
+        VIDEO_WaitVSync();
+}
+
+
+#if defined(GEKKO)
+    #include <fat.h>
+    #include <errno.h>
+    #include <stdio.h>
+    #include <string.h>
+    #include <unistd.h>
+
+    // The Homebrew Channel layout keeps boot.dol and the game data together.
+    // Override this at build time if the game is installed elsewhere.
+    #ifndef POSTAL_SD_ROOT
+        #define POSTAL_SD_ROOT "sd:/apps/postal"
+    #endif
+
+    static bool PostalInitFilesystem(void)
+{
+    Log(LOG_TYPE::LOG_DEBUG, "Postal startup\n");
+    Log(LOG_TYPE::LOG_DEBUG, "Initializing SD filesystem...\n");
+
+    bool result = fatInitDefault();
+
+    Log("fatInitDefault() returned: %d\n", result);
+
+    if (!result)
+        return false;
+
+    Log(LOG_TYPE::LOG_DEBUG, "Changing directory...\n");
+
+    int rc = chdir("sd:/apps/postal");
+
+    Log(LOG_TYPE::LOG_DEBUG, "chdir() returned: %d\n", rc);
+
+    if (rc != 0)
+        Log(LOG_TYPE::LOG_DEBUG, "Error: %s\n", strerror(errno));
+
+
+    if (rc != 0)
+        return false;
+
+    Log(LOG_TYPE::LOG_DEBUG, "SD filesystem initialized successfully!\n");
+
+    return true;
+}
 #endif
 
 #include "RSPiX.h"
@@ -202,9 +287,9 @@ static int16_t SetupVideo(					// Returns 0 on success.
 #endif
 	// If "use current settings" is specified, we get the current device settings
 	// instead of using those specified in the prefs file.
-	
+
 	TRACE("rspGetVideoMode\n");
-	
+
 	if (sUseCurrentDeviceDimensions != FALSE)
 		rspGetVideoMode(NULL, &sDeviceWidth, &sDeviceHeight);
 
@@ -402,11 +487,13 @@ static void assert_types_are_sane(void)
     ASSERT(sizeof (U64) == 8);
 
     U32 val = 0x02000001;
-#if SYS_ENDIAN_BIG
+
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
     ASSERT(*((U8*) &val) == 0x02);
 #else
     ASSERT(*((U8*) &val) == 0x01);
 #endif
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -761,6 +848,37 @@ int main(int argc, char **argv)
     _argc = argc;
     _argv = argv;
 
+#if defined(GEKKO)
+    // Must happen before opening POSTAL.INI or any other game resources.
+    //InitDebugConsole();
+    SYS_STDIO_Report(true);
+
+    bool sd_ok = fatInitDefault();
+    int chdir_result = 0;
+    if(sd_ok){
+        chdir_result = chdir("sd:/apps/postal");
+    }
+    if(chdir_result == 0){
+        int ret = Init_Log();
+        if(ret != 0){
+                return 1;
+        }
+        Log("Successfully set up Logger");
+    }
+    else{
+        Log(LOG_TYPE::LOG_ERROR, "Failed to set up Logger");
+    }
+
+    if(sd_ok){
+        Log("fatInitDefault(): %s", "SUCCESS");
+    }
+    if(chdir_result == 0){
+        Log("chdir(): %s", "SUCCESS");
+    }
+
+
+#endif
+
     assert_types_are_sane();
     rspPlatformInit();
 
@@ -768,6 +886,7 @@ int main(int argc, char **argv)
     if (!prepareSteamworks())
         return 1;
     #endif
+
 
 	//------------------------------------------------------------------------
 	// Get hardware-related settings from prefs file
@@ -786,13 +905,15 @@ int main(int argc, char **argv)
 		int16_t sDeviceWidth;
 		int16_t sDeviceHeight;
 		int16_t	sUseCurrentDeviceDimensions;
-		
+
 		TRACE("ssefsfd\n");
-		
-		
+                Log(LOG_TYPE::LOG_NOTICE, "Opened prefs");
+
 		prefs.GetVal("Video", "DeviceWidth", MAIN_SCREEN_MIN_WIDTH, &sDeviceWidth);
 		prefs.GetVal("Video", "DeviceHeight", MAIN_SCREEN_MIN_HEIGHT, &sDeviceHeight);
 		prefs.GetVal("Video", "UseCurrentDeviceDimensions", 1, &sUseCurrentDeviceDimensions);
+
+                Log(LOG_TYPE::LOG_DEBUG, "Video Properties: width=%d height=%d use?=%d", sDeviceWidth, sDeviceHeight, sUseCurrentDeviceDimensions);
 
 		// Get audio preferences
 		int16_t	sAudioSamplesPerSec;
@@ -804,9 +925,11 @@ int main(int argc, char **argv)
 		prefs.GetVal("Audio", "DeviceBufTime", MAIN_AUDIO_BUFTIME, &sBufTime);
 		prefs.GetVal("Audio", "MixBits", 16, &sMixBitsPerSample);
 
+                Log(LOG_TYPE::LOG_DEBUG, "Audio Properties: sAudioSamplesPerSec=%d sDeviceBitsPerSample=%d sBufTime=%d sMixBitsPerSample=%d", sAudioSamplesPerSec, sDeviceBitsPerSample, sBufTime, sMixBitsPerSample);
+
 		// Close preferences file
 		prefs.Close();
-
+                Log(LOG_TYPE::LOG_DEBUG, "CLosed prefs");
 
 		// Make sure no errors occurred
 		if (prefs.IsError() == 0)
@@ -817,12 +940,13 @@ int main(int argc, char **argv)
 			//---------------------------------------------------------------------------
 			if (rspInitBlue() == 0)
 				{
+				Log("Begin Init RSP Blue");
 
 // Turn on profile (if enabled via macro)
 rspProfileOn();
 
 // Set profile report file name
-rspSetProfileOutput("profile.out");	
+rspSetProfileOutput("profile.out");
 
 				//------------------------------------------------------------------------
 				// Set system stuff
@@ -830,8 +954,9 @@ rspSetProfileOutput("profile.out");
 
 				// Set app name
 				rspSetApplicationName(g_pszAppName);
-				
-				
+				Log("One");
+
+
 #if defined(_DEBUG)
 				// Set mode to minimum use of CPU
 				rspSetDoSystemMode(RSP_DOSYSTEM_SLEEP);
@@ -839,7 +964,7 @@ rspSetProfileOutput("profile.out");
 				// Set mode to maximum use of CPU
 				rspSetDoSystemMode(RSP_DOSYSTEM_HOGCPU);
 #endif
-
+                                Log("Two");
 				//------------------------------------------------------------------------
 				// Setup video
 				//------------------------------------------------------------------------
@@ -848,12 +973,12 @@ rspSetProfileOutput("profile.out");
 					sUseCurrentDeviceDimensions,	// In:  1 to use current video area.
 					sDeviceWidth,						// In:  Desired video hardware width.
 					sDeviceHeight);					// In:  Desired video hardware height.
-
+                                Log("SetupVideo result: %d", sResult);
 				if (sResult == 0)
 					{
 					// Set Win32 static colors and lock them.
 					rspSetWin32StaticColors(1);
-					
+
 					//---------------------------------------------------------------
 					// Setup audio
 					//---------------------------------------------------------------
@@ -885,7 +1010,7 @@ rspSetProfileOutput("profile.out");
 								MAIN_AUDIO_MAXBUFTIME,
 								sMixBitsPerSample,
 								sMixBitsPerSample);
-
+                                                        Log("SetMode return: %d", sResult);
 							switch (sResult)
 								{
 								case 0:
@@ -915,7 +1040,7 @@ rspSetProfileOutput("profile.out");
 									// user can choose what to do.
 									bDone	= true;
 									break;
-								}
+								} // switch
 
 							} while (bDone == false);
 
@@ -923,6 +1048,7 @@ rspSetProfileOutput("profile.out");
 						if (sResult == 0)
 							{
 							bRetry = false;
+							Log("Set bRetry to false");
 							}
 						else
 							{
@@ -932,10 +1058,10 @@ rspSetProfileOutput("profile.out");
 								(float)sAudioSamplesPerSec/(float)1000,
 								(int16_t)sDeviceBitsPerSample,
 								(MAIN_AUDIO_CHANNELS == 1) ? "Mono" : "Stereo");
-							
+
 							// Default to generic error.
 							char*	pszMsg;
-							uint16_t usFlags; 
+							uint16_t usFlags;
 							// Try to find a better one, though, based on the return value.
 							switch (sResult)
 								{
@@ -956,11 +1082,11 @@ rspSetProfileOutput("profile.out");
 										// Fall back on our most Vanilla mode.
 										sAudioSamplesPerSec		= MAIN_VANILLA_AUDIO_RATE;
 										sDeviceBitsPerSample		= MAIN_VANILLA_AUDIO_BITS;
-										
+
 										// Should we alter sMixBitsPerSample????
 										// Let's not -- that way they should be able to use the
 										// assets they originally installed.
-										
+
 										// Remember.
 										bSwitchedToVanillaSettings	= true;
 										}
@@ -985,7 +1111,7 @@ rspSetProfileOutput("profile.out");
 								{
 								case RSP_MB_RET_NO:
 								case RSP_MB_RET_ABORT:
-									// To abort, just clear the retry flag.  
+									// To abort, just clear the retry flag.
 									// Keep the error, though.
 									bRetry = false;
 									break;
@@ -1001,10 +1127,12 @@ rspSetProfileOutput("profile.out");
 									break;
 								}
 							}
-						}
+                                                Log("Retrying...");
+						} // while (bRetry)
 
 					if (sResult == 0)
 						{
+						Log("Ready to start the game");
 
 						//------------------------------------------------------------
 						// Run the game
@@ -1014,11 +1142,12 @@ rspSetProfileOutput("profile.out");
 						rspHideMouseCursor();
 
 						// Run the game
+						Log("TheGame()");
 						TheGame();
-
+                                                Log("TheGame() - Exited");
 						// Restore system cursor
 						rspShowMouseCursor();
-						
+
 						// Kill audio
 						RMix::KillMode();
 						}
@@ -1036,26 +1165,30 @@ rspProfileOff();
 			else
 				{
 				// Can't init blue
-				TRACE("main(): Error returned by rspInitBlue()!\n");
+				/*TRACE*/Log(LOG_TYPE::LOG_ERROR, "main(): Error returned by rspInitBlue()!\n");
 				rspMsgBox(RSP_MB_ICN_STOP | RSP_MB_BUT_OK, g_pszCriticalErrorTitle, g_pszBadBlueInit);
 				}
 			}
 		else
 			{
 			// Error reading preference file
-			TRACE("main(): Error reading prefs file!\n");
+			/*TRACE*/Log(LOG_TYPE::LOG_ERROR, "main(): Error reading prefs file!\n");
 			rspMsgBox(RSP_MB_ICN_STOP | RSP_MB_BUT_OK, g_pszCriticalErrorTitle, g_pszPrefReadError);
 			}
 		}
 	else
 		{
 		// Can't open preference file
-		TRACE("main(): Couldn't open prefs file: %s !\n", g_pszPrefFileName);
+		/*TRACE*/Log(LOG_TYPE::LOG_WARN, "main(): Couldn't open prefs file: %s !\n", g_pszPrefFileName);
 		rspMsgBox(RSP_MB_ICN_STOP | RSP_MB_BUT_OK, g_pszCriticalErrorTitle, g_pszPrefOpenError);
 		}
+    Log(LOG_TYPE::LOG_NOTICE, "Returned 0");
+//        while (true)
+//        VIDEO_WaitVSync();
 
     return 0;
-	}
+
+	} // end main()
 
 
 ////////////////////////////////////////////////////////////////////////////////

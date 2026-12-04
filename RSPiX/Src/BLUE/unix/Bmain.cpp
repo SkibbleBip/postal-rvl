@@ -18,7 +18,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 //
 //	bmain.cpp
-// 
+//
 // History: 06/03/2004  RCG added.
 //
 //////////////////////////////////////////////////////////////////////////////
@@ -46,6 +46,8 @@
 // Blue //////////////////////////////////////////////////////////////////////
 #include "SDL.h"
 #include "BLUE/Blue.h"
+#include <gccore.h>
+#include <wiikeyboard/keyboard.h>
 
 SDL_Window *sdlWindow = NULL;
 SDL_Surface *sdlShadowSurface = NULL;
@@ -54,12 +56,12 @@ bool mouse_grabbed = false;
 static int16_t ms_sQuit = 0;
 
 //////////////////////////////////////////////////////////////////////////////
-// 
+//
 //	Call this to init the blue library.  Calls init in the various blue modules
 // that needing an init call.
 //
 // Returns 0 on success.
-// 
+//
 //////////////////////////////////////////////////////////////////////////////
 
 extern void Disp_Init(void);
@@ -79,6 +81,15 @@ int16_t rspInitBlue(void)
     }
 #endif
 
+#ifdef GEKKO
+        // needed for processing keyboard commands in wii
+        if (KEYBOARD_Init(NULL) < 0)
+        {
+                TRACE("KEYBOARD_Init() failed.\n");
+                sRes = -1;
+        }
+#endif // GEKKO
+
 	if (SDL_Init(SDL_INIT_VIDEO) == -1)
 	{
 		TRACE("SDL_Init() failed: %s.\n", SDL_GetError());
@@ -86,19 +97,19 @@ int16_t rspInitBlue(void)
 	}
 
 	Disp_Init();
-    Key_Init();
-    Joy_Init();
+        Key_Init();
+        Joy_Init();
 
 	return sRes;
 	}
-		
+
 
 //////////////////////////////////////////////////////////////////////////////
-// 
+//
 //	Call this to kill the blue library (IF you called Blu_Init).
 //
 // Returns nothing.
-// 
+//
 //////////////////////////////////////////////////////////////////////////////
 void rspKillBlue(void)
 	{
@@ -107,11 +118,11 @@ void rspKillBlue(void)
 	}
 
 //////////////////////////////////////////////////////////////////////////////
-// 
+//
 // Does tasks critical to Windows:
 //		- Services our Windows message queue.
 // Returns nothing.
-// 
+//
 //////////////////////////////////////////////////////////////////////////////
 
 extern void rspSetQuitStatus(int16_t sQuitStatus);
@@ -161,12 +172,12 @@ extern void rspDoSystem(void)										// Returns nothing.
 	}
 
 //////////////////////////////////////////////////////////////////////////////
-// 
+//
 // Sets the current mode with which the rspDoSystem cooperates with the OS.
-// 
+//
 //////////////////////////////////////////////////////////////////////////////
 extern void rspSetDoSystemMode(	// Returns nothing.
-	int16_t sCooperativeLevel)		// In:  One of the RSP_DOSYSTEM_* macros 
+	int16_t sCooperativeLevel)		// In:  One of the RSP_DOSYSTEM_* macros
 											// defining what level of cooperation to use.
 	{
         /* no-op */
