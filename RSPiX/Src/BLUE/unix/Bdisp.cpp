@@ -32,7 +32,9 @@
 #include "ORANGE/CDT/slist.h"
 
 #include <ctype.h>
-
+#ifdef GEKKO
+#include <ogc/cache.h>
+#endif
 extern SDL_Window *sdlWindow;
 static char *sdlAppName;
 static SDL_Renderer *sdlRenderer;
@@ -54,7 +56,16 @@ typedef struct		// Stores information on usable video modes.
 
 static RSList<VIDEO_MODE, int16_t>	slvmModes;	// List of available video modes.
 
-typedef union { struct { Uint8 b; Uint8 g; Uint8 r; Uint8 a; }; Uint32 argb; } ArgbColor;
+//typedef union { struct { Uint8 b; Uint8 g; Uint8 r; Uint8 a; }; Uint32 argb; } ArgbColor;
+typedef union {
+    struct {
+        Uint8 a;
+        Uint8 r;
+        Uint8 g;
+        Uint8 b;
+    };
+    Uint32 argb;
+} ArgbColor;
 static ArgbColor	apeApp[256];				// App's palette.  The palette
 														// entries the App actually set.
 //Unused! Why?
@@ -829,9 +840,11 @@ extern void rspCacheDirtyRect(
 {
 }
 
+
 extern void rspPresentFrame(void)
 {
     if (!sdlWindow) return;
+
 
     // !!! FIXME: I imagine this is not fast. Maybe keep the dirty rect code at least?
     ASSERT(sizeof (apeApp[0]) == sizeof (Uint32));
@@ -839,19 +852,53 @@ extern void rspPresentFrame(void)
     Uint32 *dst = TexturePointer;
     for (int y = 0; y < FramebufferHeight; y++)
     {
-        for (int x = 0; x < FramebufferWidth; x++, src++, dst++)
-#ifdef GEKKO
-// wii is big-endian, which messes up the byte order for the RGB
-            *dst = __builtin_bswap32(apeApp[*src].argb);
-#else
+        for (int x = 0; x < FramebufferWidth; x++, src++, dst++){
             *dst = apeApp[*src].argb;
-#endif // GEKKO
+
         }
+    }
+
+#ifdef GEKKO
+static int testPixelY = 0;
+
+//magic pixel. there's something wrong with how ogc-SDL2 handles the frame being drawn,
+// for some reason an update to the buffer right before we flush it needs to occur
+// and it's done by racing up and down on the raw frame. if we dont do this, in the menu
+// (and possibly elsewhere) then the display freezes randomly when making selections in the menu
+// and the only way to get it to update is to alter a pixel in some way up and down the left
+// we choose the alter the alpha because it's not used in the final render, and any other channel
+// would result in a visible flickering pixel.
+// I have no damn clue why the hell this happens, but it works if we just race up and down with
+// this magic pixel.
+TexturePointer[testPixelY * FramebufferWidth] &= 0x00FFFFFF;
+
+testPixelY+=FramebufferHeight / 4;
+
+if (testPixelY >= FramebufferHeight)
+    testPixelY = 0;
+#endif
+
+
+// Repeat the known-working cursor-region operation.
+/*for (int y = coordy; y < coordy + 100; y++)
+{
+    for (int x = coordx; x < coordx + 100; x++)
+    {
+
+        if(y * FramebufferWidth + x <FramebufferHeight *  FramebufferWidth);
+        TexturePointer[y * FramebufferWidth + x] = 0x000000FF;
+    }
+}*/
+
+
+//TRACE("FramebufferWidth=%d FramebufferHeight=%d", FramebufferWidth, FramebufferHeight);
+
 
     SDL_UpdateTexture(sdlTexture, NULL, TexturePointer, FramebufferWidth * 4);
     SDL_RenderClear(sdlRenderer);
     SDL_RenderCopy(sdlRenderer, sdlTexture, NULL, NULL);
     SDL_RenderPresent(sdlRenderer);  // off to the screen with you.
+
 
     static Uint32 lastframeticks = 0;
     const Uint32 now = SDL_GetTicks();
