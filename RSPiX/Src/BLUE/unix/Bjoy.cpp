@@ -270,6 +270,8 @@ extern void rspUpdateJoy(int16_t sJoy)
                 sizeof(JoyState)
         );
 
+        ms_ajsCurr[sJoy].u32Axes = 0;
+
 
         if(Wiimote::isError()){
                 return;
@@ -280,8 +282,9 @@ extern void rspUpdateJoy(int16_t sJoy)
                 Log(LOG_TYPE::LOG_ERROR, "Failed to WPAD_ScanPads(): %d", events);
                 return;
         }
-
-        uint32_t buttons = Wiimote::getButtons();
+///****************************************
+/// Button mapping
+    uint32_t buttons = Wiimote::getButtons();
 
     if (buttons & WPAD_BUTTON_A)
         ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_1;
@@ -311,11 +314,13 @@ extern void rspUpdateJoy(int16_t sJoy)
         ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_7;
         // pause menu
 
-    //if (buttons & WPAD_BUTTON_UP)
-    //    ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_8;
+    if (buttons & WPAD_BUTTON_UP)
+        ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_8;
+        // mapped only to menu
 
-    //if (buttons & WPAD_BUTTON_DOWN)
-    //    ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_9;
+    if (buttons & WPAD_BUTTON_DOWN)
+        ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_9;
+        // mapped only to menu
 
     if (buttons & WPAD_BUTTON_LEFT)
         ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_10;
@@ -333,6 +338,20 @@ extern void rspUpdateJoy(int16_t sJoy)
         ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_5;
         // run/sprint
 
+
+
+///************
+/// nunchuk analogue stick
+        bool nunchuk_ret = Wiimote::getNunchuck(&ms_ajsCurr[sJoy].u32Axes, RSP_JOY_X_POS, RSP_JOY_X_NEG, RSP_JOY_Y_POS, RSP_JOY_Y_NEG);
+        if(!nunchuk_ret){
+                Log(LOG_TYPE::LOG_WARN, "Did not fetch nunchuk values");
+        }
+        else{
+            //Log(LOG_TYPE::LOG_DEBUG, "nunchuk: %u", ms_ajsCurr[sJoy].u32Axes);
+
+        }
+
+        Log("Buttons: %u stick: %u", ms_ajsCurr[sJoy].u32Buttons, ms_ajsCurr[sJoy].u32Axes);
 
 
 #else

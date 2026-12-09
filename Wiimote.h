@@ -21,7 +21,7 @@ public:
 
         static uint32_t getButtons(void);
         static bool getPointer(float* x, float* y);
-        static bool getNunchuck(float* x, float* y);
+        static bool getNunchuck(uint32_t* axis, const uint32_t x_pos, const uint32_t x_neg, const uint32_t y_pos, const uint32_t y_neg);
         static int32_t scanWiimote(void);
 };
 

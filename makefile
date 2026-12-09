@@ -309,7 +309,7 @@ CFLAGS += -I$(SRCDIR)/WishPiX
 CFLAGS += -I$(SRCDIR)/WishPiX/Spry
 # CFLAGS += -I$(DEVKITPRO)/libnx/include/
 CFLAGS += -I$(DEVKITPRO)/libogc/include/ 
-CFLAGS += -DALLOW_TWINSTICK
+# CFLAGS += -DALLOW_TWINSTICK
 
 .PHONY: all bindir
 
