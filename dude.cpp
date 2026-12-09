@@ -76,8 +76,8 @@
 //							For the mapping from 3D to 2D, now does not take radius
 //							into account b/c the scene actually draws relative to the
 //							origin.
-//							Added UpdateRadius() function to get the current 
-//							m_sSphereRadius of the guy.  But this is incorrect b/c 
+//							Added UpdateRadius() function to get the current
+//							m_sSphereRadius of the guy.  But this is incorrect b/c
 //							we should not be using m_sSphereRadius, but instead some-
 //							thing like m_sCylinderR and m_sCylinderH to determine
 //							the xray position, EditRect(), and EditHotSpot().
@@ -103,7 +103,7 @@
 //
 //		02/19/97	JMI	Enhanced SetState().  Not it checks via its current state
 //							if it's okay to change to the new state, and if it's okay,
-//							cleans up the old state, sets the new state, and returns 
+//							cleans up the old state, sets the new state, and returns
 //							true, if successful.
 //
 //		02/19/97	JMI	Added shoot while still and while running.
@@ -129,15 +129,15 @@
 //
 //		02/20/97	JMI	Now processes delete message.
 //
-//		02/20/97	JMI	Added blood and now sets m_sprite flags only once (in 
+//		02/20/97	JMI	Added blood and now sets m_sprite flags only once (in
 //							Init()).
 //
-//		02/21/97	JMI	Had forgotten to release the 3d/main_shot.* resource.  
+//		02/21/97	JMI	Had forgotten to release the 3d/main_shot.* resource.
 //							Fixed.
 //
 //		02/21/97	JMI	ThrowRelease was allowing any state change when it was the
 //							current state.
-//							Also, now if the dude changes animations during a throw, 
+//							Also, now if the dude changes animations during a throw,
 //							the grenade just drops instead of exploding immediately.
 //
 //		02/21/97	JMI	The grenade now rolls off randomly when dropped accidently.
@@ -172,13 +172,13 @@
 //		02/26/97	JMI	Now <Control> fires weapon and <Alt> throws grenade.
 //
 //		03/03/97	JMI	Added m_statePersistent.
-//							Now sets m_statePersistent if State_Damage interrupts 
+//							Now sets m_statePersistent if State_Damage interrupts
 //							State_Burning.
 //
 //		03/03/97	JMI	Now passes CSmash::Dead as a bit that FireDeluxe() will not
 //							hit.
 //							Now sets m_smash.m_bits to include CSmash::Dead when we
-//							reach State_Dead and removes it again when be leave 
+//							reach State_Dead and removes it again when be leave
 //							State_Dead.
 //
 //		03/03/97	JMI	Added states for strafing and multiweapon logic.
@@ -196,9 +196,9 @@
 //							Now uses real strafe animations.
 //							Moved stuff I was incorrectly doing in Render() into
 //							Update() so CDude now uses CCharacter::Render().
-//							Update() now uses functions in CCharacter (i.e., 
-//							UpdateVelocities(), GetNewPosition(), and 
-//							MakeValidPosition() ) to process acceleration, 
+//							Update() now uses functions in CCharacter (i.e.,
+//							UpdateVelocities(), GetNewPosition(), and
+//							MakeValidPosition() ) to process acceleration,
 //							velocities, and positions.
 //
 //		03/04/97	JMI	Got rid of #if 0'd out code in Update().
@@ -240,7 +240,7 @@
 //		03/06/97	JMI	Changed fudge factor delay for suicide brain splat to
 //							1400 ms (was 700 ms).
 //
-//		03/06/97	JMI	User can no longer influence velocity when dude is being 
+//		03/06/97	JMI	User can no longer influence velocity when dude is being
 //							shot.
 //
 //		03/13/97	JMI	Added EditModify() member function.
@@ -256,7 +256,7 @@
 //							Now can run out of bullets.
 //							BUG:  Wierd glitchiness when firing empty gun and running
 //							which is exaggerated by the distance between shots.  Longer
-//							times between empty shots seem to cause more noticable 
+//							times between empty shots seem to cause more noticable
 //							glitches.
 //
 //		03/13/97	JMI	Dude now takes additional burn damage while on fire.
@@ -280,7 +280,7 @@
 //							and then ignored the rotation value when dying, the net
 //							effect was the guy would snap to rotation 0, when dying.
 //							Fixed.
-//							Also, when I switched to having the guy get damaged 
+//							Also, when I switched to having the guy get damaged
 //							more than just once by the same fire, it caused the dude
 //							to react to fire even if we was previously dead.  Fixed.
 //
@@ -302,7 +302,7 @@
 //		04/01/97	JMI	UINPUT now stores the delta rotation in the first 10 bits
 //							as 0..720 representing delta values between -360 and 360.
 //
-//		04/02/97	JMI	Changed all resource animation names to use the 
+//		04/02/97	JMI	Changed all resource animation names to use the
 //							CREATERESNAMES macro that some were already using.
 //
 //		04/02/97	JMI	OnExplosionMsg() now beefs up his vertical velocity due to
@@ -363,7 +363,7 @@
 //
 //		04/22/97	JMI	Fixed my use of shadow even though currently that code does
 //							not get used.
-//							Also, changed STATUS_FONT_SIZE from 24 to 26 which is a 
+//							Also, changed STATUS_FONT_SIZE from 24 to 26 which is a
 //							currently cached scale for the g_fontBig.
 //							Also, disabled jump for current demo for GT.
 //
@@ -371,7 +371,7 @@
 //
 //		04/23/97	JMI	Now just uses a test version of IsPathClear().
 //
-//		04/23/97	JMI	Now our bullets can hit Characters, Miscs, Mines,  
+//		04/23/97	JMI	Now our bullets can hit Characters, Miscs, Mines,
 //							Barrels, and Fire.
 //
 //		04/23/97	JMI	Disabled IsPathClear() test.
@@ -402,8 +402,8 @@
 //		04/29/97	JMI	Changed CAnim3D::Get()'s over to new version that does not
 //							require an array of char pointers.
 //							Added m_animPickPut for picking up and putting things down.
-//							Also, added mine weapon.  You cannot choose the type now,  
-//							though (it's the default which is proximity).              
+//							Also, added mine weapon.  You cannot choose the type now,
+//							though (it's the default which is proximity).
 //
 //		04/29/97	JMI	I was unnecessarily making the dude go into State_Rise
 //							after the State_PutDown animation finished.  But, as it
@@ -412,16 +412,16 @@
 //
 //		04/29/97	JMI	Flame thrower would only work while not moving.  Fixed.
 //
-//		04/30/97	JMI	Changed Mine enum value to ProximityMine, TimedMine, 
+//		04/30/97	JMI	Changed Mine enum value to ProximityMine, TimedMine,
 //							RemoteMine, and BouncingBettyMine.
 //
 //		04/30/97	JMI	Changed m_animPickPut to use 'hand' instead of 'guntip'.
 //
-//		05/01/97	JMI	Now his animation speed for his run is in ratio to 
+//		05/01/97	JMI	Now his animation speed for his run is in ratio to
 //							RUN_ANIM_VELOCITY and he enters the stand state when his
-//							speed falls below MIN_RUN_VEL and there's no user 
+//							speed falls below MIN_RUN_VEL and there's no user
 //							acceleration.
-//							Also, fixed some transition bugs involving 
+//							Also, fixed some transition bugs involving
 //							strafing/standing/shooting to strafing/running/shooting and
 //							everything in between.
 //
@@ -439,7 +439,7 @@
 //
 //		05/12/97 JRD	Added a call to SpewTriggers on dude move to alert Pylons
 //
-//		05/13/97	JMI	Changed INPUT_WALK (was INPUT_RUN) from functioning as a 
+//		05/13/97	JMI	Changed INPUT_WALK (was INPUT_RUN) from functioning as a
 //							'fast' key to a 'slow' key.
 //							Also, I made the slow key affect the rate the dude turns
 //							by dividing the input rotation delta by SLOW_TURN_DIVISOR.
@@ -458,7 +458,7 @@
 //							Also, changed FireCurrentWeapon() to ArmWeapon() which
 //							takes as a parameter the weapon to fire.
 //
-//		05/23/97	JMI	Changed all the CAnim3D::Get()s to take the new 
+//		05/23/97	JMI	Changed all the CAnim3D::Get()s to take the new
 //							pszEventName parameter.
 //
 //		05/23/97	JMI	Changed names of loaded textures to "main_color%02d" (was
@@ -466,14 +466,14 @@
 //
 //		05/23/97	JMI	Now loads the "main_missile" event data and uses it to
 //							show and release the missile.
-//							Consequently, most of the time the missile seems to be in 
+//							Consequently, most of the time the missile seems to be in
 //							the wrong spot and kills us almost immediately... .
 //
 //		05/25/97	JMI	Restored main_missile anim to NOT using events b/c those
 //							events happend so much earlier than the old FUDGE method,
 //							the dude kills himself with the missiles.
 //
-//		05/26/97	JMI	Now will only repeat shot state every 
+//		05/26/97	JMI	Now will only repeat shot state every
 //							MIN_CANNOT_BE_SHOT_DURATION ms (will groan and get bloody
 //							though).
 //							Also, will only yell due to being shot or blown up every
@@ -484,7 +484,7 @@
 //
 //		05/27/97	JMI	Changed 'beers' to 'health'.
 //
-//		05/29/97	JMI	Made it so the dude can go from blownup state to blownup 
+//		05/29/97	JMI	Made it so the dude can go from blownup state to blownup
 //							state repeatedly (not sure why I limited it before).
 //							Attempted to make it so the dude does not cry out in
 //							pain while blowing up.
@@ -499,7 +499,7 @@
 //
 //		05/30/97	JMI	Added SprayCannon weapon.
 //
-//		05/30/97	JMI	Changed SHELLS_PER_SPRAY_CANNON_FIRE to 4 (was 2) and 
+//		05/30/97	JMI	Changed SHELLS_PER_SPRAY_CANNON_FIRE to 4 (was 2) and
 //							disabled the flame thrower.
 //
 //		05/30/97	JMI	Fixed Spray Cannon so it won't fire if there's less than
@@ -517,11 +517,11 @@
 //
 //		06/03/97	JMI	Changed event name from 'mainmissile' to 'mainevent' and
 //							changed the suicide to use the event for when to fire the
-//							gun (and splat is brains).  Also, now uses the 'head' 
-//							transform for the location of the source of the brain 
+//							gun (and splat is brains).  Also, now uses the 'head'
+//							transform for the location of the source of the brain
 //							splat.
 //
-//		06/05/97	JMI	Removed m_sHitPoints and m_sNum*.  Now uses CThing3d's 
+//		06/05/97	JMI	Removed m_sHitPoints and m_sNum*.  Now uses CThing3d's
 //							m_stockpile instead.
 //							Changed EditModify() to bring up the user settings for
 //							m_stockpile when the 'StockPile...' button is pressed.
@@ -603,7 +603,7 @@
 //
 //		06/12/97	JMI	Now DrawStatus() only draws once per StatusChange() call.
 //
-//		06/13/97	JMI	Now State_ThrowRelease, State_LaunchRelease, and 
+//		06/13/97	JMI	Now State_ThrowRelease, State_LaunchRelease, and
 //							State_PutDown all use WhileHoldingWeapon() to unhide and
 //							release the weapon at the appropriate event driven times.
 //
@@ -656,20 +656,20 @@
 //							before entering the execute state.  If none is found, we
 //							do not enter the state.  If we do enter the state, while
 //							he is leading up to the shooting portion of the animation,
-//							he turns toward the executee.  When he fires at the 
+//							he turns toward the executee.  When he fires at the
 //							executee, it does not use FireBullets() but instead merely
 //							creates a muzzle flare and sound for feedback and sends a
 //							message to the executee telling him he's been shot.
 //
 //		06/25/97	JMI	Now calls PrepareShadow() in Init() which loads and sets up
 //							a shadow sprite.
-//							Also, now prints 'you are dead' when you are out of 
+//							Also, now prints 'you are dead' when you are out of
 //							hitpoints.
 //
-//		06/25/97	JMI	Replaced m_lStatusUpdateDoneTime with 
+//		06/25/97	JMI	Replaced m_lStatusUpdateDoneTime with
 //							m_lNextStatusUpdateTime and removed m_bUpdateStatus.
 //							Also, changed SHELLS_PER_SPRAY_CANNON_FIRE from 4 to 1.
-//							ms_apszAmmoNames[] now contain the sprintf format 
+//							ms_apszAmmoNames[] now contain the sprintf format
 //							specifiers to provide greater to control to each type over
 //							whether to display a number and/or where to display it.
 //							The machine gun no longer uses up bullets.  So, once you
@@ -686,7 +686,7 @@
 //
 //		06/26/97	JMI	Now handles throw weapons the same way launch weapons are
 //							handled when leaving the animation early.  That is, they
-//							no longer drop, but, instead, just get deleted via a 
+//							no longer drop, but, instead, just get deleted via a
 //							message.
 //
 //		06/26/97	JMI	Re-activated foot step sound.
@@ -697,7 +697,7 @@
 //							if there's an external force that's causing him to push up
 //							against terrain, even if he is fighting the force by run-
 //							ning against it, he won't be able to accelerate until the
-//							force dissipates.  Currently, though, all external forces 
+//							force dissipates.  Currently, though, all external forces
 //							have drag.
 //
 //		06/28/97	JMI	Now scales the Dude's Z through the realm before calling
@@ -712,7 +712,7 @@
 //		07/01/97	JMI	Changed name of animation file for strafe from 'sidestep'
 //							to 'strafe' and strafe and shoot from 'sideshoot' to
 //							'strafe'.
-//							Added new rigid bodies to CDudeAnim3D and moved its 
+//							Added new rigid bodies to CDudeAnim3D and moved its
 //							function defs into dude.cpp.
 //							Also, added m_idFlagItem.
 //
@@ -767,7 +767,7 @@
 //							Also, only destroys his fire when exiting the burning state
 //							to go to other than the die state.
 //
-//		07/14/97	JMI	Was subtracting from fuel for flamethrower in both 
+//		07/14/97	JMI	Was subtracting from fuel for flamethrower in both
 //							ArmWeapon() and ShootWeapon().
 //
 //		07/15/97	JMI	Moved CDude() and ~CDude() from dude.h to dude.cpp.
@@ -819,7 +819,7 @@
 //		07/21/97	JMI	Now TakePowerUp() returns the powerup if it persisted.
 //							CreateCheat() now immediately hands the created powerup
 //							to TakePowerUp() so there's no chance we'll miss it.
-//							Also, TakePowerUp() will use the max stockpile for 
+//							Also, TakePowerUp() will use the max stockpile for
 //							backpacks not only if the dude has a backpack but, also,
 //							if the dude will have a backpack (i.e., if there's one in
 //							the powerup).
@@ -857,12 +857,12 @@
 //		07/27/97	JMI	Now, like the chunks, ricochets appear on the appropriate
 //							part of the dude's torso (based on the angle of the bullet).
 //							It might make sense to eventually put the height of the shot
-//							in the shot message so we can place the splat at the 
+//							in the shot message so we can place the splat at the
 //							appropriate height giving more feedback as to what's/who's
 //							shooting us.  It'd also be neat to adjust the damage based on
 //							the vertical position.
-//							Also, now StartAnim() does not call CRealm::Make2dResPath() 
-//							on passed in paths since CAnimThing does this 
+//							Also, now StartAnim() does not call CRealm::Make2dResPath()
+//							on passed in paths since CAnimThing does this
 //							automatically.
 //
 //		07/28/97	JMI	Now checks m_bDead (instead of m_stockpile.m_sHitPoints) to
@@ -873,9 +873,9 @@
 //							There are only two ways to leave the Die state, BlowUp and
 //							Dead.  Sometimes he would get blown up while dying skipping
 //							ever getting his m_bDead flag set.  Now the Die state sets
-//							this flag as well since we know we want him to die if he 
+//							this flag as well since we know we want him to die if he
 //							enters the die state.
-//							Since, once his dead flag is set, he can accept the 
+//							Since, once his dead flag is set, he can accept the
 //							resurection cheat, there's some misleading feedback in the
 //							Die state if that cheat is entered.
 //							To avoid this problem we could not set the flag and instead
@@ -899,20 +899,20 @@
 //							and will soon be deleted from the directories.
 //							Changed fire damage to be based on difficulty setting.
 //
-//		08/04/97	JMI	Now Damage() function will set m_bDead even if 
+//		08/04/97	JMI	Now Damage() function will set m_bDead even if
 //							SetState(State_Die) fails.  This way, he'll die when he
 //							comes out of the explosion state (he cannot go to die from
 //							explode (unless explode is done) b/c that would look really
 //							wrong).
 //
-//		08/04/97	JMI	Added array of weapon anims, m_aanimWeapons[], and 
+//		08/04/97	JMI	Added array of weapon anims, m_aanimWeapons[], and
 //							a sprite for showing the current weapon, m_spriteWeapon.
 //							Now changes weapons visually based on current weapon type.
 //
 //		08/04/97	JMI	Now uses Jeff's rspDegDelta() to better determine which
 //							direction to turn when executing.
 //
-//		08/05/97	JMI	Changed reference of m_pRealm->m_bMultiplayer to 
+//		08/05/97	JMI	Changed reference of m_pRealm->m_bMultiplayer to
 //							m_pRealm->m_flags.bMultiplayer.
 //							Changed "rthand" to "gun" for right hand rigid body trans-
 //							form.
@@ -929,7 +929,7 @@
 //
 //		08/07/97	JMI	Forgot a break in switch in GetWeaponInfo().
 //
-//		08/07/97	JMI	Added m_animBackpack and m_spriteBackpack for his backpack 
+//		08/07/97	JMI	Added m_animBackpack and m_spriteBackpack for his backpack
 //							when he has it.
 //
 //		08/07/97	JMI	Removed commented out hot channel stuff from CDudeAnim3D.
@@ -943,7 +943,7 @@
 //							Now, when he enters the dead state in multiplayer mode,
 //							he drops his schtuff.
 //
-//		08/08/97	JMI	Majorly condensed code segments for detaching flag by 
+//		08/08/97	JMI	Majorly condensed code segments for detaching flag by
 //							calling DetachChild() which does most of what we were doing
 //							here.  Also, removed some conditions that were checking to
 //							make sure m_panimCur and m_panimCur->m_ptransRigid were
@@ -959,14 +959,14 @@
 //
 //		08/10/97	JMI	Changed doubles dDistX and Z to shorts sDistX and Z.  The
 //							compiler seemed to lock up when inlining was enabled and we
-//							passed these two doubles to rspATan.  With a different 
+//							passed these two doubles to rspATan.  With a different
 //							function it worked fine and with one of the vars as a short
 //							it worked fine.  /shrug  Looking for a VC patch.
 //
 //		08/10/97	JMI	Added m_dLastCrawledToPosX, Z which are the last position
 //							successfully crawled to by the crawler (except on the
 //							first iteration where they are simply set to the dude's
-//							starting point).  In TRACENASSERT mode, an ASSERT is 
+//							starting point).  In TRACENASSERT mode, an ASSERT is
 //							generated if the position gets modified by other than the
 //							crawler.  In release mode, it sets him back to the last
 //							successful crawled position.
@@ -976,7 +976,7 @@
 //							ducking down.  When he is ducking, he won't get hit
 //							by the missiles.
 //
-//		08/12/97	JMI	Removed unused anims: m_animJump, JumpForward, Land, 
+//		08/12/97	JMI	Removed unused anims: m_animJump, JumpForward, Land,
 //							LandForward, Fall.
 //
 //		08/13/97	JMI	Temporarily shows particle effects regardless of user
@@ -993,10 +993,10 @@
 //							these default collision bits.
 //
 //		08/15/97 BRH	Set the XrayAll flag when the Dude is dead, so if he
-//							dies behind opaque, you will be able to see that he is 
+//							dies behind opaque, you will be able to see that he is
 //							dead.
 //
-//		08/17/97	JMI	Changed to only find writhers as executees and will 
+//		08/17/97	JMI	Changed to only find writhers as executees and will
 //							definitely hit the executee.
 //
 //		08/17/97	JMI	Removed all occurrences of the SetXRayAll() call as this
@@ -1005,14 +1005,14 @@
 //							to do it since it knows that.
 //
 //		08/17/97	JMI	Got rid of m_szMessages and all message related functions
-//							and variables from CDude since we are now using the toolbar 
-//							for dude status feedback to the user.  This includes:  
-//							MsgTypeInfo, m_lNextStatusUpdateTime, m_lMsgUpdateDoneTime, 
-//							m_print, m_bClearedStatus, m_szMessages[], m_sDeadMsgNum, 
+//							and variables from CDude since we are now using the toolbar
+//							for dude status feedback to the user.  This includes:
+//							MsgTypeInfo, m_lNextStatusUpdateTime, m_lMsgUpdateDoneTime,
+//							m_print, m_bClearedStatus, m_szMessages[], m_sDeadMsgNum,
 //							ms_amtfMessages[], ms_u8FontForeIndex, ms_u8FontBackIndex,
-//							ms_u8FontShadowIndex, DrawStatus(), StatusChange(), 
-//							MessageChange(), Message(), UpdateFontColors(), 
-//							CPowerUp::ms_apszPowerUpTypeNames[], 
+//							ms_u8FontShadowIndex, DrawStatus(), StatusChange(),
+//							MessageChange(), Message(), UpdateFontColors(),
+//							CPowerUp::ms_apszPowerUpTypeNames[],
 //							CPowerUp::GetDescription(), and some strings and a string
 //							array in localize.*.
 //
@@ -1046,10 +1046,10 @@
 //
 //		08/24/97	JMI	Now instead of setting his brightness to zero in the dead
 //							state, he clears it in Revive().  This way he stays charred
-//							even when laying there dead or being blown up but cannot 
+//							even when laying there dead or being blown up but cannot
 //							come back to life charred.
 //
-//		08/24/97	JMI	Now INPUT_WEAPON_0 is no weapon and INPUT_WEAPON_10 is 
+//		08/24/97	JMI	Now INPUT_WEAPON_0 is no weapon and INPUT_WEAPON_10 is
 //							mines.
 //
 //		08/28/97 BRH	Moved the caching of samples to Init() now that the
@@ -1065,7 +1065,7 @@
 //							fails to arm a weapon (either b/c of no ammo or the shoot
 //							state is not attainable).
 //
-//		09/01/97	JMI	Previous changed was hosing the shotgun so I made it a 
+//		09/01/97	JMI	Previous changed was hosing the shotgun so I made it a
 //							little less strict.
 //
 //		09/02/97	JMI	Now targets CSmash::Sentry in ms_u32CollideBitsInclude.
@@ -1073,13 +1073,13 @@
 //		09/07/97 MJR	Fixed bug in DropAllFlags() that didn't read the message
 //							properly.
 //
-//		09/08/97	JMI	Added Kevlar type for pieces of kevlar vest that 
+//		09/08/97	JMI	Added Kevlar type for pieces of kevlar vest that
 //							splatter off of dudes with vest.
 //
 //		11/21/97	JMI	Now varies whether CSmash::Good is a desirable target to
 //							our weapons based on the realm's multiplayer cooperative
 //							flag.
-//							Removed version of ShootWeapon() that took 3 default 
+//							Removed version of ShootWeapon() that took 3 default
 //							parameters and replaced it with a version that takes no
 //							parameters so we could control the defaults from within the
 //							CPP.
@@ -1087,9 +1087,9 @@
 //							SetDetectionBits() to NOT seek other players in Cooperative
 //							multiplayer mode.
 //
-//		12/08/97	JMI	Added an option for DropPowerUp() to only drop the 
+//		12/08/97	JMI	Added an option for DropPowerUp() to only drop the
 //							currently selected weapon.
-//							Also, now sets m_sHitPoints to zero before calling 
+//							Also, now sets m_sHitPoints to zero before calling
 //							SetState(State_Dead) which was previously generating a
 //							health powerup if m_sHitPoints was greater than zero which
 //							was the case for suicide.
@@ -1210,7 +1210,7 @@ extern bool GetDudeFireAngle(double* d_Angle);
 #define SHADOW_DEPTH_Y					1
 
 // Rate at which run animation was made to travel in pixels per second.
-// This is used to compute a ratio to the current speed.  The resulting 
+// This is used to compute a ratio to the current speed.  The resulting
 // ratio is used to tune the animation rate dynamically.
 #define RUN_ANIM_VELOCITY				85.0	// Pix/Sec.
 
@@ -1286,7 +1286,7 @@ extern bool GetDudeFireAngle(double* d_Angle);
 
 // This is the distance in realm units from the dude's center
 // to the outside of his jacket.  This is used to adjust things
-// like ricochets off of his kevlar vest around the outside of 
+// like ricochets off of his kevlar vest around the outside of
 // his torso.
 #define TORSO_RADIUS						5
 
@@ -1335,46 +1335,46 @@ CDude::WeaponDetails	CDude::ms_awdWeapons[NumWeaponTypes]	=
 		"   No Weapon",									// Status format.
 		NULL,													// Weapon resource name.
 		1,														// Min ammo required.
-		},														
-																
-	// SemiAutomatic.										
-		{														
+		},
+
+	// SemiAutomatic.
+		{
 		"Machine Gun",										// Weapon name.
 		"Bullets",											// Ammo name.
 		"   Machine Gun",									// Status format.
 		"3d/machinegun",									// Weapon resource name.
 		1,														// Min ammo required.
-		},														
-																
-	// ShotGun.												
-		{														
+		},
+
+	// ShotGun.
+		{
 		"Shotgun",											// Weapon name.
 		"Shells",											// Ammo name.
 		"   Shotgun -- %d Shells",						// Status format.
 		"3d/shotgun",										// Weapon resource name.
 		1,														// Min ammo required.
-		},														
-																
-	// SprayCannon.										
-		{														
+		},
+
+	// SprayCannon.
+		{
 		"Spray Cannon",									// Weapon name.
 		"Shells",											// Ammo name.
 		"   Spray Cannon -- %d Shells",				// Status format.
 		"3d/spraygun",										// Weapon resource name.
 		1,														// Min ammo required.
-		},														
-																
-	// Grenade.												
-		{														
+		},
+
+	// Grenade.
+		{
 		"Grenades",											// Weapon name.
 		"Grenades",											// Ammo name.
 		"   %d Grenades",									// Status format.
 		NULL,													// Weapon resource name.
 		1,														// Min ammo required.
-		},														
-																
-	// Rocket.												
-		{														
+		},
+
+	// Rocket.
+		{
 		"Missile Launcher",								// Weapon name.
 		"Missiles",											// Ammo name.
 		"   Missile Launcher -- %d Missiles",		// Status format.
@@ -1382,7 +1382,7 @@ CDude::WeaponDetails	CDude::ms_awdWeapons[NumWeaponTypes]	=
 		1,														// Min ammo required.
 		},
 
-	// Heatseeker.       
+	// Heatseeker.
 		{
 		"Missile Launcher",								// Weapon name.
 		"Heatseekers",										// Ammo name.
@@ -1391,7 +1391,7 @@ CDude::WeaponDetails	CDude::ms_awdWeapons[NumWeaponTypes]	=
 		1,														// Min ammo required.
 		},
 
-	// FireBomb.         
+	// FireBomb.
 		{
 		"Cocktails",										// Weapon name.
 		"Cocktails",										// Ammo name.
@@ -1400,7 +1400,7 @@ CDude::WeaponDetails	CDude::ms_awdWeapons[NumWeaponTypes]	=
 		1,														// Min ammo required.
 		},
 
-	// Napalm.           
+	// Napalm.
 		{
 		"Napalm Launcher",								// Weapon name.
 		"Napalm Canisters",								// Ammo name.
@@ -1409,7 +1409,7 @@ CDude::WeaponDetails	CDude::ms_awdWeapons[NumWeaponTypes]	=
 		1,														// Min ammo required.
 		},
 
-	// Fuel.             
+	// Fuel.
 		{
 		"Flame Thrower",									// Weapon name.
 		"Fuel Canisters",									// Ammo name.
@@ -1418,7 +1418,7 @@ CDude::WeaponDetails	CDude::ms_awdWeapons[NumWeaponTypes]	=
 		1,														// Min ammo required.
 		},
 
-	// ProximityMine.    
+	// ProximityMine.
 		{
 		"Proximity Mines",								// Weapon name.
 		"Proximity Mines",								// Ammo name.
@@ -1427,7 +1427,7 @@ CDude::WeaponDetails	CDude::ms_awdWeapons[NumWeaponTypes]	=
 		1,														// Min ammo required.
 		},
 
-	// TimedMine.        
+	// TimedMine.
 		{
 		"Timed Mines",										// Weapon name.
 		"Timed Mines",										// Ammo name.
@@ -1436,7 +1436,7 @@ CDude::WeaponDetails	CDude::ms_awdWeapons[NumWeaponTypes]	=
 		1,														// Min ammo required.
 		},
 
-	// RemoteMine.       
+	// RemoteMine.
 		{
 		"Remote Mines",									// Weapon name.
 		"Remote Mines",									// Ammo name.
@@ -1454,7 +1454,7 @@ CDude::WeaponDetails	CDude::ms_awdWeapons[NumWeaponTypes]	=
 		1,														// Min ammo required.
 		},
 
-	// DeathWad.         
+	// DeathWad.
 		{
 		"Wad Launcher",									// Weapon name.
 		"Wads",												// Ammo name.
@@ -1464,20 +1464,20 @@ CDude::WeaponDetails	CDude::ms_awdWeapons[NumWeaponTypes]	=
 		},
 
 	// DoubleBarrel.
-		{														
+		{
 		"Double Barrel",									// Weapon name.
 		"Shells",											// Ammo name.
 		"   Double Barrel -- %d Shells",				// Status format.
 		"3d/shotgun",										// Weapon resource name.
 		2,														// Min ammo required.
-		},														
+		},
 	};
 
 // Dude's default stockpile.
-CStockPile	CDude::ms_stockpileDefault	= 
+CStockPile	CDude::ms_stockpileDefault	=
 	{
 	DefHitPoints,				// m_sHitPoints
-					                     
+
 	DefNumGrenades,			// m_sNumGrenades
 	DefNumFireBombs,			// m_sNumFireBombs
 	DefNumMissiles,			// m_sNumMissiles
@@ -1487,7 +1487,7 @@ CStockPile	CDude::ms_stockpileDefault	=
 	DefNumFuel,					// m_sNumFuel
 	DefNumMines,				// m_sNumMines
 	DefNumHeatseekers,		// m_sNumHeatseekers
-					                     
+
 	DefHasMachineGun,			// m_sMachineGun
 	DefHasLauncher,			// m_sMissileLauncher
 	DefHasShotgun,				// m_sShotGun
@@ -1496,14 +1496,14 @@ CStockPile	CDude::ms_stockpileDefault	=
 	DefHasNapalmLauncher,	// m_sNapalmLauncher.
 	DefHasDeathWadLauncher,	// m_sDeathWadLauncher.
 	DefHasDoubleBarrel,		// m_sDoubleBarrel.
-					                     
+
 	DefKevlarLayers,			// m_sKevlarLayers
-					                     
+
 	DefHasBackpack,			// m_sBackpack
 	};
 
 // Nubs (a CCrawler tool).  These are the realtive points on the X/Z plane that
-// define the hard and soft 'springs' that deflect the dude from terrain 
+// define the hard and soft 'springs' that deflect the dude from terrain
 // obstacles.
 static CCrawler::Nub ms_anubs[] =
 	{
@@ -1796,13 +1796,13 @@ int16_t CDude::Save(										// Returns 0 if successfull, non-zero otherwise
 int16_t CDude::Startup(void)						// Returns 0 if successfull, non-zero otherwise
 	{
 	int16_t	sResult	= CCharacter::Startup();
-	
+
 	// Init other stuff
 	m_lNextBulletTime = m_pRealm->m_time.GetGameTime() + MS_BETWEEN_BULLETS;
 
 	// Set start position for crawler verification.
-	m_dLastCrawledToPosX	= m_dX; 
-	m_dLastCrawledToPosZ	= m_dZ; 
+	m_dLastCrawledToPosX	= m_dX;
+	m_dLastCrawledToPosZ	= m_dZ;
 
 	return sResult;
 	}
@@ -1890,7 +1890,7 @@ void CDude::Update(void)
 					sStrafeAngle);
 				break;
 			}
-		
+
 		// Specific transitions by state dependent on motion ////////////////////
 
 		switch (m_state)
@@ -1903,7 +1903,7 @@ void CDude::Update(void)
 			case State_StrafeAndShoot:
 			case State_Stand:
 			case State_Shooting:
-				// If there's any movement . . . 
+				// If there's any movement . . .
 				if (m_dAcc != 0.0)
 					{
 					// Move to running.
@@ -2096,8 +2096,8 @@ void CDude::Update(void)
 					}
 #else
 				if (WhileHoldingWeapon(
-					COLLISION_BITS_INCLUDE, 
-					COLLISION_BITS_DONTCARE, 
+					COLLISION_BITS_INCLUDE,
+					COLLISION_BITS_DONTCARE,
 					COLLISION_BITS_EXCLUDE) == true)
 					{
 					// Go to State_ThrowFinish.
@@ -2338,8 +2338,8 @@ void CDude::Update(void)
 				}
 #else
 				if (WhileHoldingWeapon(
-					COLLISION_BITS_INCLUDE, 
-					COLLISION_BITS_DONTCARE, 
+					COLLISION_BITS_INCLUDE,
+					COLLISION_BITS_DONTCARE,
 					COLLISION_BITS_EXCLUDE) == true)
 					{
 					// Go to State_LaunchFinish.
@@ -2448,7 +2448,7 @@ void CDude::Update(void)
 					// Go to last persistent state.  Usually stand.
 					SetState(State_Persistent);
 					}
-				else 
+				else
 					{
 					U8	u8Event	= *( (U8*)(m_panimCur->m_pevent->GetAtTime(m_lAnimTime) ) );
 					// Check for show point in anim . . .
@@ -2465,8 +2465,8 @@ void CDude::Update(void)
 					}
 #else
 				if (WhileHoldingWeapon(
-					COLLISION_BITS_INCLUDE, 
-					COLLISION_BITS_DONTCARE, 
+					COLLISION_BITS_INCLUDE,
+					COLLISION_BITS_DONTCARE,
 					COLLISION_BITS_EXCLUDE) == true)
 					{
 					// Go to State_ObjectReleased.
@@ -2531,9 +2531,9 @@ void CDude::Update(void)
 					PositionChild(
 						&(ppowerup->m_sprite),	// In:  Child sprite to detach.
 						(RTransform*) m_panimCur->m_ptransRigid->GetAtTime(m_lAnimTime),	// In:  Transform specifying position.
-						&(ppowerup->m_dX),		// Out: New position of child. 
-						&(ppowerup->m_dY),		// Out: New position of child. 
-						&(ppowerup->m_dZ) );		// Out: New position of child. 
+						&(ppowerup->m_dX),		// Out: New position of child.
+						&(ppowerup->m_dY),		// Out: New position of child.
+						&(ppowerup->m_dZ) );		// Out: New position of child.
 					}
 				break;
 				}
@@ -2736,9 +2736,9 @@ if (!demoCompat)
 					break;
 				}
 			break;
-		
+
 		// 'Cheats' ////////////////////////////////////////////////////
-		
+
 		case INPUT_CHEAT_11:	// Restore health.
 			{
 			CStockPile	stockpile	= { 0, };
@@ -2804,7 +2804,7 @@ if (!demoCompat)
 			msg.msg_Cheater.sPriority = 0;
 			CThing* pDemon = m_pRealm->m_aclassHeads[CThing::CDemonID].GetNext();
 			if (pDemon)
-				SendThingMessage(&msg, pDemon);				
+				SendThingMessage(&msg, pDemon);
 			break;
 			}
 		case INPUT_CHEAT_16:	// DeathWadLauncher and ammo.
@@ -2842,7 +2842,7 @@ if (!demoCompat)
 			// Modify hood's scale.
 			m_pRealm->m_phood->m_dScale3d -= 0.10;
 
-			// Let the hood setup the pipeline. 
+			// Let the hood setup the pipeline.
 			m_pRealm->m_phood->SetupPipeline();
 
 			break;
@@ -2888,7 +2888,7 @@ if (!demoCompat)
 			CStockPile	stockpile			= { 0, };
 			stockpile.m_sNumShells			= CStockPile::ms_stockpileBackPackMax.m_sNumShells;
 			stockpile.m_sShotGun				= 1;
-			
+
 			CreateCheat(&stockpile);
 
 			break;
@@ -3003,8 +3003,8 @@ if (!demoCompat)
 
 	// "Twinstick" style inputs.
 if (!demoCompat)
-{	
-	//New mouse implementation. 
+{
+	//New mouse implementation.
 	if (g_InputSettings.m_sUseNewMouse && rspIsBackground() == FALSE) {
 
 		// Say we're using twinstick mode
@@ -3015,8 +3015,14 @@ if (!demoCompat)
 
 	}
 
-	if ((input & INPUT_MOVE_UP) || (input & INPUT_MOVE_DOWN) || (input & INPUT_MOVE_LEFT) || (input & INPUT_MOVE_RIGHT)
-			|| (input & INPUT_FIRE_UP) || (input & INPUT_FIRE_DOWN) || (input & INPUT_FIRE_LEFT) || (input & INPUT_FIRE_RIGHT))
+	//if ((input & INPUT_MOVE_UP) || (input & INPUT_MOVE_DOWN) || (input & INPUT_MOVE_LEFT) || (input & INPUT_MOVE_RIGHT)
+	//		|| (input & INPUT_FIRE_UP) || (input & INPUT_FIRE_DOWN) || (input & INPUT_FIRE_LEFT) || (input & INPUT_FIRE_RIGHT))
+
+	if ((input & INPUT_MOVE_UP) || (input & INPUT_MOVE_DOWN) ||
+                (input & INPUT_MOVE_LEFT) || (input & INPUT_MOVE_RIGHT) ||
+                (input & INPUT_FIRE_UP) || (input & INPUT_FIRE_DOWN) ||
+                (input & INPUT_FIRE_LEFT) || (input & INPUT_FIRE_RIGHT) ||
+                m_bUseRotTS)
 	{
 		// Say we're using twinstick mode
 		m_bUseRotTS = true;
@@ -3179,7 +3185,7 @@ if (!demoCompat)
 			// We should get up first.
 			SetState(State_Rise);
 			}
-		
+
 		// Ducking is not a user option when rising for or firing.
 		input	&=	~INPUT_DUCK;
 		}
@@ -3216,7 +3222,7 @@ if (!demoCompat)
 
 		{
 		int16_t sRotDelta	= (int16_t)(input & INPUT_ROT_MASK);
-		
+
 		if (sRotDelta != 0)
 			sRotDelta	-= 360;
 
@@ -3256,7 +3262,7 @@ else
 	else
 		{
 		int16_t sRotDelta	= (int16_t)(input & INPUT_ROT_MASK);
-		
+
 		if (sRotDelta != 0)
 			sRotDelta	-= 360;
 
@@ -3398,7 +3404,7 @@ void CDude::ProcessForces(	// Returns nothing.
 	int16_t		sStrafeAngle)	// Out: Strafe angle.
 	{
 	double	dNewX, dNewY, dNewZ;
-	
+
 	// Calculate elapsed time in seconds.
 	double dSeconds = (double)(lCurTime - m_lPrevTime) / 1000.0;
 
@@ -3427,7 +3433,7 @@ else
 	// Update Velocities ////////////////////////////////////////////////////////
 
 	UpdateVelocities(dSeconds, dMaxForeVel, dMaxBackVel);
-	
+
 	// Get New Position /////////////////////////////////////////////////////////
 
 	GetNewPosition(&dNewX, &dNewY, &dNewZ, dSeconds);
@@ -3442,7 +3448,7 @@ else
 	else
 #endif // ALLOW_TWINSTICK
 	UpdateVelocities(dSeconds, dMaxForeVel, dMaxBackVel);
-	
+
 	// Get New Position /////////////////////////////////////////////////////////
 	if (!demoCompat && m_bUseRotTS)
 		GetNewPositionAngle(&dNewX, &dNewY, &dNewZ, dSeconds, m_dRotTS);
@@ -3485,8 +3491,8 @@ else
 	else
 		{
 		// Restore Values ////////////////////////////////////////////////////////
-		
-		// Didn't actually move and, therefore, did not actually accelerate.  
+
+		// Didn't actually move and, therefore, did not actually accelerate.
 		// Restore velocities.
 //			m_dVel			-= m_dDeltaVel;
 //			m_dExtHorzVel	-= m_dExtHorzDeltaVel;
@@ -3566,10 +3572,10 @@ void CDude::Render(void)
 		m_spriteBackpack.m_sInFlags	&= ~CSprite::InHidden;
 
 		ASSERT(m_animBackpack.m_pmeshes);
-		m_spriteBackpack.m_pmesh	= m_animBackpack.m_pmeshes->GetAtTime(m_lAnimTime);                   
-		m_spriteBackpack.m_psop		= m_animBackpack.m_psops->GetAtTime(m_lAnimTime);                     
-		m_spriteBackpack.m_ptex		= m_animBackpack.m_ptextures->GetAtTime(m_lAnimTime);                 
-		m_spriteBackpack.m_psphere	= m_animBackpack.m_pbounds->GetAtTime(m_lAnimTime);                   
+		m_spriteBackpack.m_pmesh	= m_animBackpack.m_pmeshes->GetAtTime(m_lAnimTime);
+		m_spriteBackpack.m_psop		= m_animBackpack.m_psops->GetAtTime(m_lAnimTime);
+		m_spriteBackpack.m_ptex		= m_animBackpack.m_ptextures->GetAtTime(m_lAnimTime);
+		m_spriteBackpack.m_psphere	= m_animBackpack.m_pbounds->GetAtTime(m_lAnimTime);
 		m_spriteBackpack.m_ptrans	= ((CDudeAnim3D*)m_panimCur)->m_ptransBack->GetAtTime(m_lAnimTime);
 		}
 	else
@@ -3608,7 +3614,7 @@ void SetText(					// Returns nothing.
 	if (pgui != NULL)
 		{
 		pgui->SetText("%ld", lVal);
-		pgui->Compose(); 
+		pgui->Compose();
 		}
 	}
 
@@ -3628,7 +3634,7 @@ int16_t CDude::EditModify(void)				// Returns 0 if successfull, non-zero otherwi
 			if (sResult == 0)
 				{
 				// Get values from dialog:
-				
+
 				// Currently none.
 
 				// Success.
@@ -3665,7 +3671,7 @@ int16_t CDude::Init(void)									// Returns 0 if successfull, non-zero otherwis
 
 	m_lPrevTime			= m_pRealm->m_time.GetGameTime();
 	m_lNextBulletTime	= m_lPrevTime;
-	
+
 	// Get resources
 	sResult = GetResources();
 
@@ -3685,7 +3691,7 @@ int16_t CDude::Init(void)									// Returns 0 if successfull, non-zero otherwis
 	m_TargetSprite.m_sInFlags		= CSprite::InHidden;
 	// Set alpha blendage.
 	m_TargetSprite.m_sAlphaLevel	= TARGET_ALPHA_LEVEL;
-	// This can be changed with the toggle, and should probably be 
+	// This can be changed with the toggle, and should probably be
 	// set initially by the preferences file.
 	m_bTargetingHelpEnabled = false;
 
@@ -3703,9 +3709,9 @@ int16_t CDude::Init(void)									// Returns 0 if successfull, non-zero otherwis
 	m_crawler.m_prealm			= m_pRealm;
 	m_crawler.m_sVertTolerance	= MaxStepUpThreshold;
 	m_crawler.Setup(
-		sizeof(ms_anubs)/sizeof(ms_anubs[0]), 
-		ms_anubs, 
-		MAX_CRAWLER_PUSH_X, 
+		sizeof(ms_anubs)/sizeof(ms_anubs[0]),
+		ms_anubs,
+		MAX_CRAWLER_PUSH_X,
 		MAX_CRAWLER_PUSH_Z);
 
 	// Store initial hit points.
@@ -3800,7 +3806,7 @@ int16_t CDude::GetResources(void)						// Returns 0 if successfull, non-zero oth
 
 	// Get the targeting sprite
 	sResult |= rspGetResource(&g_resmgrGame, m_pRealm->Make2dResPath(TARGETING_FILE), &(m_TargetSprite.m_pImage), RFile::LittleEndian);
-	
+
 	return sResult;
 	}
 
@@ -4200,7 +4206,7 @@ bool CDude::SetState(	// Returns true if new state realized, false otherwise.
 					m_panimCur			= &m_animRun;
 					m_lAnimTime			= 0;
 					m_lAnimPrevUpdateTime	= m_pRealm->m_time.GetGameTime();
-					
+
 					m_u8LastEvent		= 0;
 					}
 				break;
@@ -4289,7 +4295,7 @@ bool CDude::SetState(	// Returns true if new state realized, false otherwise.
 				m_panimCur					= &m_animBlownUp;
 				m_lAnimTime					= 0;
 				m_lAnimPrevUpdateTime	= m_pRealm->m_time.GetGameTime();
-				
+
 				m_bGenericEvent1			= false;
 				break;
 			case State_Burning:
@@ -4299,7 +4305,7 @@ bool CDude::SetState(	// Returns true if new state realized, false otherwise.
 					m_panimCur			= &m_animBurning;
 					m_lAnimTime			= 0;
 					m_lAnimPrevUpdateTime	= m_pRealm->m_time.GetGameTime();
-				
+
 					m_u8LastEvent		= 0;
 					}
 				break;
@@ -4310,7 +4316,7 @@ bool CDude::SetState(	// Returns true if new state realized, false otherwise.
 					m_panimCur			= &m_animStrafe;
 					m_lAnimTime			= 0;
 					m_lAnimPrevUpdateTime	= m_pRealm->m_time.GetGameTime();
-				
+
 					m_u8LastEvent		= 0;
 					}
 				break;
@@ -4321,7 +4327,7 @@ bool CDude::SetState(	// Returns true if new state realized, false otherwise.
 					m_panimCur			= &m_animStrafeShoot;
 					m_lAnimTime			= 0;
 					m_lAnimPrevUpdateTime	= m_pRealm->m_time.GetGameTime();
-				
+
 					m_u8LastEvent		= 0;
 					}
 				break;
@@ -4343,7 +4349,7 @@ bool CDude::SetState(	// Returns true if new state realized, false otherwise.
 				msg.msg_Suicide.sPriority = 0;
 				CThing* pDemon = m_pRealm->m_aclassHeads[CThing::CDemonID].GetNext();
 				if (pDemon)
-					SendThingMessage(&msg, pDemon);				
+					SendThingMessage(&msg, pDemon);
 
 				break;
 				}
@@ -4393,7 +4399,7 @@ bool CDude::SetState(	// Returns true if new state realized, false otherwise.
 							ASSERT(m_animDuck.m_psops->TotalTime() != 0);
 
 							// Get the ratio between the two animations total times.
-							float	fRatio	= (float)m_animRise.m_psops->TotalTime() 
+							float	fRatio	= (float)m_animRise.m_psops->TotalTime()
 												/ (float)m_animDuck.m_psops->TotalTime();
 							// Invert the time in the new animations time base.
 							m_lAnimTime				= m_animRise.m_psops->TotalTime() - m_lAnimTime * fRatio;
@@ -4666,7 +4672,7 @@ void CDude::ArmWeapon(							// Returns nothing.
 					msg.msg_WeaponFire.sWeapon = (int16_t) weapon;
 					CThing* pDemon = m_pRealm->m_aclassHeads[CThing::CDemonID].GetNext();
 					if (pDemon)
-						SendThingMessage(&msg, pDemon);				
+						SendThingMessage(&msg, pDemon);
 					}
 				}
 			else
@@ -4842,7 +4848,7 @@ void CDude::Damage(			// Returns nothing.
 				// Even if we fail to enter the die state (like, if we're being
 				// blown up).  Be dead.
 				m_bDead	= true;
-				
+
 				// If he wasn't already dead when he entered here, then register the kill.
 				if (bDead == false)
 					ScoreRegisterKill(m_pRealm, GetInstanceID(), u16ShooterId);
@@ -4888,8 +4894,8 @@ void CDude::StartBrainSplat(void)	// Returns nothing.
 				50,					// Velocity (Vertical).
 				100,					// Velocity (Vertical) sway.
 				CChunk::Blood);	// Type of chunk.
-			}														
-		}															
+			}
+		}
 	}
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -4928,15 +4934,15 @@ bool CDude::MakeValidPosition(		// Returns true, if new position was valid.
 
 	// Ask crawler for valid position as close as possible to new position
 	if (m_crawler.Move(		// Returns 0 if successfull, non-zero otherwise
-		m_dX, 					// In:  Position #1 xcoord                     
-		m_dY, 					// In:  Position #1 ycoord                     
-		m_dZ, 					// In:  Position #1 zcoord                     
-		*pdNewX, 				// In:  Position #2 xcoord                     
-		*pdNewY, 				// In:  Position #2 ycoord                     
-		*pdNewZ, 				// In:  Position #2 zcoord                     
-		&dCrawlerNewX, 		// Out: Final position xcoord                  
-		&dCrawlerNewY, 		// Out: Final position ycoord                  
-		&dCrawlerNewZ,			// Out: Final position zcoord                  
+		m_dX, 					// In:  Position #1 xcoord
+		m_dY, 					// In:  Position #1 ycoord
+		m_dZ, 					// In:  Position #1 zcoord
+		*pdNewX, 				// In:  Position #2 xcoord
+		*pdNewY, 				// In:  Position #2 ycoord
+		*pdNewZ, 				// In:  Position #2 zcoord
+		&dCrawlerNewX, 		// Out: Final position xcoord
+		&dCrawlerNewY, 		// Out: Final position ycoord
+		&dCrawlerNewZ,			// Out: Final position zcoord
 		&sTerrainH)				// Out: Terrain height at new location
 		== 0)
 		{
@@ -4960,7 +4966,7 @@ bool CDude::MakeValidPosition(		// Returns true, if new position was valid.
 			m_dExtVertDeltaVel	+= -m_dExtVertVel;
 			// Reset vertical velocity.
 			m_dExtVertVel	= 0.0;
-			
+
 			m_bAboveTerrain	= false;
 			}
 		else
@@ -5062,7 +5068,7 @@ void CDude::OnShotMsg(			// Returns nothing.
 				CChunk::Kevlar);			// Type of chunk.
 			}
 		}
-	
+
 	// If still alive . . .
 	if (m_bDead == false)
 		{
@@ -5150,9 +5156,9 @@ void CDude::OnBurnMsg(			// Returns nothing.
 	if (SetState(State_Burning) == true)
 		{
 		CCharacter::OnBurnMsg(pburnmsg);
-		
+
 		PlaySample(g_smidBurningMainGuy, SampleMaster::Voices);
-		
+
 		// If he is carying a flag item, then he should drop them.
 		DropAllFlags( (GameMessage*)pburnmsg);
 		}
@@ -5226,7 +5232,7 @@ bool CDude::WhileBlownUp(void)	// Returns true until state is complete.
 
 	// Update Velocities ////////////////////////////////////////////////////////
 	UpdateVelocities(dSeconds, ms_dMaxVelForeFast, ms_dMaxVelBackFast);
-	
+
 	// Get New Position /////////////////////////////////////////////////////////
 	GetNewPosition(&dNewX, &dNewY, &dNewZ, dSeconds);
 
@@ -5244,8 +5250,8 @@ bool CDude::WhileBlownUp(void)	// Returns true until state is complete.
 	else
 		{
 		// Restore Values ////////////////////////////////////////////////////////
-		
-		// Didn't actually move and, therefore, did not actually accelerate.  
+
+		// Didn't actually move and, therefore, did not actually accelerate.
 		// Restore velocities.
 //			m_dVel			-= m_dDeltaVel;
 //			m_dExtHorzVel	-= m_dExtHorzDeltaVel;
@@ -5296,7 +5302,7 @@ void CDude::OnExecute(void)		// Returns nothing.
 		{
 		// Muzzle flare and sound feedback.
 		m_bullets.Flare(
-			m_dRot, 
+			m_dRot,
 			m_dX + dMuzzleX,
 			m_dY + dMuzzleY,
 			m_dZ + dMuzzleZ,
@@ -5356,7 +5362,7 @@ void CDude::OnWeaponDestroyed(void)
 			SetState(State_Persistent);
 			break;
 		}
-	
+
 	m_weaponShooting	= NoWeapon;
 	}
 
@@ -5369,7 +5375,7 @@ void CDude::Revive(				// Returns nothing.
 	bool	bWarpIn	/*= true*/)	// In:  true, to warp in, false to just get up.
 	{
 	// Must be dead, lying there still in multiplayer mode (or we could be cheating) . . .
-	if (	m_bDead == true 
+	if (	m_bDead == true
 		&&	(m_pRealm->m_flags.bMultiplayer == true || bWarpIn == false) )
 		{
 		// Drop that fire.
@@ -5410,7 +5416,7 @@ void CDude::Revive(				// Returns nothing.
 			// First try to find a warp in point . . .
 			if (CWarp::WarpInAnywhere(
 				m_pRealm,
-				&pdude, 
+				&pdude,
 				CWarp::CopyStockPile) == 0)
 				{
 				// Force to base weapon
@@ -5436,7 +5442,7 @@ void CDude::Revive(				// Returns nothing.
 	}
 
 ////////////////////////////////////////////////////////////////////////////////
-// ShowTarget - If the targeting aid is turned on, then this will put the 
+// ShowTarget - If the targeting aid is turned on, then this will put the
 //		          targeting sprite on the target.
 ////////////////////////////////////////////////////////////////////////////////
 void CDude::ShowTarget()
@@ -5448,7 +5454,7 @@ void CDude::ShowTarget()
 		float fRateZ = 0.0f;
 
 		if (g_InputSettings.m_sUseNewMouse && rspIsBackground() == FALSE) {
-		
+
 			fRateX = m_dMousePosX - m_dX;
 			fRateZ = m_dMousePosY - m_dZ;
 
@@ -5516,10 +5522,10 @@ void CDude::ShowTarget(void)
 			((CThing3d*) pTargetThing)->m_sprite.AddChild(&m_TargetSprite);
 			// Map from 3d to 2d coords
 			Map3Dto2D(
-				(short) 0, 
-				(short) 30, 
-				(short) 0, 
-				&m_TargetSprite.m_sX2, 
+				(short) 0,
+				(short) 30,
+				(short) 0,
+				&m_TargetSprite.m_sX2,
 				&m_TargetSprite.m_sY2);
 			m_TargetSprite.m_sInFlags &= ~CSprite::InHidden;
 		}
@@ -5720,7 +5726,7 @@ bool CDude::SetWeapon(					// Returns true if weapon could be set as current.
 				msg.msg_WeaponSelect.sWeapon = (int16_t) m_weapontypeCur;
 				CThing* pDemon = m_pRealm->m_aclassHeads[CThing::CDemonID].GetNext();
 				if (pDemon)
-					SendThingMessage(&msg, pDemon);				
+					SendThingMessage(&msg, pDemon);
 				}
 			}
 		}
@@ -5731,7 +5737,7 @@ bool CDude::SetWeapon(					// Returns true if weapon could be set as current.
 			PlaySample(g_smidEmptyWeapon, SampleMaster::UserFeedBack);
 			}
 		}
-		
+
 	return bSetWeapon;
 	}
 
@@ -5815,10 +5821,10 @@ bool CDude::FindExecutee(void)		// Returns true, if we found one; false, otherwi
 	// Find the closest person including writhers.
 	if (m_pRealm->m_smashatorium.QuickCheckClosest(
 		&m_smash,					// In:  CSmash to check
-/*		CSmash::Character		
-		| CSmash::Misc 
-		| CSmash::Barrel 
-		| CSmash::Mine 
+/*		CSmash::Character
+		| CSmash::Misc
+		| CSmash::Barrel
+		| CSmash::Mine
 		| */CSmash::AlmostDead,	// In:  Bits we can hit.
 		0,								// In:  Bits that you don't care about
 		0,								// In:  Bits that must be 0 to collide with a given CSmash
@@ -5849,13 +5855,13 @@ bool CDude::TrackExecutee(		// Returns true to persist, false, if we lost the ta
 			double dSeconds)		// In:  Seconds since last iteration.
 	{
 	bool	bPersist	= true;	// Assume we'll persist.
-	
+
 	// Get pointer to target.
 	CThing*	pthing;
 	if (m_pRealm->m_idbank.GetThingByID(&pthing, m_idVictim) == 0)
 		{
 		double	dVictimX;
-		double	dVictimZ;		
+		double	dVictimZ;
 		// Try to use smash position first, then resort to thing position.
 		CSmash*	psmash	= pthing->GetSmash();
 		if (psmash != NULL)
@@ -6048,7 +6054,7 @@ CPowerUp* CDude::CreateCheat(	// Returns new powerup on success; NULL on failure
 	msg.msg_Cheater.sPriority = 0;
 	CThing* pDemon = m_pRealm->m_aclassHeads[CThing::CDemonID].GetNext();
 	if (pDemon)
-		SendThingMessage(&msg, pDemon);				
+		SendThingMessage(&msg, pDemon);
 
 	return ppowerup;
 	}
@@ -6135,7 +6141,7 @@ void CDude::DropAllFlags(	// Returns nothing.
 	GameMessage*	pmsg)		// In:  Message to pass to flags.
 	{
 	GameMessage	msg;
-	
+
 	// If no message specified . . .
 	if (pmsg == NULL)
 		{
@@ -6169,7 +6175,7 @@ void CDude::DropAllFlags(	// Returns nothing.
 		pflagNext	= GetNextFlag(pflag);
 
 		U16	u16IdFlag	= pflag->GetInstanceID();
-		
+
 		// Detach the flag.
 		DetachChild(
 			&u16IdFlag,

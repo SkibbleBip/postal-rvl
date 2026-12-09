@@ -35,9 +35,9 @@
 //							Also, no user input allowed in release mode **this is temp
 //							for ABC demo**.
 //
-//		04/24/97	JMI	Moved around INPUT_JUMP, INPUT_SUICIDE, and 
+//		04/24/97	JMI	Moved around INPUT_JUMP, INPUT_SUICIDE, and
 //							INPUT_NEXT_LEVEL.
-//							Also, added INPUT_WEAPON_6...9 and INPUT_EXECUTE.  
+//							Also, added INPUT_WEAPON_6...9 and INPUT_EXECUTE.
 //							Consequently, we're out of inputs (and we still don't have
 //							INPUT_TOGGLE_HUMANSHIELD).
 //
@@ -61,7 +61,7 @@
 //							with rspGetKeyStatusArray() (like rspScanKeys()) but with
 //							rspGetKey() it is seen as '!').
 //
-//		06/09/97	JMI	Changed from IS_INPUT to WAS_INPUT for Jump, 
+//		06/09/97	JMI	Changed from IS_INPUT to WAS_INPUT for Jump,
 //							Execute, Suicide, NextLevel, and PickUp.
 //
 //		06/09/97	JMI	Added tap rotation when standing.
@@ -89,15 +89,15 @@
 //							Also, changed m_asPlayButtons to m_asPlayMouseButtons.
 //
 //		07/07/97	JMI	Now uses g_InputSettings.m_dMouseSensitivityX,Y to tweak
-//							the mouse input values before interpretation by the normal 
+//							the mouse input values before interpretation by the normal
 //							input rotational logic.
 //
 //		07/16/97	JMI	Added input for weapon ten reducing the number of cheats to
 //							4.
 //
 //		07/19/97	JMI	Added InitLocalInput().  Also, changed inputLast which was
-//							a static local to GetLocalInput() to file scope 
-//							(ms_inputLastLocal) so it could be altered by other 
+//							a static local to GetLocalInput() to file scope
+//							(ms_inputLastLocal) so it could be altered by other
 //							functions.
 //
 //		07/23/97	JMI	Changed cheats to key combos.  See ms_acheats to find out
@@ -114,7 +114,7 @@
 //
 //		07/30/97	JMI	Added INPUT_CHEAT_16.
 //
-//		08/04/97	JMI	Originally setup the Y mouse sensitivity so it work 
+//		08/04/97	JMI	Originally setup the Y mouse sensitivity so it work
 //							backwards (i.e., a higher number was less sensitive).
 //							Fixed.
 //
@@ -135,7 +135,7 @@
 //
 //		08/12/97	JMI	Now the run key becomes the walk key when the caps lock
 //							is on.
-//							Also added support for Run2 and Strafe2 and removed 
+//							Also added support for Run2 and Strafe2 and removed
 //							StrafeLeft and StrafeRight.
 //
 //		08/17/97	JMI	Changed MAX_CONSEQ_CHEAT_KEY_LAG from 1000 to 2000.
@@ -158,7 +158,7 @@
 //							Should not be necessary if no logic errors, but what the
 //							hey?!
 //
-//		09/03/97	JMI	Now compiles in the new or the old cheats based on 
+//		09/03/97	JMI	Now compiles in the new or the old cheats based on
 //							USE_NEW_CHEATS.
 //
 //		09/06/97 MJR	Changed ClearLocalInput() to use INPUT_IDLE.
@@ -181,7 +181,7 @@
 //							but, now that we exaggerated the mouse sensitivity values,
 //							it is more obvious at lower frame rates.
 //
-//		09/27/99	JMI	Changed to allow execution only in any locale 
+//		09/27/99	JMI	Changed to allow execution only in any locale
 //							satisfying the CompilerOptions macro VIOLENT_LOCALE.
 //
 ////////////////////////////////////////////////////////////////////////////////
@@ -208,14 +208,14 @@
 #define MOUSE_Y_THRESH		40
 
 // Check for the specified input.
-// This equates to:  is the key for this input pressed or, IF there are mouse 
+// This equates to:  is the key for this input pressed or, IF there are mouse
 // buttons for this input, are the mouse buttons in that combination?
 #define IS_INPUT(input)																														\
 	(	(pu8KeyStatus[g_InputSettings.m_asPlayKeys[input]]	& 1)																	\
 	||	((sButtons & g_InputSettings.m_asPlayMouseButtons[input]) == g_InputSettings.m_asPlayMouseButtons[input]	\
 		&& g_InputSettings.m_asPlayMouseButtons[input]	!= 0) IS_JOY_INPUT(input) )
 
-// This equates to:  was the key for this input pressed or, IF there are mouse 
+// This equates to:  was the key for this input pressed or, IF there are mouse
 // buttons for this input, are the mouse buttons in that combination?
 // You should use CLEAR_INPUT(input) with this version.
 #define WAS_INPUT(input)																													\
@@ -307,13 +307,13 @@ int32_t m_lBufIndex;					// Current index into buffer
 int32_t m_lBufEntries;				// Total entries in buffer
 
 // Cheat structs.
-// Add one plus the index of each string item so it's not recognizable when 
-// searching/viewing the exe.  The chars will be untweaked when the cheat is 
+// Add one plus the index of each string item so it's not recognizable when
+// searching/viewing the exe.  The chars will be untweaked when the cheat is
 // evaluated at runtime.
 static Cheat	ms_acheats[]	=
 	{
 #if defined(USE_LA_PALOMA_CHEATS)
-						 
+
 		{ STR_TWEAK('B', 'E', 'E', 'R', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0'), INPUT_CHEAT_11 },
 		{ STR_TWEAK('V', 'E', 'S', 'T', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0'), INPUT_CHEAT_12 },
 		{ STR_TWEAK('P', 'A', 'C', 'K', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0'), INPUT_CHEAT_13 },
@@ -334,7 +334,7 @@ static Cheat	ms_acheats[]	=
 		{ STR_TWEAK('M', 'I', 'N', 'E', 'S', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0'), INPUT_CHEAT_28 },
 		{ STR_TWEAK('N', 'E', 'X', 'T', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0'), INPUT_CHEAT_29 },
 		{ STR_TWEAK('G', 'A', 'W', 'D', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0', '\0'), INPUT_CHEAT_30 },
-	
+
 
 #else
 			{ { 'H'+1, 'E'+2, 'A'+3, 'L'+4, 'T'+5, 'H'+6, 'F'+7, 'U'+8, 'L'+9,						},	INPUT_CHEAT_11, },
@@ -491,7 +491,7 @@ extern int16_t InputDemoLoad(							// Returns 0 if successfull, non-zero otherw
 				// Load all entries
 				for (int32_t l = 0; l < m_lBufEntries; l++)
 					pFile->Read(&m_pBuf[l]);
-				
+
 				// Check for errors
 				if (pFile->Error())
 					{
@@ -560,8 +560,8 @@ extern int16_t InputDemoSave(							// Returns 0 if successfull, non-zero otherw
 
 ////////////////////////////////////////////////////////////////////////////////
 //
-// Reset/Clear/Initialize local input.  This should be done just prior to 
-// iteratively calling GetLocalInput().  It resets the last input storage and 
+// Reset/Clear/Initialize local input.  This should be done just prior to
+// iteratively calling GetLocalInput().  It resets the last input storage and
 // positions the mouse, if mouse input is active.
 //
 ////////////////////////////////////////////////////////////////////////////////
@@ -622,7 +622,7 @@ static void FindCheatCombos(	// Returns nothing.
 					pcheat->sCurrentIndex	= 0;
 					}
 
-				// Get current key.  Note that we detweak the strings so we 
+				// Get current key.  Note that we detweak the strings so we
 				// can store the strings not as they are used to avoid these being
 				// obvious when searching/viewing the exe.
 				char	c = DETWEAK_CHAR(pcheat->szCheat, pcheat->sCurrentIndex);
@@ -653,7 +653,7 @@ static void FindCheatCombos(	// Returns nothing.
 	}
 
 ////////////////////////////////////////////////////////////////////////////////
-// 
+//
 // Check to see if demo is over.  If this is not demo playback mode, then it
 // will always return true.  If it is demo playback mode, then it will return
 //	true if there is no more input.
@@ -712,7 +712,7 @@ double m_ResModifierY = NULL;
 void GetResModifer(
 	double* modiferX,
 	double* modiferY)
-	{ 
+	{
 		//Do this only for initialisation
 		if (m_ResModifierX == NULL)
 		{
@@ -738,11 +738,11 @@ void GetResModifer(
 
 			printf("ScreenRes: %i %i\n", screen_width, screen_height);
 			printf("RenderRes: %i %i\n", render_width, render_height);
-			printf("Modifier: %f %f\n", m_ResModifierX, m_ResModifierY);		
+			printf("Modifier: %f %f\n", m_ResModifierX, m_ResModifierY);
 		}
 		SET(modiferX, m_ResModifierX);
 		SET(modiferY, m_ResModifierY);
-		
+
 	}
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -757,7 +757,7 @@ extern UINPUT GetLocalInput(				// Returns local input.
 	RInputEvent* pie	/*= NULL*/,			// In:  Latest input event.  NULL to
 	bool isMP /*= false*/)						//	disable cheats in a way that will be
 													// harder to hack.
-													
+
 	{
 	// Default to nothing
 	UINPUT input = 0;
@@ -896,11 +896,11 @@ extern UINPUT GetLocalInput(				// Returns local input.
 			int16_t rotateToAngle = 0;
 			int16_t rot = (int16_t)pdude->m_dRot; //Never a true double, because assigned from an int16_t in dude class
 
-			//Account for game actually going ahead and 
+			//Account for game actually going ahead and
 			//collecting mutiple inputs without processing them
 			if (isMP) {
 
-				rot += pdude->m_sDeltaRot;  //Adjust local variable by previous delta 
+				rot += pdude->m_sDeltaRot;  //Adjust local variable by previous delta
 				rspMod360(&rot);			//if we haven't processed input it's not going to change
 				                            //Kinda psudo-process it
 			}
@@ -909,7 +909,7 @@ extern UINPUT GetLocalInput(				// Returns local input.
 			if (rotateToAngle < 0) rotateToAngle += 360;
 
 			/* Trying to make dude gradually rotate torwards the mouse pointer */
-			int16_t rotStep = (int16_t)(g_InputSettings.m_dMouseSensitivityX * 10.0 * ((lCurTime - lPrevTime)/20.0)); //The constant is arbitrary and can be experimented on 
+			int16_t rotStep = (int16_t)(g_InputSettings.m_dMouseSensitivityX * 10.0 * ((lCurTime - lPrevTime)/20.0)); //The constant is arbitrary and can be experimented on
 			int16_t deltaDiff = rotateToAngle - rot;
 
 			if (abs(deltaDiff) > 180) {
@@ -923,7 +923,7 @@ extern UINPUT GetLocalInput(				// Returns local input.
 
 			}
 
-			//Direct rot assignment impl 
+			//Direct rot assignment impl
 			//It won't work for mutiplayer until appropriate value is assigned to sDeltaX
 
 			//if (abs(deltaDiff) < rotStep) {
@@ -936,8 +936,8 @@ extern UINPUT GetLocalInput(				// Returns local input.
 			//	rot -= rotStep;
 			//}
 
-			////Keep rotation from going negative 
-			//if (rot < 0) 
+			////Keep rotation from going negative
+			//if (rot < 0)
 			//	rot += 360;
 
 			////Keep rotation from going over 360
@@ -958,7 +958,7 @@ extern UINPUT GetLocalInput(				// Returns local input.
 			else if (deltaDiff < 0) {
 				sDeltaX -= rotStep;
 			}
-			
+
 			pdude->m_sDeltaRot = sDeltaX - 360;
 
 		}
@@ -974,7 +974,7 @@ extern UINPUT GetLocalInput(				// Returns local input.
 			rspUpdateJoy(0);
 
 			U32	u32Axes	= 0;
-			rspGetJoyState(0, &u32Buttons, &u32Axes);	
+			rspGetJoyState(0, &u32Buttons, &u32Axes);
 
 #if defined(ALLOW_TWINSTICK)
 			//if ((u32Axes & RSP_JOY_Y_NEG) || (u32Axes & RSP_JOY_Y_POS) || (u32Axes & RSP_JOY_X_NEG) || (u32Axes & RSP_JOY_X_POS))
@@ -987,7 +987,7 @@ extern UINPUT GetLocalInput(				// Returns local input.
 #else
 			if (u32Axes & RSP_JOY_Y_NEG)
 				{
-				input	|= INPUT_FORWARD;
+				input	|= INPUT_MOVE_UP; //INPUT_FORWARD;
 				}
 			if (u32Axes & RSP_JOY_Y_POS)
 				{
@@ -995,11 +995,11 @@ extern UINPUT GetLocalInput(				// Returns local input.
 				}
 			if (u32Axes & RSP_JOY_X_NEG)
 				{
-				input	|= INPUT_LEFT;
+				input	|= INPUT_MOVE_LEFT; //INPUT_LEFT;
 				}
 			if (u32Axes & RSP_JOY_X_POS)
 				{
-				input	|= INPUT_RIGHT;
+				input	|= INPUT_MOVE_RIGHT; //INPUT_RIGHT;
 				}
 			if (u32Axes & RSP_JOY_Z_NEG)
 				{
@@ -1053,7 +1053,7 @@ extern UINPUT GetLocalInput(				// Returns local input.
 			{
 			input	|= INPUT_RIGHT;
 			}
-		            
+
 		if (input & INPUT_LEFT)
 			{
 			input |= INPUT_LEFT;

@@ -351,7 +351,11 @@ extern void rspUpdateJoy(int16_t sJoy)
 
         }
 
-        Log("Buttons: %u stick: %u", ms_ajsCurr[sJoy].u32Buttons, ms_ajsCurr[sJoy].u32Axes);
+        Log("X_POS=%d X_NEG=%d Y_POS=%d Y_NEG=%d",
+    !!(ms_ajsCurr[sJoy].u32Axes & RSP_JOY_X_POS),
+    !!(ms_ajsCurr[sJoy].u32Axes & RSP_JOY_X_NEG),
+    !!(ms_ajsCurr[sJoy].u32Axes & RSP_JOY_Y_POS),
+    !!(ms_ajsCurr[sJoy].u32Axes & RSP_JOY_Y_NEG));
 
 
 #else
