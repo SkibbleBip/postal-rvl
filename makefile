@@ -167,7 +167,8 @@ SRCS := \
 	play.cpp \
 	SampleMaster.cpp \
 	title.cpp \
-	WiiLogger.cpp
+	WiiLogger.cpp \
+	Wiimote.cpp
 
 RSSRCS := \
 	RSPiX/Src/BLUE/unix/Bdebug.cpp \

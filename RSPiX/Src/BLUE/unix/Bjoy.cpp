@@ -18,7 +18,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 //
 //	bjoy.cpp
-// 
+//
 // History:
 //		06/02/04 RCG	Started.
 //
@@ -31,6 +31,9 @@
 #include "SDL.h"
 #include "Blue.h"
 #include <math.h>
+#include "Wiimote.h"
+#include "WiiLogger.h"
+#include <string>
 
 //////////////////////////////////////////////////////////////////////////////
 // Macros.
@@ -83,8 +86,11 @@ static SDL_GameController *ms_Controllers[NUM_JOYSTICKS];
 // should still be called.
 //
 //////////////////////////////////////////////////////////////////////////////
+#define GEKKO
 extern void Joy_Init(void)
 	{
+#ifndef GEKKO
+
         if (SDL_Init(SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) == -1)
             return;
         SDL_JoystickEventState(SDL_IGNORE);
@@ -111,6 +117,14 @@ extern void Joy_Init(void)
             ASSERT(!opened);
             // !!! FIXME: maybe show a message box saying "we see a stick, configure it in Big Picture"?
         }
+#else
+        Log("WPAD init successfully: %s", Wiimote::isError() == 0 ? "SUCCESS" : ("FAILED - " + std::to_string(Wiimote::getError())).c_str() );
+
+#endif
+
+        // Log("sticks=%d, opened=%d, seen=%d", sticks, opened, seen);
+        // Log("WPAD init successfully: %s", Wiimote::isError() == 0 ? "SUCCESS" : "FAILED");
+
 	}
 
 
@@ -188,7 +202,9 @@ static inline double GetStickAngle(Sint32 axis_X, Sint32 axis_Y)
 #if defined(ALLOW_TWINSTICK)
 extern void GetDudeVelocity(double* d_Velocity, double* d_Angle)
 {
+#ifndef GEKKO
 	SDL_GameController* controller = ms_Controllers[0];
+#endif // GEKKO
 
 	Sint16 axis_MoveUpDown = ms_ajsCurr[0].axis_MoveUpDown;
 	Sint16 axis_MoveLeftRight = ms_ajsCurr[0].axis_MoveLeftRight;
@@ -207,7 +223,9 @@ extern void GetDudeVelocity(double* d_Velocity, double* d_Angle)
 //////////////////////////////////////////////////////////////////////////////
 extern bool GetDudeFireAngle(double* d_Angle)
 {
+#ifndef GEKKO
 	SDL_GameController* controller = ms_Controllers[0];
+#endif // GEKKO
 
 	Sint16 axis_FireUpDown = ms_ajsCurr[0].axis_FireUpDown;
 	Sint16 axis_FireLeftRight = ms_ajsCurr[0].axis_FireLeftRight;
@@ -229,12 +247,95 @@ extern bool GetDudeFireAngle(double* d_Angle)
 
 //////////////////////////////////////////////////////////////////////////////
 //
-// Updates joystick sJoy's current state and makes the current state the 
+// Updates joystick sJoy's current state and makes the current state the
 // previous.
 //
 //////////////////////////////////////////////////////////////////////////////
 extern void rspUpdateJoy(int16_t sJoy)
 	{
+
+#ifdef GEKKO
+
+            // Preserve previous state.
+        SDL_memcpy(
+                &ms_ajsPrev[sJoy],
+                &ms_ajsCurr[sJoy],
+                sizeof(JoyState)
+        );
+
+            // Clear current state.
+        SDL_memset(
+                &ms_ajsCurr[sJoy],
+                0,
+                sizeof(JoyState)
+        );
+
+
+        if(Wiimote::isError()){
+                return;
+        }
+
+        int events = Wiimote::scanWiimote();
+        if(events < 0){
+                Log(LOG_TYPE::LOG_ERROR, "Failed to WPAD_ScanPads(): %d", events);
+                return;
+        }
+
+        uint32_t buttons = Wiimote::getButtons();
+
+    if (buttons & WPAD_BUTTON_A)
+        ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_1;
+        // restart after death / rejuvinate
+
+    if (buttons & WPAD_BUTTON_B)
+        ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_17;
+        // fire
+
+    if (buttons & WPAD_BUTTON_1)
+        ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_3;
+        // execute
+
+    if (buttons & WPAD_BUTTON_2)
+        ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_4;
+        // blow yo shit smoove off
+
+    if (buttons & WPAD_BUTTON_PLUS)
+        ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_2;
+        // next level
+
+    // if (buttons & WPAD_BUTTON_MINUS)
+    //    ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_6;
+    /// @todo do something about the lack of the minus button
+
+    if (buttons & WPAD_BUTTON_HOME)
+        ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_7;
+        // pause menu
+
+    //if (buttons & WPAD_BUTTON_UP)
+    //    ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_8;
+
+    //if (buttons & WPAD_BUTTON_DOWN)
+    //    ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_9;
+
+    if (buttons & WPAD_BUTTON_LEFT)
+        ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_10;
+        // prev weapon
+
+    if (buttons & WPAD_BUTTON_RIGHT)
+        ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_11;
+        // next weapon
+
+    if (buttons & WPAD_NUNCHUK_BUTTON_Z)
+        ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_16;
+        // duck
+
+    if (buttons & WPAD_NUNCHUK_BUTTON_C)
+        ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_5;
+        // run/sprint
+
+
+
+#else
         if ((sJoy > NUM_JOYSTICKS) || (ms_Controllers[sJoy] == NULL))
             return;
 
@@ -291,6 +392,9 @@ extern void rspUpdateJoy(int16_t sJoy)
 			ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_16;
 		if (TriggerRight > 16384)
 			ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_17;
+
+
+#endif // GEKKO
 
 	}
 
