@@ -351,11 +351,11 @@ extern void rspUpdateJoy(int16_t sJoy)
 
         }
 
-        Log("X_POS=%d X_NEG=%d Y_POS=%d Y_NEG=%d",
+        /*Log("X_POS=%d X_NEG=%d Y_POS=%d Y_NEG=%d",
     !!(ms_ajsCurr[sJoy].u32Axes & RSP_JOY_X_POS),
     !!(ms_ajsCurr[sJoy].u32Axes & RSP_JOY_X_NEG),
     !!(ms_ajsCurr[sJoy].u32Axes & RSP_JOY_Y_POS),
-    !!(ms_ajsCurr[sJoy].u32Axes & RSP_JOY_Y_NEG));
+    !!(ms_ajsCurr[sJoy].u32Axes & RSP_JOY_Y_NEG));*/
 
 
 #else

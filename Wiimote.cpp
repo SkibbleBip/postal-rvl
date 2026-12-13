@@ -21,9 +21,24 @@ Wiimote::Wiimote(void) : error(0) {
                 Log(LOG_TYPE::LOG_ERROR, "Failed to WPAD_Init(): %d", ret);
                 return;
         }
-        Log("Successfully init GC and Wii controls");
-        /// @todo determine the order of logger vs all the other static classes
-        // otherwise logger may init after the static classes and then we dont get these messages
+
+        ret = WPAD_SetDataFormat(WPAD_CHAN_0, WPAD_FMT_BTNS_ACC_IR);
+
+        if (ret != 0)
+        {
+            error = ret;
+            Log(LOG_TYPE::LOG_ERROR, "Failed to WPAD_SetDataFormat(): %d", ret);
+            return;
+        }
+        ret = WPAD_SetVRes(0, 640, 480);
+        if(ret != 0){
+                error = ret;
+                Log(LOG_TYPE::LOG_ERROR, "Failed to WPAD_SetVRes(0, %d, %d)", 640, 480);
+                return;
+        }
+                Log("Successfully init GC and Wii controls");
+                /// @todo determine the order of logger vs all the other static classes
+                // otherwise logger may init after the static classes and then we dont get these messages
 }
 
 
@@ -50,7 +65,18 @@ uint32_t Wiimote::getButtons(void) {
         return WPAD_ButtonsHeld(WPAD_CHAN_0);
 }
 bool Wiimote::getPointer(float* x, float* y) {
+    WPADData* data = WPAD_Data(WPAD_CHAN_0);
 
+    if (!data || data->err != WPAD_ERR_NONE)
+        return false;
+
+    if (!(data->data_present & WPAD_DATA_IR))
+        return false;
+
+    *x = (float)data->ir.x;
+    *y = (float)data->ir.y;
+
+    return true;
 }
 
 

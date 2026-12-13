@@ -18,7 +18,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 //
 //	bmouse.cpp
-// 
+//
 // History:
 //		06/03/04 RCG  Started.
 //
@@ -33,6 +33,10 @@
 #include "BLUE/Blue.h"
 
 #include "ORANGE/CDT/QUEUE.H"
+
+#ifdef GEKKO
+#include "Wiimote.h"
+#endif
 
 extern SDL_Window *sdlWindow;
 extern SDL_Surface *sdlShadowSurface;
@@ -76,7 +80,7 @@ static int MouseWheelState = 0;
 // GetKeyState); however, if we do not have keyboard focus, it returns 0, or so
 // it is documented.
 // Returns nothing.
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 extern void rspGetMouse(
 		int16_t* psX,				// Current x position is returned here (unless NULL)
@@ -84,6 +88,27 @@ extern void rspGetMouse(
 		int16_t* psButton)		// Current button status is returned here (unless NULL)
 	{
 
+#ifdef GEKKO
+        float pointerX, pointerY;
+        int px, py;
+
+        if (Wiimote::getPointer(&pointerX, &pointerY))
+        {
+            px = (int16_t)pointerX;
+            py = (int16_t)pointerY;
+        }
+        else
+        {
+            px = 0;
+            py = 0;
+        }
+
+        SET(psX, px);
+        SET(psY, py);
+        return;
+#endif // GEKKO
+
+/// @todo dead code, get rid of this
     if (!mouse_grabbed)
     {
         int w, h;
@@ -122,7 +147,7 @@ extern void Mouse_Event(SDL_Event *event)
     if (!mouse_grabbed)
         return;  // drop mouse events if input isn't grabbed.
 
-	// Get next event.  We do not "new" a RSP_MOUSE_EVENT here to avoid 
+	// Get next event.  We do not "new" a RSP_MOUSE_EVENT here to avoid
 	// memory fragmentation.
 	PRSP_MOUSE_EVENT	pme = ms_ameEvents + INC_N_WRAP(sEventIndex, MAX_EVENTS);
     pme->lTime = SDL_GetTicks();
@@ -232,7 +257,7 @@ extern void Mouse_Event(SDL_Event *event)
 		{
 		TRACE("Mouse_Message(): Unable to enqueue mouse event.\n");
 		}
-	
+
 	// Add "dummy" mouse wheel button release event.
 	if (bQueueMouseWheelRelease)
 	{
@@ -248,7 +273,7 @@ extern void Mouse_Event(SDL_Event *event)
 //
 // Sets the mouse position to your shorts.
 // Returns nothing.
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 extern void rspSetMouse(
 		int16_t sX,				// New x position.
@@ -263,7 +288,7 @@ extern void rspSetMouse(
 //
 // Get most recent (last) mouse event from queue (using short coords).
 // This function tosses out any events ahead of the last event in the queue!
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 extern int16_t rspGetLastMouseEvent(	// Returns 0 if no event was available, non-zero otherwise
 	int16_t*	psX,						// Event's X position is returned here (unless NULL)
@@ -311,7 +336,7 @@ extern int16_t rspGetLastMouseEvent(	// Returns 0 if no event was available, non
 //
 // Get next mouse button event from queue (using short coords).
 // Returns 0 on success.
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 extern int16_t rspGetMouseEvent(	// Returns 0 if no event was available, non-zero otherwise
 	int16_t*	psX,						// Event's X position is returned here (unless NULL)
@@ -343,7 +368,7 @@ extern int16_t rspGetMouseEvent(	// Returns 0 if no event was available, non-zer
 //
 // Clear mouse event queue
 // Returns nothing.
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 extern void rspClearMouseEvents(void)
 	{
@@ -354,7 +379,7 @@ extern void rspClearMouseEvents(void)
 //
 // Hide OS mouse cursor
 // Returns nothing.
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 extern void rspHideMouseCursor(void)
 	{
@@ -367,7 +392,7 @@ extern void rspHideMouseCursor(void)
 //
 // Show OS mouse cursor
 // Returns nothing.
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 extern void rspShowMouseCursor(void)
 	{
@@ -377,29 +402,29 @@ extern void rspShowMouseCursor(void)
 	}
 
 ///////////////////////////////////////////////////////////////////////////////
-// 
+//
 // Shield the OS mouse cursor from screen updates.
 // This function hides the cursor in the fastest way possible for the current
-// type of screen updatage.  Calls to rspShieldMouseCursor() and 
-// rspUnshieldMouseCursor() encapsulating screen updates is the preferrable 
+// type of screen updatage.  Calls to rspShieldMouseCursor() and
+// rspUnshieldMouseCursor() encapsulating screen updates is the preferrable
 // way to shield the cursor from screen updates.
 // Note that to get data from the screen you should first hide the cursor
 // with rspHideMouseCursor() as this function may not actually 'erase' the
 // cursor.
 // This is NOT synonymous to rspHideMouseCursor().
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 extern void rspShieldMouseCursor(void)
 	{
 	}
 
 ///////////////////////////////////////////////////////////////////////////////
-// 
+//
 // Unshield the OS mouse cursor from screen updates (i.e., show the cursor
 // after a rspShieldMouseCursor() call to protect the cursor from a direct
 // screen write).
 // This is NOT synonymous to rspShowMouseCursor().
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 extern void rspUnshieldMouseCursor(void)
 	{
@@ -408,9 +433,9 @@ extern void rspUnshieldMouseCursor(void)
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// 
+//
 // Reports current mouse cursor show level.
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 int16_t rspGetMouseCursorShowLevel(void)	// Returns current mouse cursor show level:
 													// Positive indicates cursor is shown.
@@ -420,13 +445,13 @@ int16_t rspGetMouseCursorShowLevel(void)	// Returns current mouse cursor show le
 	}
 
 ///////////////////////////////////////////////////////////////////////////////
-// 
+//
 // Sets current mouse cursor show level.
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 void rspSetMouseCursorShowLevel(	// Returns nothing.
-	int16_t sNewShowLevel)				// In:  Current mouse cursor show level:        
-											// Positive indicates cursor is shown.     
+	int16_t sNewShowLevel)				// In:  Current mouse cursor show level:
+											// Positive indicates cursor is shown.
 											// Non-positive indicates cursor is hidden.
 	{
 	while (ms_sCursorShowLevel < sNewShowLevel)
