@@ -133,7 +133,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
-#include "WiiLogger.h"
+#include "WiiCompat.h"
 
 
 static void InitDebugConsole()
@@ -165,7 +165,7 @@ static void InitDebugConsole()
 }
 
 
-#if defined(GEKKO)
+#ifdef GEKKO
     #include <fat.h>
     #include <errno.h>
     #include <stdio.h>
@@ -174,9 +174,6 @@ static void InitDebugConsole()
 
     // The Homebrew Channel layout keeps boot.dol and the game data together.
     // Override this at build time if the game is installed elsewhere.
-    #ifndef POSTAL_SD_ROOT
-        #define POSTAL_SD_ROOT "sd:/apps/postal"
-    #endif
 
     static bool PostalInitFilesystem(void)
 {
@@ -207,6 +204,8 @@ static void InitDebugConsole()
 
     return true;
 }
+
+
 #endif
 
 #include "RSPiX.h"
@@ -238,6 +237,7 @@ static void InitDebugConsole()
 #include "steam/steam_api.h"
 #include "WishPiX/Menu/menu.h"
 #endif
+
 
 ////////////////////////////////////////////////////////////////////////////////
 // Macros/types/etc.
@@ -848,37 +848,6 @@ int main(int argc, char **argv)
     _argc = argc;
     _argv = argv;
 
-#if defined(GEKKO)
-    // Must happen before opening POSTAL.INI or any other game resources.
-    //InitDebugConsole();
-    SYS_STDIO_Report(true);
-
-    bool sd_ok = fatInitDefault();
-    int chdir_result = 0;
-    if(sd_ok){
-        chdir_result = chdir("sd:/apps/postal");
-    }
-    if(chdir_result == 0){
-        int ret = Init_Log();
-        if(ret != 0){
-                return 1;
-        }
-        Log("Successfully set up Logger");
-    }
-    else{
-        Log(LOG_TYPE::LOG_ERROR, "Failed to set up Logger");
-    }
-
-    if(sd_ok){
-        Log("fatInitDefault(): %s", "SUCCESS");
-    }
-    if(chdir_result == 0){
-        Log("chdir(): %s", "SUCCESS");
-    }
-
-
-#endif
-
     assert_types_are_sane();
     rspPlatformInit();
 
@@ -886,6 +855,11 @@ int main(int argc, char **argv)
     if (!prepareSteamworks())
         return 1;
     #endif
+
+    if(WiiCompatGodClass::getError() != 0){
+        Log("Failed to init Wii layer");
+        return 1;
+    }
 
 
 	//------------------------------------------------------------------------

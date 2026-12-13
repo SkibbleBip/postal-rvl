@@ -86,7 +86,6 @@ static SDL_GameController *ms_Controllers[NUM_JOYSTICKS];
 // should still be called.
 //
 //////////////////////////////////////////////////////////////////////////////
-#define GEKKO
 extern void Joy_Init(void)
 	{
 #ifndef GEKKO

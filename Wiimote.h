@@ -25,8 +25,10 @@ public:
         static int32_t scanWiimote(void);
 };
 
+int Init_Wiimote(void);
 
 
-extern Wiimote s_wiimote;
+
+//extern Wiimote s_wiimote;
 
 #endif // __WIIMOTE_H__

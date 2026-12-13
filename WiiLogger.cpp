@@ -9,7 +9,7 @@
 #define LOG_FILE "postalLog.log"
 
 
-#ifdef SD_LOGGING
+#ifdef WII_SD_CARD_DEBUG
 class LogFactory{
 public:
         FILE* logPtr = nullptr;
@@ -34,19 +34,19 @@ static LogFactory* s_logFactory = nullptr;
 alignas(LogFactory) static uint8_t s_logFactoryBuff[sizeof(LogFactory)] = {0};
 
 
-#endif // SD_LOGGING
+#endif // WII_SD_CARD_DEBUG
 
 
 int Init_Log(void) {
 
-#ifdef SD_LOGGING
+#ifdef WII_SD_CARD_DEBUG
         s_logFactory = new(s_logFactoryBuff) LogFactory();
         if(s_logFactory->logPtr == nullptr){
                 printf("[ERROR] Logger failed\n");
                 fflush(stdout);
                 return 1;
         }
-#endif // SD_LOGGING
+#endif // WII_SD_CARD_DEBUG
 
         return 0;
 }
@@ -54,7 +54,7 @@ int Init_Log(void) {
 
 void vLog(const LOG_TYPE type, const char* fmt, va_list args)
 {
-#ifdef SD_LOGGING
+#ifdef WII_SD_CARD_DEBUG
         static constexpr const char* types_str[] = {"NOTICE", "DEBUG", "WARN", "ERROR"};
 
         if (!s_logFactory || !s_logFactory->logPtr || !fmt) {

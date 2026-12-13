@@ -2,10 +2,20 @@
 
 #include "Wiimote.h"
 #include "WiiLogger.h"
+#include <new>
 
 
-Wiimote s_wiimote;
 
+static Wiimote* s_wiimote = nullptr;
+alignas(Wiimote) static uint8_t s_WiimoteBuffer[sizeof(Wiimote)] = {0};
+
+
+int Init_Wiimote(void) {
+        s_wiimote = new(s_WiimoteBuffer) Wiimote();
+
+        /// @todo do some sort of error reporting
+        return 0;
+}
 
 
 Wiimote::Wiimote(void) : error(0) {
@@ -54,11 +64,11 @@ bool Wiimote::isErrorImpl(void) {
 }
 
 bool Wiimote::isError(void) {
-        return s_wiimote.isErrorImpl();
+        return s_wiimote->isErrorImpl();
 }
 
 int32_t Wiimote::getError(void) {
-        return s_wiimote.error;
+        return s_wiimote->error;
 }
 
 uint32_t Wiimote::getButtons(void) {
@@ -155,7 +165,7 @@ int32_t Wiimote::scanWiimote(void) {
         int ret = WPAD_ScanPads();
 
         if(ret < 0){
-                s_wiimote.error = ret;
+                s_wiimote->error = ret;
         }
         return ret;
 }
