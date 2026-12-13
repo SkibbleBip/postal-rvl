@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+#include <sys/stat.h>
 
 #ifndef POSTAL_SD_ROOT
 #define POSTAL_SD_ROOT "sd:/apps/postal"
@@ -51,7 +52,20 @@ bool WiiCompatGodClass::PostalSDInitFilesystem(void)
     return true;
 }
 
+int WiiCompatGodClass::PostalSavegameInit(void) {
 
+#ifdef WII_SD_CARD_DEBUG
+        if( mkdir("savegame", 0777) != 0 && errno != EEXIST) {
+                Log(LOG_TYPE::LOG_ERROR, "Failed to create savegame dir: %s", strerror(errno));
+                return errno;
+        }
+#else
+
+#endif
+
+        return 0;
+
+}
 
 WiiCompatGodClass::WiiCompatGodClass(void) {
 
@@ -84,7 +98,12 @@ WiiCompatGodClass::WiiCompatGodClass(void) {
         }
         Log(LOG_TYPE::LOG_NOTICE, "Successfully init the logger");
 
-
+        if( (ret = PostalSavegameInit()) != 0) {
+                Log(LOG_TYPE::LOG_ERROR, "Failed to allocate savegame properties");
+                m_error = ret;
+                return;
+        }
+        Log(LOG_TYPE::LOG_NOTICE, "Successfully allocated savegame properties");
 
         ret = Init_Wiimote();
         if(ret != 0){

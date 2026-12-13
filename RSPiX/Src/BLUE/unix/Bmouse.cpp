@@ -38,6 +38,9 @@
 #include "Wiimote.h"
 #endif
 
+#include "WiiLogger.h"
+#include <ogc/usbmouse.h>
+
 extern SDL_Window *sdlWindow;
 extern SDL_Surface *sdlShadowSurface;
 extern int sdlWindowWidth;
@@ -88,35 +91,70 @@ extern void rspGetMouse(
 		int16_t* psButton)		// Current button status is returned here (unless NULL)
 	{
 
+
+#define GEKKO
 #ifdef GEKKO
         float pointerX, pointerY;
         int px, py;
 
-        if (Wiimote::getPointer(&pointerX, &pointerY))
-        {
-            px = (int16_t)pointerX;
-            py = (int16_t)pointerY;
+        if (!MOUSE_IsConnected()) {
+        // if mouse is not connected, follow through with wiimote IR
+
+                if (Wiimote::getPointer(&pointerX, &pointerY))
+                {
+                    px = (int16_t)pointerX;
+                    py = (int16_t)pointerY;
+                    SET(psX, px);
+                    SET(psY, py);
+                    SET(psButton, 0);
+
+                    //TRACE("Wii pointer: %f %f", pointerX, pointerY);
+                ;
+                }
+                else {
+                        SET(psX, 0);
+-                       SET(psY, 0);
+                        SET(psButton, 0);
+                }
+                return;
         }
-        else
+        // if mouse is connected, default to that
+
+        static int mouseX = 0;
+        static int mouseY = 0;
+        static uint8_t mouseButton = 0;
+
+        mouse_event event = {0};
+
+        while (MOUSE_GetEvent(&event))
         {
-            px = 0;
-            py = 0;
+                mouseX += event.rx;
+                mouseY += event.ry;
+                mouseButton = event.button;
+
+                if (event.rz > 0)
+                        MouseWheelState |= 0x0020;  // Wheel up
+                else if (event.rz < 0)
+                        MouseWheelState |= 0x0040;  // Wheel down
         }
 
-        SET(psX, px);
-        SET(psY, py);
-        return;
-#endif // GEKKO
+        // Keep cursor within the game resolution.
+        if (mouseX < 0)
+                mouseX = 0;
+        if (mouseX > 639)
+                mouseX = 639;
+        if (mouseY < 0)
+                mouseY = 0;
+        if (mouseY > 479)
+                mouseY = 479;
 
-/// @todo dead code, get rid of this
-    if (!mouse_grabbed)
-    {
-        int w, h;
-        SET(psX, 0);
-        SET(psY, 0);
-        SET(psButton, 0);
-        return;  // drop mouse events if input isn't grabbed.
-    }
+        SET(psX, mouseX);
+        SET(psY, mouseY);
+        SET(psButton, mouseButton);
+
+
+
+#else // GEKKO
 
     int x, y;
     const Uint32 buttons = SDL_GetMouseState(&x, &y);
@@ -136,6 +174,9 @@ extern void rspGetMouse(
 		}
 
 	MouseWheelState = 0;
+
+
+#endif
 	}
 
 

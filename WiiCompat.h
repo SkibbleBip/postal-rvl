@@ -9,6 +9,7 @@ class WiiCompatGodClass{
 private:
         int m_error = 0;
         static bool PostalSDInitFilesystem(void);
+        static int PostalSavegameInit(void);
 
 public:
         WiiCompatGodClass(void);

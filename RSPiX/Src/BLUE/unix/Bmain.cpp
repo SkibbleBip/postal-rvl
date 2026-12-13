@@ -48,6 +48,7 @@
 #include "BLUE/Blue.h"
 #include <gccore.h>
 #include <wiikeyboard/keyboard.h>
+#include <ogc/usbmouse.h>
 
 SDL_Window *sdlWindow = NULL;
 SDL_Surface *sdlShadowSurface = NULL;
@@ -82,6 +83,17 @@ int16_t rspInitBlue(void)
 #endif
 
 #ifdef GEKKO
+
+        if (USB_Initialize()) {
+                TRACE("USB_Initialize() failed ");
+                sRes = -1;
+        }
+
+        if (MOUSE_Init()) {
+                TRACE("MOUSE_Init() failed");
+                sRes = -1;
+        }
+
         // needed for processing keyboard commands in wii
         if (KEYBOARD_Init(NULL) < 0)
         {
