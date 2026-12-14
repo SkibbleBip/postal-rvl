@@ -2667,6 +2667,11 @@ void CDude::ProcessInput(		// Returns nothing.
 			input &= ~(INPUT_LEFT | INPUT_RIGHT | INPUT_REVIVE | INPUT_ROT_MASK | INPUT_FORWARD | INPUT_BACKWARD | INPUT_MOVE_UP | INPUT_MOVE_DOWN | INPUT_MOVE_LEFT | INPUT_MOVE_RIGHT);
 			bCanMove = false;
 			bCanFire = false;
+
+                        m_dAcc = 0;
+                        m_dDrag = 0;
+                        m_dVel = 0;
+                        // force all movement to 0 during execution and ducking
 			break;
 		}
 
@@ -3052,10 +3057,11 @@ if (!demoCompat)
 			else
 			{
 				m_dAcc = 0;
-				if (m_dVel > 0)
-					m_dDrag = ms_dAccDrag;
-				else if (m_dVel < 0)
-					m_dDrag = -ms_dAccDrag;
+
+                                if (m_dVel > 0)
+                                    m_dDrag = -ms_dAccDrag;
+                                else if (m_dVel < 0)
+                                    m_dDrag = ms_dAccDrag;
 			}
 		}
 
