@@ -343,7 +343,7 @@ extern void rspUpdateJoy(int16_t sJoy)
 /// nunchuk analogue stick
         bool nunchuk_ret = Wiimote::getNunchuck(&ms_ajsCurr[sJoy].u32Axes, RSP_JOY_X_POS, RSP_JOY_X_NEG, RSP_JOY_Y_POS, RSP_JOY_Y_NEG);
         if(!nunchuk_ret){
-                Log(LOG_TYPE::LOG_WARN, "Did not fetch nunchuk values");
+                //Log(LOG_TYPE::LOG_WARN, "Did not fetch nunchuk values");
         }
         else{
             //Log(LOG_TYPE::LOG_DEBUG, "nunchuk: %u", ms_ajsCurr[sJoy].u32Axes);

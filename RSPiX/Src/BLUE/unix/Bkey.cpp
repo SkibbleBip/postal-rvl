@@ -18,7 +18,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 //
 //	bkey.cpp
-// 
+//
 // History:
 //		06/04/04 RCG	Started.
 //
@@ -74,7 +74,7 @@ extern void Key_Event(SDL_Event *event)
 {
     ASSERT((event->type == SDL_KEYUP) || (event->type == SDL_KEYDOWN));
     //ASSERT(event->key.keysym.sym < SDLK_LAST);
-
+    TRACE("Key_Event");
     const U8 pushed = (event->type == SDL_KEYDOWN);
     if ((pushed) && (event->key.repeat) && (!sdlKeyRepeat))
         return;  // drop it.
@@ -421,7 +421,7 @@ extern void Key_Init(void)
 // can rely upon the meaning of evens vs. odds (key currently down vs. up).
 // Also, note that this array is static and, therefore, this function need NOT
 // be called for every use of the array.  As a matter of fact, you may only need
-// to call this function once for an entire program's execution of scans and 
+// to call this function once for an entire program's execution of scans and
 // clears of the array.
 //////////////////////////////////////////////////////////////////////////////
 U8* rspGetKeyStatusArray(void)	// Returns a ptr to the key status array.

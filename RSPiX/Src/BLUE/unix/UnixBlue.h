@@ -139,6 +139,9 @@ extern int16_t rspAssert(	// Returns result.
 #define RSP_MB2_PRESSED			8	// Defined for compile-campatibility with PC!
 #define RSP_MB2_DOUBLECLICK	9	// Defined for compile-campatibility with PC!
 
+
+extern void Mouse_ProcessUSB(void); // singular point for handling usb mouse control
+
 extern void rspGetMouse(
 	int16_t* psX,				// X position returned here (unless NULL)
 	int16_t* psY,				// Y position returned here (unless NULL)
@@ -210,7 +213,7 @@ extern int16_t rspIsKey(void);				// Returns 1 if key is available, 0 if not
 // can rely upon the meaning of evens vs. odds (key currently down vs. up).
 // Also, note that this array is static and, therefore, this function need NOT
 // be called for every use of the array.  As a matter of fact, you may only need
-// to call this function once for an entire program's execution of scans and 
+// to call this function once for an entire program's execution of scans and
 // clears of the array.
 extern U8* rspGetKeyStatusArray(void);	// Returns pointer to 128-byte key status array
 
@@ -244,15 +247,15 @@ extern int32_t rspGetToggleKeyStates(void);	// Returns toggle key state flags
 #define RSP_JOY_BUT_3			0x00000004
 #define RSP_JOY_BUT_4			0x00000008
 #define RSP_JOY_BUT_5			0x00000010
-#define RSP_JOY_BUT_6			0x00000020 
+#define RSP_JOY_BUT_6			0x00000020
 #define RSP_JOY_BUT_7			0x00000040
 #define RSP_JOY_BUT_8			0x00000080
 #define RSP_JOY_BUT_9			0x00000100
-#define RSP_JOY_BUT_10			0x00000200 
+#define RSP_JOY_BUT_10			0x00000200
 #define RSP_JOY_BUT_11			0x00000400
 #define RSP_JOY_BUT_12			0x00000800
 #define RSP_JOY_BUT_13			0x00001000
-#define RSP_JOY_BUT_14			0x00002000 
+#define RSP_JOY_BUT_14			0x00002000
 #define RSP_JOY_BUT_15			0x00004000
 #define RSP_JOY_BUT_16			0x00008000
 #define RSP_JOY_BUT_17			0x00010000
@@ -260,15 +263,15 @@ extern int32_t rspGetToggleKeyStates(void);	// Returns toggle key state flags
 #define RSP_JOY_BUT_19			0x00040000
 #define RSP_JOY_BUT_20			0x00080000
 #define RSP_JOY_BUT_21			0x00100000
-#define RSP_JOY_BUT_22			0x00200000 
+#define RSP_JOY_BUT_22			0x00200000
 #define RSP_JOY_BUT_23			0x00400000
 #define RSP_JOY_BUT_24			0x00800000
 #define RSP_JOY_BUT_25			0x01000000
-#define RSP_JOY_BUT_26			0x02000000 
+#define RSP_JOY_BUT_26			0x02000000
 #define RSP_JOY_BUT_27			0x04000000
 #define RSP_JOY_BUT_28			0x08000000
 #define RSP_JOY_BUT_29			0x10000000
-#define RSP_JOY_BUT_30			0x20000000 
+#define RSP_JOY_BUT_30			0x20000000
 #define RSP_JOY_BUT_31			0x40000000
 #define RSP_JOY_BUT_32			0x80000000
 
@@ -306,7 +309,7 @@ typedef struct
 ///////////////////////////////////////////////////////////////////////////////
 // JOYSTICK Prototypes.
 
-// Updates joystick sJoy's current state and makes the current state the 
+// Updates joystick sJoy's current state and makes the current state the
 // previous.
 extern void rspUpdateJoy(
 		int16_t sJoy);	// In:  Joystick to query.
@@ -381,7 +384,7 @@ extern U32 MouseIndexToBitfield(int16_t index);
 
 // The following macros are used to specify the video update method when performing
 // the video profile.  It is up to the user to voluntarily call the profile function
-// to determine the fastest update method and set it accordingly.  Otherwise, 
+// to determine the fastest update method and set it accordingly.  Otherwise,
 // the default method will be determined by profiling fullscreen updates.
 #define RSP_MAC_VIDEO_COPYBITS	0		// Use the Mac OS copybits for drawing to screen.
 #define RSP_MAC_VIDEO_DIRECT		1		// Use RSPiX direct-to-screen routines.
@@ -549,7 +552,7 @@ extern void rspGetPaletteMaps(
 	uint8_t* pucGreen,				// Out: Pointer to starting destination green value
 	uint8_t* pucBlue,					// Out: Pointer to starting destination blue value
 	int32_t lIncBytes);							// In:  What to add to pointers to move to next value
-	
+
 extern void rspUpdatePalette(void);
 
 extern void rspShieldMouseCursor(void);
@@ -594,7 +597,7 @@ extern int16_t rspSetSoundOutMode(				// Returns 0 if successfull, non-zero othe
 	int32_t lMaxBufferTime,							// In:  Maximum buffer time (in ms.)
 	RSP_SND_CALLBACK callback,					// In:  Callback function
 	uint32_t ulUser);									// In:  User-defined value to pass to callback
-	
+
 extern int16_t rspGetSoundOutMode(				// Returns 0 if successfull, non-zero otherwise
 	int32_t* plSampleRate,							// Out: Sample rate or -1 (unless NULL)
 	int32_t* plBitsPerSample = NULL,				// Out: Bits per sample or -1 (unless NULL)
