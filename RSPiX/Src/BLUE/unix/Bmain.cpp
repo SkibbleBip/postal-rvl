@@ -153,7 +153,76 @@ extern void rspDoSystem(void)										// Returns nothing.
         RunSteamworksUpkeep();
         #endif
 
+        //mouse_event usb_event = {0};
+
         Mouse_ProcessUSB();
+
+        /*while (MOUSE_GetEvent(&usb_event)) {
+                // hack in Mouse events and translate them into SDL2 equivelents
+                if( (usb_event.button & 0x01) != (prevButton & 0x01)) {
+                // left click
+                        SDL_Event event = {0};
+                        event.type = (usb_event.button & 0x01)
+                                ? SDL_MOUSEBUTTONDOWN
+                                : SDL_MOUSEBUTTONUP;
+
+                        event.button.button = SDL_BUTTON_LEFT;
+                        event.button.state = (usb_event.button & 0x01)
+                                ? SDL_PRESSED
+                                : SDL_RELEASED;
+
+                        Mouse_Event(&event);
+
+                }
+
+                if ((usb_event.button & 0x02) != (prevButton & 0x02) ) {
+                // right click
+                        SDL_Event event = {0};
+                        event.type = (usb_event.button & 0x02)
+                                ? SDL_MOUSEBUTTONDOWN
+                                : SDL_MOUSEBUTTONUP;
+
+                        event.button.button = SDL_BUTTON_RIGHT;
+                        event.button.state = (usb_event.button & 0x02)
+                                ? SDL_PRESSED
+                                : SDL_RELEASED;
+
+                        Mouse_Event(&event);
+                }
+                if ((usb_event.button & 0x04) != (prevButton & 0x04)) {
+                // middle button
+                        SDL_Event event = {0};
+                        event.type = (usb_event.button & 0x04)
+                                ? SDL_MOUSEBUTTONDOWN
+                                : SDL_MOUSEBUTTONUP;
+
+                        event.button.button = SDL_BUTTON_MIDDLE;
+                        event.button.state = (usb_event.button & 0x04)
+                                ? SDL_PRESSED
+                                : SDL_RELEASED;
+
+                        Mouse_Event(&event);
+                }
+
+                // scroll wheel
+                /// @todo usbmouse.c is broken for the scroll wheel. the event is dequeued
+                /// but rv is never updated. GO WHING AT ONE OF THE DEVS
+                if (prevScroll != usb_event.rz) {
+                        SDL_Event event = {0};
+                        TRACE("SCROLL");
+
+                        event.type = SDL_MOUSEWHEEL;
+                        event.wheel.x = 0;
+                        event.wheel.y = usb_event.rz - prevScroll;
+                        event.wheel.direction = SDL_MOUSEWHEEL_NORMAL;
+
+                        Mouse_Event(&event);
+                }
+
+                prevButton = usb_event.button;
+                prevScroll = usb_event.rz;
+
+        }*/
 
 
 
