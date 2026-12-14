@@ -3084,8 +3084,8 @@ if (!demoCompat)
 			}
 		}
 	}
-	//else
-		//m_bUseRotTS = false;
+	else
+		m_bUseRotTS = false;
 }
 #ifdef ALLOW_TWINSTICK
 if (!demoCompat)
