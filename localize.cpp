@@ -43,8 +43,8 @@
 //		05/14/97	JMI	Added g_pszPickedUpMessage_ld_s for CDude.
 //
 //		06/03/97	JMI	Changed g_pszAudioModeError to g_pszAudioModeGeneralError
-//							and added g_pszAudioModeInUseError, 
-//							g_pszAudioModeNoDeviceError, 
+//							and added g_pszAudioModeInUseError,
+//							g_pszAudioModeNoDeviceError,
 //							g_pszAudioModeNotSupportedError.
 //
 //		06/04/97	JMI	Added g_pszNotOnCDROM.
@@ -54,16 +54,16 @@
 //
 //		06/14/97 MJR	Added/enhanced general file error messages.
 //
-//		07/13/97	JMI	Changed g_pszAudioModeNotSupportedError to 
+//		07/13/97	JMI	Changed g_pszAudioModeNotSupportedError to
 //							g_pszAudioModeNotSupportedError_s and changed to ask the
 //							user if they want to try the vanilla mode.
 //							Also, changed the other audio errors to include the
 //							sprintf format parameters in their names.
 //							Also, added g_pszAudioVanillaModeNotSupportedError_s for
-//							the case when the hardware does not support the vanilla 
+//							the case when the hardware does not support the vanilla
 //							mode.
 //
-//		07/18/97 BRH	Added strings for new dialogs for loading and saving 
+//		07/18/97 BRH	Added strings for new dialogs for loading and saving
 //							games.
 //
 //		07/21/97	JMI	Added g_pszNoWeaponButHaveAmmo_s and g_pszNoWeapon_s.
@@ -72,24 +72,24 @@
 //
 //    07/30/97	BRH	Added death messages that come up when the CDude dies.
 //
-//		08/05/97	JMI	Added g_pszDontHaveExecuteWeapon_s and 
+//		08/05/97	JMI	Added g_pszDontHaveExecuteWeapon_s and
 //							g_pszDontHaveSuicideWeapon_s.
 //							Also, made g_sLocalizeNumDeadMessages get its value based
 //							on the number of elements in g_apszDeathMessages[] so we
 //							don't have to worry about keeping that up to date.
 //
-//		08/12/97	JMI	Added g_pszGenericBrowseFor_s_Title and 
+//		08/12/97	JMI	Added g_pszGenericBrowseFor_s_Title and
 //							g_pszGenericMustBeRelativePath_s.
 //
 //		08/17/97	JMI	Got rid of m_szMessages and all message related functions
-//							and variables from CDude since we are now using the toolbar 
-//							for dude status feedback to the user.  This includes:  
-//							MsgTypeInfo, m_lNextStatusUpdateTime, m_lMsgUpdateDoneTime, 
-//							m_print, m_bClearedStatus, m_szMessages[], m_sDeadMsgNum, 
+//							and variables from CDude since we are now using the toolbar
+//							for dude status feedback to the user.  This includes:
+//							MsgTypeInfo, m_lNextStatusUpdateTime, m_lMsgUpdateDoneTime,
+//							m_print, m_bClearedStatus, m_szMessages[], m_sDeadMsgNum,
 //							ms_amtfMessages[], ms_u8FontForeIndex, ms_u8FontBackIndex,
-//							ms_u8FontShadowIndex, DrawStatus(), StatusChange(), 
-//							MessageChange(), Message(), UpdateFontColors(), 
-//							CPowerUp::ms_apszPowerUpTypeNames[], 
+//							ms_u8FontShadowIndex, DrawStatus(), StatusChange(),
+//							MessageChange(), Message(), UpdateFontColors(),
+//							CPowerUp::ms_apszPowerUpTypeNames[],
 //							CPowerUp::GetDescription(), and some strings and a string
 //							array in localize.*.
 //
@@ -124,9 +124,9 @@
 //
 //		09/29/97	JMI	Added g_pszNoSoundFiles.
 //
-//		09/30/97	JMI	g_pszCantFindAssets was missing the word 'in' in the 
-//							clause "you may need to change the  '%s =' entry the file  
-//							PREFS_FILE to specify where the APP_NAME files are 
+//		09/30/97	JMI	g_pszCantFindAssets was missing the word 'in' in the
+//							clause "you may need to change the  '%s =' entry the file
+//							PREFS_FILE to specify where the APP_NAME files are
 //							located" between 'entry' and 'the file'.
 //
 //		09/30/97 BRH	Changed postalUK.ini to postalEU.ini since it applies
@@ -151,7 +151,7 @@
 //
 //		09/27/99	JMI	Added conditions for LOCALE == JAPAN.
 //
-//		10/07/99	JMI	Added conditions for TARGET == JAPAN_ADD_ON and 
+//		10/07/99	JMI	Added conditions for TARGET == JAPAN_ADD_ON and
 //							TARGET == SUPER_POSTAL.
 //
 //		11/28/99 MJR	For JAPAN_ADD_ON changed the .ini file to "Postal.ini" so
@@ -435,16 +435,16 @@ extern char	g_pszSaveFileQuery[]	=
 extern char g_pszSaveDemoTitle[]	=
 	"Save Demo";
 
-extern char g_pszSaveGameTitle[] = 
+extern char g_pszSaveGameTitle[] =
 	"Choose a name for your saved game";
 
-extern char g_pszSaveGameErrorTitle[] = 
+extern char g_pszSaveGameErrorTitle[] =
 	"Error saving file";
 
-extern char g_pszSaveGameErrorText[] = 
+extern char g_pszSaveGameErrorText[] =
 	"Your game could not be saved.  Check to see if your disk is full.";
 
-extern char g_pszLoadGameTitle[] = 
+extern char g_pszLoadGameTitle[] =
 	"Choose the game you wish to restore";
 
 extern char	g_pszFileOpenError_s[] =
@@ -473,8 +473,8 @@ extern char	g_pszGenericMustBeRelativePath_s[]	=
 	"You must choose a file below path \"%s\".\n";
 
 extern char g_pszDontDropYourselfMORON[]	=
-	"You don't really want to drop yourself!!\n"; 
-	
+	"You don't really want to drop yourself!!\n";
+
 extern char g_pszDoofusCannotFindNavNet_EditMode_hu_hu[]	=
 	"Doofus with ID %hd found that ID %hd (its NavNet ID) was not "
 	"a NavNet.\n";
@@ -575,10 +575,10 @@ extern char g_pszPlayOneRealmOnlyMessage[]	=
 	extern char g_pszControlsMenu_Title[]						= "CONTROLS";
 	extern char g_pszControlsMenu_KeyboardSetup[]			= "KEYBOARD SETUP";
 	extern char g_pszControlsMenu_MouseSetup[]				= "MOUSE SETUP";
-	extern char g_pszControlsMenu_JoystickSetup[]			= "X CONTROLLER SETUP";
+	extern char g_pszControlsMenu_JoystickSetup[]			= "WIIMOTE SETUP";
 	extern char g_pszControlsMenu_TurningSpeeds[]			= "TURNING SPEEDS";
 	extern char g_pszControlsMenu_UseMouse[]					= "USE MOUSE";
-	extern char g_pszControlsMenu_ClassicMouse[]			= "CLASSIC MOUSE";	
+	extern char g_pszControlsMenu_ClassicMouse[]			= "CLASSIC MOUSE";
 	extern char g_pszControlsMenu_HorizMouseSensitivity[]	= "HORIZ MOUSE SENS.";
 	extern char g_pszControlsMenu_VertMouseSensitivity[]	= "VERT MOUSE SENS.";
 
@@ -586,7 +586,7 @@ extern char g_pszPlayOneRealmOnlyMessage[]	=
 
 	extern char g_pszMouseSetupMenu_Title[]					= "MOUSE SETUP";
 
-	extern char g_pszJoystickSetupMenu_Title[]				= "X CONTROLLER SETUP";
+	extern char g_pszJoystickSetupMenu_Title[]				= "WIIMOTE SETUP";
 
 	extern char g_pszPerformanceMenu_Title[]					= "PERFORMANCE";
 	extern char g_pszPerformanceMenu_Transparency[]			= "TRANSPARENCY";
@@ -676,7 +676,7 @@ extern char g_pszPlayOneRealmOnlyMessage[]	=
 	extern char g_pszMultiplayerSetupMenu_Connection[]		= "CONNECTION";
 
 	// Keep at end -- was not in original localizable text.
-	extern char g_pszControlsMenu_UseJoystick[]				= "USE X CONTROLLER";
+	extern char g_pszControlsMenu_UseJoystick[]				= "USE WIIMOTE";
 
 #elif LOCALE == GERMAN	///////////////////////////////////////////////////////
 
@@ -889,7 +889,7 @@ extern char g_pszPlayOneRealmOnlyMessage[]	=
 	extern char g_pszControlsMenu_JoystickSetup[]			= "CONFIGURATION DE LA MANETTE DE JEU";
 	extern char g_pszControlsMenu_TurningSpeeds[]			= "VITESSES DE ROTATION";
 	extern char g_pszControlsMenu_UseMouse[]					= "UTILISER LA SOURIS";
-	extern char g_pszControlsMenu_UseClassicMouse[] = "Souris classique"; //Google Translated	
+	extern char g_pszControlsMenu_UseClassicMouse[] = "Souris classique"; //Google Translated
 	extern char g_pszControlsMenu_HorizMouseSensitivity[]	= "SOURIS HORIZONTALE";
 	extern char g_pszControlsMenu_VertMouseSensitivity[]	= "SOURIS VERTICALE";
 
@@ -959,7 +959,7 @@ extern char g_pszPlayOneRealmOnlyMessage[]	=
 	extern char g_pszStartDemoMenu_Record[]					= "ENREGISTRER";
 	extern char g_pszStartDemoMenu_ConSite[]				= "LE CHANTIER"; // FIXME: Google Translated
 	extern char g_pszStartDemoMenu_Home[]					= "DOMICILE"; // FIXME: Google Translated
-	extern char g_pszStartDemoMenu_Bridge[]					= "LE PONT";	// FIXME: Google Translated	
+	extern char g_pszStartDemoMenu_Bridge[]					= "LE PONT";	// FIXME: Google Translated
 
 	extern char g_pszMultiplayerSetupMenu_Title[]			= "JOUEURS MULTIPLES";
 	extern char g_pszMultiplayerSetupMenu_Name[]				= "NOM";
@@ -980,14 +980,14 @@ extern char g_pszPlayOneRealmOnlyMessage[]	=
 
 	extern char* g_apszSoundCategories[]	=
 		{
-		"GENERAL",		
-		"SOUNDTRACK",			
-		"WEAPONS",			
-		"FEEDBACK",		
-		"DESTRUCTION",	
-		"AMBIENT",		
-		"DEMON",			
-		"SHOUTING",			
+		"GENERAL",
+		"SOUNDTRACK",
+		"WEAPONS",
+		"FEEDBACK",
+		"DESTRUCTION",
+		"AMBIENT",
+		"DEMON",
+		"SHOUTING",
 		"PAIN",
 		"SUFFERING"
 		};
@@ -1032,7 +1032,7 @@ extern char g_pszPlayOneRealmOnlyMessage[]	=
 
 #if ENGLISH_LOCALE // ScoreDisplayText
 
-extern char* g_apszScoreDisplayText[CRealm::TotalScoringModes] = 
+extern char* g_apszScoreDisplayText[CRealm::TotalScoringModes] =
 	{
 	"      Population %d                        Hostiles %d   Killed %d (%d%% / %d%%)",	// Standard
 	" Time Remaining %d:%2.2d                                Kills %d",				// Timed
@@ -1053,7 +1053,7 @@ extern char* g_apszScoreDisplayText[CRealm::TotalScoringModes] =
 	};
 
 #elif LOCALE == GERMAN
-extern char* g_apszScoreDisplayText[CRealm::TotalScoringModes] = 
+extern char* g_apszScoreDisplayText[CRealm::TotalScoringModes] =
 	{
 	"      Leute %d                        Feinden %d   Totungen %d (%d%%)",	// Standard
 	" Verbleibende Zeit %d:%2.2d                                Totungen %d",				// Timed
@@ -1074,7 +1074,7 @@ extern char* g_apszScoreDisplayText[CRealm::TotalScoringModes] =
 	};
 
 #elif LOCALE == FRENCH
-extern char* g_apszScoreDisplayText[CRealm::TotalScoringModes] = 
+extern char* g_apszScoreDisplayText[CRealm::TotalScoringModes] =
 	{
 	"      Personnes %d                        Ennemis %d   Victimes %d (%d%%)",	// Standard
 	" Temps restant %d:%2.2d                                Victimes %d",				// Timed
@@ -1096,7 +1096,7 @@ extern char* g_apszScoreDisplayText[CRealm::TotalScoringModes] =
 #endif // ScoreDisplayText
 
 #if ENGLISH_LOCALE // ScoreGoalText
-extern char* g_apszScoreGoalText[CRealm::TotalScoringModes] = 
+extern char* g_apszScoreGoalText[CRealm::TotalScoringModes] =
 	{
 	"      You must kill %d%% of the hostiles.",												// Standard
 	" Score as many kills as possible in the time remaining.",							// Timed
@@ -1113,12 +1113,12 @@ extern char* g_apszScoreGoalText[CRealm::TotalScoringModes] =
 	" Try to reach %d kills before time expires",											// MPTimedFrag
 	"",																									// MPLastManFrag
 	"",																									// MPLastManTimed
-	" There are no time or kill limits on this game - play as long as you like"	// MPLastManTimedFrag 
+	" There are no time or kill limits on this game - play as long as you like"	// MPLastManTimedFrag
 
 	};
 
 #elif LOCALE == GERMAN
-extern char* g_apszScoreGoalText[CRealm::TotalScoringModes] = 
+extern char* g_apszScoreGoalText[CRealm::TotalScoringModes] =
 	{
 	"      Sie mussen %d%% Feinde toten.",												// Standard
 	" Erzielen Sie in der verbleibenden Zeit su viele Totungen wie moglich.",							// Timed
@@ -1135,12 +1135,12 @@ extern char* g_apszScoreGoalText[CRealm::TotalScoringModes] =
 	" Versuchen Sie, vor Ablauf der Zeit %d Totungen zu erreichen",											// MPTimedFrag
 	"",																									// MPLastManFrag
 	"",																									// MPLastManTimed
-	" In diesem Spiel gibt es keine Ziet- oder Totungsbeschrakungen - spielen Sie so lange wie Sie wollen"	// MPLastManTimedFrag 
+	" In diesem Spiel gibt es keine Ziet- oder Totungsbeschrakungen - spielen Sie so lange wie Sie wollen"	// MPLastManTimedFrag
 
 	};
 
 #elif LOCALE == FRENCH
-extern char* g_apszScoreGoalText[CRealm::TotalScoringModes] = 
+extern char* g_apszScoreGoalText[CRealm::TotalScoringModes] =
 	{
 	"      Vous devez tuer %d%% ennemis.",												// Standard
 	" Faites autant de victimes que possible dans le delai restant.",							// Timed
@@ -1157,7 +1157,7 @@ extern char* g_apszScoreGoalText[CRealm::TotalScoringModes] =
 	" Essayez de faire %d victimes avant l'expiration du delai",											// MPTimedFrag
 	"",																									// MPLastManFrag
 	"",																									// MPLastManTimed
-	" Aucune limite de temps ou de victimes dans ce jeu - jouez aussi longtemps que vous le souhaitez."	// MPLastManTimedFrag 
+	" Aucune limite de temps ou de victimes dans ce jeu - jouez aussi longtemps que vous le souhaitez."	// MPLastManTimedFrag
 
 	};
 #endif // ScoreGoalText

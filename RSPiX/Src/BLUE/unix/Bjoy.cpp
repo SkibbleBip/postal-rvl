@@ -305,9 +305,9 @@ extern void rspUpdateJoy(int16_t sJoy)
         ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_2;
         // next level
 
-    // if (buttons & WPAD_BUTTON_MINUS)
-    //    ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_6;
-    /// @todo do something about the lack of the minus button
+    if (buttons & WPAD_BUTTON_MINUS)
+        ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_6;
+        // unused in game, clears menu selection
 
     if (buttons & WPAD_BUTTON_HOME)
         ms_ajsCurr[sJoy].u32Buttons |= RSP_JOY_BUT_7;
@@ -350,11 +350,6 @@ extern void rspUpdateJoy(int16_t sJoy)
 
         }
 
-        /*Log("X_POS=%d X_NEG=%d Y_POS=%d Y_NEG=%d",
-    !!(ms_ajsCurr[sJoy].u32Axes & RSP_JOY_X_POS),
-    !!(ms_ajsCurr[sJoy].u32Axes & RSP_JOY_X_NEG),
-    !!(ms_ajsCurr[sJoy].u32Axes & RSP_JOY_Y_POS),
-    !!(ms_ajsCurr[sJoy].u32Axes & RSP_JOY_Y_NEG));*/
 
 
 #else

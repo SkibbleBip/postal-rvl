@@ -23,12 +23,12 @@
 //
 //		07/06/97	JMI	Changed pu8ScanKey parm in KeyDescriptionToValue
 //							call from a U8 to a short.
-//							Also, changed g_apszButtonDescriptions to 
+//							Also, changed g_apszButtonDescriptions to
 //							g_apszMouseButtonDescriptions.
 //
 //		08/10/97	JMI	Changed description of 0 to "None" (was "NULL").
 //
-//		08/24/97	JMI	Changed descriptions of Numpad <whatever>s to Numpad 
+//		08/24/97	JMI	Changed descriptions of Numpad <whatever>s to Numpad
 //							<whatever symbol>s.
 //							Also, changed 'UNUSED 59' to 'Semicolon' and 'UNUSED 61'
 //							to 'Equal'.
@@ -40,7 +40,7 @@
 //
 ////////////////////////////////////////////////////////////////////////////////
 //
-//	Key stuff.  I'm not sure if this will ever amount to more than just the 
+//	Key stuff.  I'm not sure if this will ever amount to more than just the
 // descriptions.
 //
 ////////////////////////////////////////////////////////////////////////////////
@@ -222,22 +222,22 @@ extern char* g_apszJoyButtonDescriptions[18] =
 {
 	"None",
 	"A",
-	"B",
-	"X",
-	"Y",
-	"Back",
-	"Guide",
-	"Start",
-	"LS",
-	"RS",
-	"LB",
-	"RB",
+	"+",
+	"1",
+	"2",
+	"Nunchuk C",
+	"-",
+	"HOME",
+	"D-Pad Up",
+	"D-Pad Down",
+	"D-Pad Left",
+	"D-Pad Right",
 	"Up",
 	"Down",
 	"Left",
 	"Right",
-	"LT",
-	"RT"
+	"Nunchuk Z",
+	"B"
 };
 /*
 extern char* g_apszJoyButtonDescriptions[16]	=
@@ -294,7 +294,7 @@ extern int16_t KeyDescriptionToValue(	// Returns 0 on success.  Returns non-zero
 // Given a string, returns the appropriate button mask.
 ////////////////////////////////////////////////////////////////////////////////
 extern int16_t MouseButtonDescriptionToMask(	// Returns 0 on success.  Returns
-															// non-zero, if description not 
+															// non-zero, if description not
 															// found.
 	char*		pszButtonDescriptor,					// In:  Description of button.
 	U32*	psButtonMask)							// Out: Button mask.
@@ -320,7 +320,7 @@ extern int16_t MouseButtonDescriptionToMask(	// Returns 0 on success.  Returns
 ////////////////////////////////////////////////////////////////////////////////
 // Given a string, returns the appropriate button mask.
 ////////////////////////////////////////////////////////////////////////////////
-extern int16_t JoyButtonDescriptionToMask(	// Returns 0 on success.  Returns 
+extern int16_t JoyButtonDescriptionToMask(	// Returns 0 on success.  Returns
 														// non-zero, if description not found.
 	char*		pszButtonDescriptor,				// In:  Description of button.
 	U32*	psButtonMask)						// Out: Button mask.
