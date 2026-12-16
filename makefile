@@ -61,13 +61,13 @@ LIBS := -specs=$(DEVKITPRO)/libogc/share/rvl.specs \
 
 # CFLAGS += -march=armv8-a -mtune=cortex-a57 -mtp=soft -fPIE
 CFLAGS += -DGEKKO -D__WII__ -D__wii__ \
-          -DWII_SD_CARD_DEBUG \
-	  #-mrvl \
+	  -DDEBUG_LOGGER \
           -mcpu=750 \
-          # -meabi \
           -mhard-float \
           -O2 \
 	  -DSYS_ENDIAN_BIG=1
+	# -DWII_SD_CARD_DEBUG \
+
 CLIENTEXE := $(BINDIR)/$(OUTPUT).elf
  
  
@@ -169,7 +169,8 @@ SRCS := \
 	title.cpp \
 	WiiLogger.cpp \
 	Wiimote.cpp \
-	WiiCompat.cpp
+	WiiCompat.cpp \
+	WiiNand.cpp
 
 RSSRCS := \
 	RSPiX/Src/BLUE/unix/Bdebug.cpp \

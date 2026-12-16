@@ -2,6 +2,7 @@
 
 #include "WiiCompat.h"
 #include "Wiimote.h"
+#include "WiiNand.h"
 
 #include <fat.h>
 #include <errno.h>
@@ -9,6 +10,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/stat.h>
+
 
 #ifndef POSTAL_SD_ROOT
 #define POSTAL_SD_ROOT "sd:/apps/postal"
@@ -18,6 +20,8 @@
 #ifdef WII_SD_CARD_DEBUG
 #warning "Compiling debug image for SD card"
 #endif // WII_SD_CARD_DEBUG
+
+#define POSTAL_NAND_DATA_DIR  POSTAL_NAND_TITLE_DIR "/data"
 
 
 WiiCompatGodClass s_wiiCompatGodClass;
@@ -52,6 +56,8 @@ bool WiiCompatGodClass::PostalSDInitFilesystem(void)
     return true;
 }
 
+
+
 int WiiCompatGodClass::PostalSavegameInit(void) {
 
 #ifdef WII_SD_CARD_DEBUG
@@ -71,10 +77,14 @@ WiiCompatGodClass::WiiCompatGodClass(void) {
 
         int ret = 0;
 
-
-#ifdef WII_SD_CARD_DEBUG
+#ifdef DEBUG_LOGGER
         SYS_STDIO_Report(true);
         // initialise OSREPORT for dolphin emulator
+
+#endif // DEBUG_LOGGER
+
+
+#ifdef WII_SD_CARD_DEBUG
 
         if(PostalSDInitFilesystem() == false){
         // must happen before resources can be opened on the wii
@@ -86,6 +96,14 @@ WiiCompatGodClass::WiiCompatGodClass(void) {
         printf("[NOTICE] Successfully init the SD card file system\n");
         fflush(stdout);
 #else
+        ret = Init_WiiNand();
+        if(ret != 0){
+                printf("[ERROR] Failed to init the NAND");
+                fflush(stdout);
+                return;
+        }
+        printf("[NOTICE] Successfully init Wii NAND");
+        fflush(stdout);
 
 #endif // WII_SD_CARD_DEBUG
 

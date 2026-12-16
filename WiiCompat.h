@@ -5,6 +5,11 @@
 
 #include "WiiLogger.h"
 
+
+
+extern const char* save_data_path;
+
+
 class WiiCompatGodClass{
 private:
         int m_error = 0;
