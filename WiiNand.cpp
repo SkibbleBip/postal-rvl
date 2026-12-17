@@ -122,14 +122,6 @@ WiiNand::WiiNand(void) {
                 return;
         }
 
-        result = WiiNand::PostalCreateNandDirectory("/title/00010000");
-        // create the game saves dir if it doesnt exist
-        if(result != 0){
-                printf("[ERROR] Failed to create /title/00010000 : %d\n", result);
-                m_error = result;
-                m_initialised = false;
-        }
-
         m_initialised = true;
         printf("[NOTICE] Initialised the ISFS for save files");
 }

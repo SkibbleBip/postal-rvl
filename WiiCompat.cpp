@@ -10,6 +10,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/stat.h>
+#include <ogc/dvd.h>
 
 
 #ifndef POSTAL_SD_ROOT
@@ -31,31 +32,43 @@ WiiCompatGodClass s_wiiCompatGodClass;
 
 bool WiiCompatGodClass::PostalSDInitFilesystem(void)
 {
-    Log(LOG_TYPE::LOG_DEBUG, "Initializing SD filesystem...\n");
+    printf("[DEBUG] Initialising SD filesystem...\n");
 
     bool result = fatInitDefault();
 
-    Log("fatInitDefault() returned: %d\n", result);
+    printf("[DEBUG] fatInitDefault() returned: %d\n", result);
 
     if (!result)
         return false;
 
-    Log(LOG_TYPE::LOG_DEBUG, "Changing directory...\n");
+    printf("[DEBUG] Changing directory...\n");
 
     int rc = chdir(POSTAL_SD_ROOT);
 
-    Log(LOG_TYPE::LOG_DEBUG, "chdir() returned: %d", rc);
+    printf("[DEBUG] chdir() returned: %d", rc);
 
     if (rc != 0) {
-        Log(LOG_TYPE::LOG_DEBUG, "Error: %s\n", strerror(errno));
+        printf("[ERROR] Error: %s\n", strerror(errno));
         return false;
     }
 
-    Log(LOG_TYPE::LOG_DEBUG, "SD filesystem initialized successfully!\n");
+    printf("[DEBUG] SD filesystem initialized successfully!\n");
 
     return true;
 }
 
+
+bool WiiCompatGodClass::PostalDVDInitFilesystem(void) {
+        printf("[DEBUG] Initialising the DVD mount...\n");
+        DVD_Init();
+        int ret = DVD_Mount();
+        if(ret != 0) {
+                printf("[Error] failed to mount DVD: %d \n", ret);
+                return false;
+        }
+        printf("[DEBUG] Successfully init the DVD file system\n");
+        return true;
+}
 
 
 int WiiCompatGodClass::PostalSavegameInit(void) {
@@ -96,8 +109,16 @@ WiiCompatGodClass::WiiCompatGodClass(void) {
         printf("[NOTICE] Successfully init the SD card file system\n");
         fflush(stdout);
 #else
+        if(PostalDVDInitFilesystem() == false){
+                m_error = 1;
+                printf("[ERROR] count not init the DVD filesystem\n");
+                fflush(stdout);
+                return;
+        }
+
         ret = Init_WiiNand();
         if(ret != 0){
+                m_error = 1;
                 printf("[ERROR] Failed to init the NAND");
                 fflush(stdout);
                 return;
