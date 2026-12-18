@@ -3,6 +3,7 @@
 #include "WiiCompat.h"
 #include "Wiimote.h"
 #include "WiiNand.h"
+#include "WiiFilesystemDriver.h"
 
 #include <fat.h>
 #include <errno.h>
@@ -67,6 +68,13 @@ bool WiiCompatGodClass::PostalDVDInitFilesystem(void) {
                 return false;
         }
         printf("[DEBUG] Successfully init the DVD file system\n");
+
+        ret = Init_WiiFileSystemOps();
+        if(ret != 0){
+                printf("[Error] Failed to set devoptab for custom wii fs: %d\n", ret);
+                return false;
+        }
+        printf("[DEBUG] Successfully set custom devoptab for Wii FS!\n");
         return true;
 }
 
