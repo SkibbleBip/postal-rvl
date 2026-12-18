@@ -482,7 +482,13 @@ extern const char *FindCorrectFile(const char *_pszName, const char *pszMode)
         sprintf(finalname, "%s%s", prefpath, pszName);
     }
 
-    locateCorrectCase(finalname);
+#if defined(GEKKO)
+    /* NAND paths are generated internally with canonical lowercase names.
+       Avoid locateCorrectCase(): its fallback enumerates the parent directory,
+       which is not needed for these exact NAND save paths. */
+    if (strncmp(finalname, "nand:/", 6) != 0)
+#endif
+        locateCorrectCase(finalname);
 
     if (bail_early)  // don't choose between prefpath and basedir?
         return(finalname);
@@ -536,7 +542,10 @@ extern const char *FindCorrectFile(const char *_pszName, const char *pszMode)
         if (access(finalname, R_OK) == -1)  // favor prefpath?
         {
             strcpy(finalname, pszName); // nope, use original name.
-            locateCorrectCase(finalname);
+#if defined(GEKKO)
+            if (strncmp(finalname, "nand:/", 6) != 0)
+#endif
+                locateCorrectCase(finalname);
         }
     }
 

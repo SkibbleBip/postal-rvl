@@ -249,3 +249,12 @@ s32 WiiNand::DeleteFile(const char* path)
 }
 
 
+
+
+s32 WiiNand::RenameFile(const char* oldPath, const char* newPath)
+{
+        if (!m_initialised || oldPath == NULL || newPath == NULL)
+            return ISFS_EINVAL;
+
+        return ISFS_Rename(oldPath, newPath);
+}

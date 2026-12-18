@@ -3,6 +3,7 @@
 #include "WiiCompat.h"
 #include "Wiimote.h"
 #include "WiiNand.h"
+#include "WiiNandFilesystemDriver.h"
 #include "WiiFilesystemDriver.h"
 
 #include <fat.h>
@@ -115,7 +116,13 @@ int WiiCompatGodClass::PostalSavegameInit(void) {
                 return errno;
         }
 #else
-
+        /* The Wii title installer creates the title/data directory.
+           nand:/ is rooted there, so only create Postal's subdirectory. */
+        int ret = mkdir("nand:/savegame", 0777);
+        if (ret != 0 && errno != EEXIST) {
+                Log(LOG_TYPE::LOG_ERROR, "Failed to create NAND savegame directory: %s", strerror(errno));
+                return errno ? errno : EIO;
+        }
 #endif
 
         return 0;
@@ -159,7 +166,17 @@ WiiCompatGodClass::WiiCompatGodClass(void) {
                 fflush(stdout);
                 return;
         }
-        printf("[NOTICE] Successfully init Wii NAND");
+        printf("[NOTICE] Successfully init Wii NAND\n");
+        fflush(stdout);
+
+        ret = Init_WiiNandFileSystemOps();
+        if (ret != 0) {
+                m_error = ret;
+                printf("[ERROR] Failed to register NAND devoptab: %d\n", ret);
+                fflush(stdout);
+                return;
+        }
+        printf("[NOTICE] Registered nand:/ filesystem\n");
         fflush(stdout);
 
 #endif // WII_SD_CARD_DEBUG

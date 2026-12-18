@@ -626,7 +626,9 @@
 
 #define LEVEL_DIR							"res/levels/."
 
-#if WITH_STEAMWORKS
+#if defined(__WII__) && !defined(WII_SD_CARD_DEBUG)
+#define SAVEGAME_DIR						("nand:/savegame")
+#elif WITH_STEAMWORKS
 extern bool EnableSteamCloud;
 #define SAVEGAME_DIR						(EnableSteamCloud ? "steamcloud" : "savegame")
 #else
@@ -2188,8 +2190,13 @@ static int16_t GameCore(void)		// Returns 0 on success.
 					static char szFileSaved[RSP_MAX_PATH] = "";
 
 					// If not yet used, start out in appropirate directory
-					if (szFileSaved[0] == '\0')
+					if (szFileSaved[0] == '\0') {
+#if defined(__WII__) && !defined(WII_SD_CARD_DEBUG)
+						strcpy(szFileSaved, SAVEGAME_DIR);
+#else
 						strcpy(szFileSaved, FullPathHD(SAVEGAME_DIR));
+#endif
+						}
 
 					// Display option dialog to let user choose a realm file
 					#if 1 //PLATFORM_UNIX

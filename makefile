@@ -172,7 +172,8 @@ SRCS := \
 	Wiimote.cpp \
 	WiiCompat.cpp \
 	WiiNand.cpp \
-	WiiFilesystemDriver.cpp
+	WiiFilesystemDriver.cpp \
+	WiiNandFilesystemDriver.cpp
 
 RSSRCS := \
 	RSPiX/Src/BLUE/unix/Bdebug.cpp \

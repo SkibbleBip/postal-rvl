@@ -38,6 +38,7 @@ public:
         static s32 GetFileSize(const char* path, u32* size);
         static bool FileExists(const char* path);
         static s32 DeleteFile(const char* path);
+        static s32 RenameFile(const char* oldPath, const char* newPath);
 
 
 };
