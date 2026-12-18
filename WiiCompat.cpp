@@ -27,6 +27,65 @@
 
 #define POSTAL_NAND_DATA_DIR  POSTAL_NAND_TITLE_DIR "/data"
 
+#ifndef WII_SD_CARD_DEBUG
+static int PostalSeedNandPrefs(void)
+{
+    struct stat st;
+    if (stat("nand:/POSTAL.INI", &st) == 0) {
+        Log(LOG_TYPE::LOG_NOTICE, "Using existing NAND preferences file");
+        return 0;
+    }
+
+    if (errno != ENOENT) {
+        Log(LOG_TYPE::LOG_ERROR,
+            "Could not check NAND preferences file: %s", strerror(errno));
+        return errno ? errno : EIO;
+    }
+
+    FILE *source = fopen("fst:/POSTAL.INI", "rb");
+    if (!source) {
+        Log(LOG_TYPE::LOG_ERROR,
+            "Could not open disc preferences template: %s", strerror(errno));
+        return errno ? errno : EIO;
+    }
+
+    FILE *destination = fopen("nand:/POSTAL.INI", "wb");
+    if (!destination) {
+        int error = errno ? errno : EIO;
+        fclose(source);
+        Log(LOG_TYPE::LOG_ERROR,
+            "Could not create NAND preferences file: %s", strerror(error));
+        return error;
+    }
+
+    char buffer[1024];
+    size_t bytesRead;
+    bool failed = false;
+    while ((bytesRead = fread(buffer, 1, sizeof(buffer), source)) > 0) {
+        if (fwrite(buffer, 1, bytesRead, destination) != bytesRead) {
+            failed = true;
+            break;
+        }
+    }
+
+    if (ferror(source) || ferror(destination))
+        failed = true;
+
+    if (fclose(source) != 0)
+        failed = true;
+    if (fclose(destination) != 0)
+        failed = true;
+
+    if (failed) {
+        remove("nand:/POSTAL.INI");
+        Log(LOG_TYPE::LOG_ERROR, "Failed while copying POSTAL.INI to NAND");
+        return EIO;
+    }
+
+    Log(LOG_TYPE::LOG_NOTICE, "Seeded NAND preferences from disc POSTAL.INI");
+    return 0;
+}
+#endif
 
 WiiCompatGodClass s_wiiCompatGodClass;
 
@@ -123,6 +182,10 @@ int WiiCompatGodClass::PostalSavegameInit(void) {
                 Log(LOG_TYPE::LOG_ERROR, "Failed to create NAND savegame directory: %s", strerror(errno));
                 return errno ? errno : EIO;
         }
+
+        ret = PostalSeedNandPrefs();
+        if (ret != 0)
+                return ret;
 #endif
 
         return 0;

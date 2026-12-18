@@ -200,15 +200,24 @@ int16_t RPrefs::Open(					// Returns 0 if successfull, non-zero otherwise
 	else
 		m_sReadOnly = 1;
 
+	// On Wii, the disc copy is only the initial template.  The active
+	// preferences file lives on NAND so settings can be changed and saved.
+	const char* pszResolvedFile = pszFile;
+#if defined(GEKKO) && !defined(WII_SD_CARD_DEBUG)
+	if (strcmp(pszFile, "POSTAL.INI") == 0)
+		pszResolvedFile = "nand:/POSTAL.INI";
+#endif
+
 	// Attempt to open file
-	m_pFile = fopen(FindCorrectFile(pszFile, pszMode), pszMode);
+	m_pFile = fopen(FindCorrectFile(pszResolvedFile, pszMode), pszMode);
 	if (m_pFile != NULL)
 		{
-		// Make a copy of the file name
+		// Keep the resolved path: RPrefs::Write() uses this name to create
+		// its temporary file and replace the original preferences file.
 		delete []m_pszFileName;
-		m_pszFileName = new char[strlen(pszFile) + 1];
+		m_pszFileName = new char[strlen(pszResolvedFile) + 1];
 		ASSERT(m_pszFileName);
-		strcpy(m_pszFileName, pszFile);
+		strcpy(m_pszFileName, pszResolvedFile);
 
 		// Make a copy of the file mode
 		delete []m_pszFileMode;
