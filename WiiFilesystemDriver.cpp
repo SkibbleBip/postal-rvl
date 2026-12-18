@@ -332,7 +332,7 @@ static const FstFileRecord *fst_find_file_normalized(const char *normalized) {
         return NULL;
 
     for (u32 i = 0; i < g_file_count; i++) {
-        if (strcmp(g_files[i].path, normalized) == 0)
+        if (strcasecmp(g_files[i].path, normalized) == 0)
             return &g_files[i];
     }
     return NULL;
@@ -356,7 +356,7 @@ static bool fst_is_directory_normalized(const char *normalized) {
 
     size_t len = strlen(normalized);
     for (u32 i = 0; i < g_file_count; ++i) {
-        if (strncmp(g_files[i].path, normalized, len) == 0 &&
+        if (strncasecmp(g_files[i].path, normalized, len) == 0 &&
             g_files[i].path[len] == '/')
             return true;
     }
