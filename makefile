@@ -55,6 +55,7 @@ LIBS := -specs=$(DEVKITPRO)/libogc/share/rvl.specs \
         -lwiikeyboard \
         -lbte \
         -lfat \
+        -ldi \
         -logc \
         -Wl,--end-group \
         -lm

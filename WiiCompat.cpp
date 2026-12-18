@@ -12,6 +12,7 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include <ogc/dvd.h>
+#include <di/di.h>
 
 
 #ifndef POSTAL_SD_ROOT
@@ -60,21 +61,48 @@ bool WiiCompatGodClass::PostalSDInitFilesystem(void)
 
 
 bool WiiCompatGodClass::PostalDVDInitFilesystem(void) {
-        printf("[DEBUG] Initialising the DVD mount...\n");
-        DVD_Init();
-        int ret = DVD_Mount();
-        if(ret != 0) {
-                printf("[Error] failed to mount DVD: %d \n", ret);
-                return false;
-        }
-        printf("[DEBUG] Successfully init the DVD file system\n");
+        printf("[DEBUG] Initialising Wii disc interface...\n");
 
-        ret = Init_WiiFileSystemOps();
-        if(ret != 0){
-                printf("[Error] Failed to set devoptab for custom wii fs: %d\n", ret);
+        int ret = DI_Init();
+        if (ret < 0) {
+                printf("[ERROR] DI_Init failed: %d\n", ret);
                 return false;
         }
-        printf("[DEBUG] Successfully set custom devoptab for Wii FS!\n");
+
+        printf("[DEBUG] Mounting disc...\n");
+        DI_Mount();
+
+        /* DI_Mount completes asynchronously. Wait for the drive state. */
+        int attempts = 0;
+        int status = DI_GetStatus();
+        while ((status & DVD_INIT) && attempts < 30000) {
+                usleep(500);
+                status = DI_GetStatus();
+                ++attempts;
+        }
+
+        if (!(status & DVD_READY)) {
+                printf("[ERROR] Disc did not become ready (status=%08X)\n",
+                       status);
+                return false;
+        }
+
+        printf("[DEBUG] Disc ready; loading FST...\n");
+        ret = Init_WiiFileSystemOps();
+        if (ret != 0) {
+                printf("[ERROR] Failed to initialize Wii FST filesystem: %d\n", ret);
+                return false;
+        }
+
+        printf("[DEBUG] FST devoptab registered successfully\n");
+        int rc = chdir("fst:/");
+        if (rc != 0) {
+                printf("[ERROR] Failed to change to FST root: %s\n",
+                       strerror(errno));
+                return false;
+        }
+
+        printf("[DEBUG] Changed working directory to fst:/\n");
         return true;
 }
 
