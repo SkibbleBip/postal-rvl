@@ -11,6 +11,7 @@
 #include <reent.h>
 #include <new>
 #include <stdint.h>
+#include <time.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -21,7 +22,16 @@
 struct NandOpenFile {
     s32 fd;
     int flags;
+    char path[ISFS_MAXPATH];
 };
+
+struct NandTimeRecord {
+    uint32_t magic;
+    int64_t unixTime;
+};
+
+static const uint32_t NAND_TIME_RECORD_MAGIC = 0x4E544D31; /* "NTM1" */
+static const char *NAND_METADATA_DIRECTORY = ".nand_metadata";
 
 class WiiNandDevoptabClass {
 private:
@@ -38,12 +48,8 @@ static bool nand_normalize_path(const char *input, char *output, size_t outputSi
         return false;
 
     const char *p = input;
-
-    /* Some libogc callback paths include the device name, while others
-       provide only the path relative to the device. Accept both forms. */
     if (strncmp(p, "nand:", 5) == 0)
         p += 5;
-
     while (*p == '/' || *p == '\\')
         ++p;
 
@@ -104,6 +110,136 @@ static bool nand_make_path(const char *devicePath, char *fullPath, size_t fullPa
            strlen(fullPath) < ISFS_MAXPATH;
 }
 
+/*
+ * ISFS does not expose file timestamps. Keep them in small sidecar records
+ * under data/.nand_metadata. The key is a hash of the complete NAND path,
+ * so equal filenames in different directories do not share timestamps.
+ */
+static uint32_t nand_path_hash(const char *path)
+{
+    uint32_t hash = 2166136261u; /* FNV-1a */
+    while (*path) {
+        hash ^= (uint8_t)*path++;
+        hash *= 16777619u;
+    }
+    return hash;
+}
+
+static bool nand_make_metadata_path(const char *fullPath, char *metadataPath,
+                                    size_t metadataPathSize)
+{
+    char directory[ISFS_MAXPATH];
+    int dirLength = snprintf(directory, sizeof(directory), "%s/%s",
+                             WiiNand::getSaveDir(), NAND_METADATA_DIRECTORY);
+    if (dirLength < 0 || (size_t)dirLength >= sizeof(directory))
+        return false;
+
+    int length = snprintf(metadataPath, metadataPathSize, "%s/%08lx.meta",
+                          directory, (unsigned long)nand_path_hash(fullPath));
+    return length >= 0 && (size_t)length < metadataPathSize &&
+           (size_t)length < ISFS_MAXPATH;
+}
+
+static bool nand_ensure_metadata_directory(void)
+{
+    char directory[ISFS_MAXPATH];
+    int length = snprintf(directory, sizeof(directory), "%s/%s",
+                          WiiNand::getSaveDir(), NAND_METADATA_DIRECTORY);
+    if (length < 0 || (size_t)length >= sizeof(directory))
+        return false;
+
+    s32 result = WiiNand::PostalCreateNandDirectory(directory);
+    return result >= 0;
+}
+
+static bool nand_store_timestamp(const char *fullPath, time_t timestamp)
+{
+    if (!fullPath || timestamp < (time_t)946684800) /* 2000-01-01: reject unset RTC */
+        return false;
+
+    if (!nand_ensure_metadata_directory())
+        return false;
+
+    char metadataPath[ISFS_MAXPATH];
+    if (!nand_make_metadata_path(fullPath, metadataPath, sizeof(metadataPath)))
+        return false;
+
+    if (WiiNand::FileExists(metadataPath)) {
+        if (WiiNand::DeleteFile(metadataPath) < 0)
+            return false;
+    }
+
+    if (WiiNand::CreateFile(metadataPath) < 0)
+        return false;
+
+    s32 fd = WiiNand::Open(metadataPath, ISFS_OPEN_WRITE);
+    if (fd < 0) {
+        WiiNand::DeleteFile(metadataPath);
+        return false;
+    }
+
+    NandTimeRecord record;
+    record.magic = NAND_TIME_RECORD_MAGIC;
+    record.unixTime = (int64_t)timestamp;
+    s32 written = WiiNand::Write(fd, &record, sizeof(record));
+    s32 closeResult = WiiNand::Close(fd);
+
+    if (written != (s32)sizeof(record) || closeResult < 0) {
+        WiiNand::DeleteFile(metadataPath);
+        return false;
+    }
+    return true;
+}
+
+static time_t nand_load_timestamp(const char *fullPath)
+{
+    char metadataPath[ISFS_MAXPATH];
+    if (!nand_make_metadata_path(fullPath, metadataPath, sizeof(metadataPath)))
+        return (time_t)0;
+
+    s32 fd = WiiNand::Open(metadataPath, ISFS_OPEN_READ);
+    if (fd >= 0) {
+        NandTimeRecord record;
+        s32 bytesRead = WiiNand::Read(fd, &record, sizeof(record));
+        WiiNand::Close(fd);
+        if (bytesRead == (s32)sizeof(record) &&
+            record.magic == NAND_TIME_RECORD_MAGIC &&
+            record.unixTime >= 946684800)
+            return (time_t)record.unixTime;
+    }
+
+    /* Existing saves made before sidecar support get a one-time timestamp. */
+    time_t now = time(NULL);
+    if (now >= (time_t)946684800) {
+        nand_store_timestamp(fullPath, now);
+        return now;
+    }
+    return (time_t)0;
+}
+
+static void nand_remove_timestamp(const char *fullPath)
+{
+    char metadataPath[ISFS_MAXPATH];
+    if (nand_make_metadata_path(fullPath, metadataPath, sizeof(metadataPath)) &&
+        WiiNand::FileExists(metadataPath))
+        WiiNand::DeleteFile(metadataPath);
+}
+
+static void nand_rename_timestamp(const char *oldFullPath, const char *newFullPath)
+{
+    char oldMetadataPath[ISFS_MAXPATH];
+    char newMetadataPath[ISFS_MAXPATH];
+    if (!nand_make_metadata_path(oldFullPath, oldMetadataPath, sizeof(oldMetadataPath)) ||
+        !nand_make_metadata_path(newFullPath, newMetadataPath, sizeof(newMetadataPath)))
+        return;
+
+    if (WiiNand::FileExists(oldMetadataPath)) {
+        if (WiiNand::FileExists(newMetadataPath))
+            WiiNand::DeleteFile(newMetadataPath);
+        WiiNand::RenameFile(oldMetadataPath, newMetadataPath);
+    }
+}
+
 static int nand_errno_from_isfs(s32 result)
 {
     if (result >= 0)
@@ -143,6 +279,7 @@ static int nand_open_r(struct _reent *r, void *fileStruct,
         return -1;
     }
     bool exists = WiiNand::FileExists(fullPath);
+    bool timestampNeedsUpdate = false;
 
     if ((flags & O_EXCL) && (flags & O_CREAT) && exists) {
         r->_errno = EEXIST;
@@ -164,6 +301,7 @@ static int nand_open_r(struct _reent *r, void *fileStruct,
             return -1;
         }
         exists = true;
+        timestampNeedsUpdate = true;
     } else if ((flags & O_TRUNC) && wantsWrite) {
         s32 deleteResult = WiiNand::DeleteFile(fullPath);
         if (deleteResult < 0) {
@@ -175,6 +313,7 @@ static int nand_open_r(struct _reent *r, void *fileStruct,
             r->_errno = nand_errno_from_isfs(createResult);
             return -1;
         }
+        timestampNeedsUpdate = true;
     }
 
     const u8 isfsMode = access == O_RDONLY ? ISFS_OPEN_READ :
@@ -198,6 +337,11 @@ static int nand_open_r(struct _reent *r, void *fileStruct,
     NandOpenFile *handle = (NandOpenFile *)fileStruct;
     handle->fd = fd;
     handle->flags = flags;
+    strncpy(handle->path, fullPath, sizeof(handle->path) - 1);
+    handle->path[sizeof(handle->path) - 1] = '\0';
+
+    if (timestampNeedsUpdate)
+        nand_store_timestamp(fullPath, time(NULL));
     return 0;
 }
 
@@ -252,6 +396,8 @@ static ssize_t nand_write_r(struct _reent *r, void *fileStruct, const char *buff
         r->_errno = nand_errno_from_isfs(result);
         return -1;
     }
+    if (result > 0)
+        nand_store_timestamp(handle->path, time(NULL));
     return result;
 }
 
@@ -290,6 +436,9 @@ static int nand_fstat_r(struct _reent *r, void *fileStruct, struct stat *st)
     memset(st, 0, sizeof(*st));
     st->st_size = (off_t)stats.file_length;
     st->st_mode = S_IFREG | S_IRUSR | S_IWUSR;
+    st->st_mtime = nand_load_timestamp(handle->path);
+    st->st_atime = st->st_mtime;
+    st->st_ctime = st->st_mtime;
     return 0;
 }
 
@@ -317,6 +466,9 @@ static int nand_stat_r(struct _reent *r, const char *path, struct stat *st)
         memset(st, 0, sizeof(*st));
         st->st_size = (off_t)stats.file_length;
         st->st_mode = S_IFREG | S_IRUSR | S_IWUSR;
+        st->st_mtime = nand_load_timestamp(fullPath);
+        st->st_atime = st->st_mtime;
+        st->st_ctime = st->st_mtime;
         return 0;
     }
 
@@ -345,6 +497,7 @@ static int nand_unlink_r(struct _reent *r, const char *path)
         r->_errno = nand_errno_from_isfs(result);
         return -1;
     }
+    nand_remove_timestamp(fullPath);
     return 0;
 }
 
@@ -377,6 +530,7 @@ static int nand_rename_r(struct _reent *r, const char *oldPath, const char *newP
         r->_errno = nand_errno_from_isfs(result);
         return -1;
     }
+    nand_rename_timestamp(oldFull, newFull);
     return 0;
 }
 
