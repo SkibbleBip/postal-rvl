@@ -12,8 +12,6 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#include <ogc/dvd.h>
-#include <di/di.h>
 
 
 #ifndef POSTAL_SD_ROOT
@@ -121,40 +119,14 @@ bool WiiCompatGodClass::PostalSDInitFilesystem(void)
 
 
 bool WiiCompatGodClass::PostalDVDInitFilesystem(void) {
-        printf("[DEBUG] Initialising Wii disc interface...\n");
+        printf("[DEBUG] Initialising apploader-backed Wii filesystem...\n");
 
-        int ret = DI_Init();
-        if (ret < 0) {
-                printf("[ERROR] DI_Init failed: %d\n", ret);
-                return false;
-        }
-
-        printf("[DEBUG] Mounting disc...\n");
-        DI_Mount();
-
-        /* DI_Mount completes asynchronously. Wait for the drive state. */
-        int attempts = 0;
-        int status = DI_GetStatus();
-        while ((status & DVD_INIT) && attempts < 30000) {
-                usleep(500);
-                status = DI_GetStatus();
-                ++attempts;
-        }
-
-        if (!(status & DVD_READY)) {
-                printf("[ERROR] Disc did not become ready (status=%08X)\n",
-                       status);
-                return false;
-        }
-
-        printf("[DEBUG] Disc ready; loading FST...\n");
-        ret = Init_WiiFileSystemOps();
+        int ret = Init_WiiFileSystemOps();
         if (ret != 0) {
-                printf("[ERROR] Failed to initialize Wii FST filesystem: %d\n", ret);
+                printf("[ERROR] Failed to initialize apploader FST filesystem: %d\n", ret);
                 return false;
         }
 
-        printf("[DEBUG] FST devoptab registered successfully\n");
         int rc = chdir("fst:/");
         if (rc != 0) {
                 printf("[ERROR] Failed to change to FST root: %s\n",
@@ -162,7 +134,7 @@ bool WiiCompatGodClass::PostalDVDInitFilesystem(void) {
                 return false;
         }
 
-        printf("[DEBUG] Changed working directory to fst:/\n");
+        printf("[DEBUG] Apploader FST filesystem initialized; cwd is fst:/\n");
         return true;
 }
 
@@ -214,37 +186,20 @@ WiiCompatGodClass::WiiCompatGodClass(void) {
         }
         printf("[NOTICE] Successfully init the SD card file system\n");
         fflush(stdout);
-#else
-        if(PostalDVDInitFilesystem() == false){
-                m_error = 1;
-                printf("[ERROR] count not init the DVD filesystem\n");
-                fflush(stdout);
-                return;
-        }
-
-        ret = Init_WiiNand();
-        if(ret != 0){
-                m_error = 1;
-                printf("[ERROR] Failed to init the NAND");
-                fflush(stdout);
-                return;
-        }
-        printf("[NOTICE] Successfully init Wii NAND\n");
-        fflush(stdout);
-
-        ret = Init_WiiNandFileSystemOps();
-        if (ret != 0) {
-                m_error = ret;
-                printf("[ERROR] Failed to register NAND devoptab: %d\n", ret);
-                fflush(stdout);
-                return;
-        }
-        printf("[NOTICE] Registered nand:/ filesystem\n");
-        fflush(stdout);
-
-#endif // WII_SD_CARD_DEBUG
-
         ret = Init_Log();
+        if(ret != 0){
+                m_error = ret;
+                printf("[ERROR] Failed to init logger\n");
+                fflush(stdout);
+                // log that it failed to init logger (not that you can even _see_ it...)
+                return;
+        }
+        Log(LOG_TYPE::LOG_NOTICE, "Successfully init the logger");
+        // logger has init so we can start using Log()
+#else
+        ret = Init_Log();
+        // non-debug Logger cuts out all the sd-card log writing, so we can set
+        // it to the first thing to init in the chain of init's
         if(ret != 0){
                 m_error = ret;
                 Log(LOG_TYPE::LOG_ERROR, "Failed to init logger");
@@ -252,6 +207,32 @@ WiiCompatGodClass::WiiCompatGodClass(void) {
                 return;
         }
         Log(LOG_TYPE::LOG_NOTICE, "Successfully init the logger");
+
+        if(PostalDVDInitFilesystem() == false){
+                m_error = 1;
+                Log(LOG_TYPE::LOG_ERROR, "could not init the DVD filesystem");
+                return;
+        }
+
+        ret = Init_WiiNand();
+        if(ret != 0){
+                m_error = 1;
+                Log(LOG_TYPE::LOG_ERROR, "Failed to init the NAND");
+                return;
+        }
+        Log(LOG_TYPE::LOG_NOTICE, "Successfully init Wii NAND");
+
+        ret = Init_WiiNandFileSystemOps();
+        if (ret != 0) {
+                m_error = ret;
+                Log(LOG_TYPE::LOG_ERROR, "Failed to register NAND devoptab: %d", ret);
+                return;
+        }
+        Log(LOG_TYPE::LOG_NOTICE, "Registered nand:/ filesystem");
+
+#endif // WII_SD_CARD_DEBUG
+
+
 
         if( (ret = PostalSavegameInit()) != 0) {
                 Log(LOG_TYPE::LOG_ERROR, "Failed to allocate savegame properties");
