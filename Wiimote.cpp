@@ -13,8 +13,7 @@ alignas(Wiimote) static uint8_t s_WiimoteBuffer[sizeof(Wiimote)] = {0};
 int Init_Wiimote(void) {
         s_wiimote = new(s_WiimoteBuffer) Wiimote();
 
-        /// @todo do some sort of error reporting
-        return 0;
+        return Wiimote::getError();
 }
 
 
@@ -47,13 +46,12 @@ Wiimote::Wiimote(void) : error(0) {
                 return;
         }
                 Log("Successfully init GC and Wii controls");
-                /// @todo determine the order of logger vs all the other static classes
-                // otherwise logger may init after the static classes and then we dont get these messages
+
 }
 
 
 Wiimote::~Wiimote(void) {
-        // WPAD_Shutdown();
+        WPAD_Shutdown();
         /// @todo make sure this is actually uncommented out
         /// when not debugging
 

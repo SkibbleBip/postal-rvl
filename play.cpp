@@ -449,7 +449,9 @@
 // Default value for "final frame" in network mode (6.8 years at 10fps)
 #define DEFAULT_FINAL_FRAME				LONG_MAX
 
-#if WITH_STEAMWORKS
+#if defined(__WII__) && !defined(WII_SD_CARD_DEBUG)
+#define SAVEGAME_DIR						("nand:/savegame")
+#elif WITH_STEAMWORKS
 extern bool EnableSteamCloud;
 #define SAVEGAME_DIR						(EnableSteamCloud ? "steamcloud" : "savegame")
 #else
@@ -3483,8 +3485,13 @@ class CPlayInput : public CPlay
 					static char	szFile[RSP_MAX_PATH]	= "";
 
 					// If not yet used, start out in appropriate directory
-					if (szFile[0] == '\0')
+					if (szFile[0] == '\0') {
+#if defined(__WII__) && !defined(WII_SD_CARD_DEBUG)
+						strcpy(szFile, SAVEGAME_DIR);
+#else
 						strcpy(szFile, FullPathHD(SAVEGAME_DIR));
+#endif
+						}
 
 					// Display open dialog to let user choose a file
 					#if 1 //PLATFORM_UNIX

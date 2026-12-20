@@ -1,0 +1,2 @@
+This "Open-Source Apploader, ISO template" is made by bushing and taken
+from http://hackmii.com/2008/08/open-source-apploader-iso-template/

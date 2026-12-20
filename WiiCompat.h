@@ -5,10 +5,16 @@
 
 #include "WiiLogger.h"
 
+
+
+extern const char* save_data_path;
+
+
 class WiiCompatGodClass{
 private:
         int m_error = 0;
         static bool PostalSDInitFilesystem(void);
+        static bool PostalDVDInitFilesystem(void);
         static int PostalSavegameInit(void);
 
 public:

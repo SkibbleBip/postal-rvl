@@ -5,6 +5,9 @@
 BINDIR := ./bin
 SRCDIR := .
 EXEFS_SRC := exefs_src
+WBFS_DOL := build_img/sys/main.dol
+APPLOADER := build_img/sys/apploader.img
+DEBUG_DOL := build_img/files/boot.dol
 
 # APP_TITLE is the name of the app stored in the .nacp file (Optional)
 # APP_AUTHOR is the author of the app stored in the .nacp file (Optional)
@@ -55,19 +58,20 @@ LIBS := -specs=$(DEVKITPRO)/libogc/share/rvl.specs \
         -lwiikeyboard \
         -lbte \
         -lfat \
+        -ldi \
         -logc \
         -Wl,--end-group \
         -lm
 
 # CFLAGS += -march=armv8-a -mtune=cortex-a57 -mtp=soft -fPIE
 CFLAGS += -DGEKKO -D__WII__ -D__wii__ \
-          -DWII_SD_CARD_DEBUG \
-	  #-mrvl \
+	  -DDEBUG_LOGGER \
           -mcpu=750 \
-          # -meabi \
           -mhard-float \
           -O2 \
 	  -DSYS_ENDIAN_BIG=1
+	# -DWII_SD_CARD_DEBUG \
+
 CLIENTEXE := $(BINDIR)/$(OUTPUT).elf
  
  
@@ -169,7 +173,10 @@ SRCS := \
 	title.cpp \
 	WiiLogger.cpp \
 	Wiimote.cpp \
-	WiiCompat.cpp
+	WiiCompat.cpp \
+	WiiNand.cpp \
+	WiiFilesystemDriver.cpp \
+	WiiNandFilesystemDriver.cpp
 
 RSSRCS := \
 	RSPiX/Src/BLUE/unix/Bdebug.cpp \
@@ -316,15 +323,20 @@ CFLAGS += -I$(DEVKITPRO)/libogc/include/
 
 
 all: debugoff $(CLIENTEXE)
+	cp $(DOLFILE) $(WBFS_DOL)
+	cp apploader/apploader.bin $(APPLOADER)
 
 
 debug: debugon $(CLIENTEXE)
+	mkdir -p build_img
+	cp $(DOLFILE) $(DEBUG_DOL)
 
 debugon:
-	$(eval CFLAGS += -DDEBUG -D_DEBUG -DRSP_DEBUG_OUT_FILE -O0 -g)
+	$(eval CFLAGS += -DDEBUG -D_DEBUG -DRSP_DEBUG_OUT_FILE -O0 -g -DWII_SD_CARD_DEBUG)
 
 debugoff:
 	$(eval CFLAGS += -DNDEBUG -D_NDEBUG -O0)
+	$(MAKE) -C apploader
 
 $(BINDIR)/%.o: $(SRCDIR)/%.s
 	$(CC) $(CFLAGS) -DELF -x assembler-with-cpp -o $@ -c $<
@@ -426,6 +438,11 @@ clean:
 	rm -rf $(EBINDIR)
 	rm -f saktool
 	rm -f RSPiX_wrap.c RSPiX_wrap.cxx RSPiX_wrap.o _RSPiX.so RSPiX.py
+	$(MAKE) -C apploader clean
+	rm -f $(WBFS_DOL)
+	rm -f $(APPLOADER)
+	rm -f $(DEBUG_DOL)
+	
 
 	
 #---------------------------------------------------------------------------------
@@ -434,11 +451,14 @@ clean:
 
 DOLFILE := $(BINDIR)/$(OUTPUT).dol
 
-.PHONY: all debug
+.PHONY: all debug build_image
 
 all: $(DOLFILE)
 
 debug: $(DOLFILE)
+
+build_image: all
+	wit copy ./build_img PSTX01.wbfs     --id PSTX01     --name "Postal"     --region USA     --common-key 0
 
 $(DOLFILE): $(BINDIR)/$(OUTPUT).elf
 	$(DEVKITPRO)/tools/bin/elf2dol $< $@
