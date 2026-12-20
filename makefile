@@ -325,7 +325,7 @@ all: debugoff $(CLIENTEXE)
 debug: debugon $(CLIENTEXE)
 
 debugon:
-	$(eval CFLAGS += -DDEBUG -D_DEBUG -DRSP_DEBUG_OUT_FILE -O0 -g)
+	$(eval CFLAGS += -DDEBUG -D_DEBUG -DRSP_DEBUG_OUT_FILE -O0 -g -DWII_SD_CARD_DEBUG)
 
 debugoff:
 	$(eval CFLAGS += -DNDEBUG -D_NDEBUG -O0)
