@@ -320,15 +320,20 @@ CFLAGS += -I$(DEVKITPRO)/libogc/include/
 
 
 all: debugoff $(CLIENTEXE)
+	cp $(DOLFILE) build_img/sys/main.dol
+	cp apploader/apploader.bin build_img/sys/apploader.img
 
 
 debug: debugon $(CLIENTEXE)
+	mkdir -p build_img
+	cp $(DOLFILE) build_img/files/boot.dol
 
 debugon:
 	$(eval CFLAGS += -DDEBUG -D_DEBUG -DRSP_DEBUG_OUT_FILE -O0 -g -DWII_SD_CARD_DEBUG)
 
 debugoff:
 	$(eval CFLAGS += -DNDEBUG -D_NDEBUG -O0)
+	$(MAKE) -C apploader
 
 $(BINDIR)/%.o: $(SRCDIR)/%.s
 	$(CC) $(CFLAGS) -DELF -x assembler-with-cpp -o $@ -c $<
@@ -430,6 +435,7 @@ clean:
 	rm -rf $(EBINDIR)
 	rm -f saktool
 	rm -f RSPiX_wrap.c RSPiX_wrap.cxx RSPiX_wrap.o _RSPiX.so RSPiX.py
+	$(MAKE) -C apploader clean
 
 	
 #---------------------------------------------------------------------------------
