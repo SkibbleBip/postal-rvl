@@ -25,6 +25,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include "WiiLogger.h"
 
 #define FST_LOW_MEM_PTR       0x80000038u
 #define FST_LOW_MEM_SIZE      0x8000003Cu
@@ -179,7 +180,7 @@ static int parse_apploader_fst(void)
     u32 fst_address = *lowmem_ptr;
     u32 fst_size = *lowmem_size;
 
-    printf("[FST] Apploader FST pointer: 0x%08X, size: %u (0x%X)\n",
+    Log("[FST] Apploader FST pointer: 0x%08X, size: %u (0x%X)\n",
            fst_address, fst_size, fst_size);
 
     if (!fst_address || fst_size < FST_ENTRY_SIZE || fst_size > (32u * 1024u * 1024u)) {
@@ -192,7 +193,7 @@ static int parse_apploader_fst(void)
     u64 table_bytes64 = (u64)count * FST_ENTRY_SIZE;
 
     if (count < 1 || count > FST_MAX_ENTRIES || table_bytes64 > fst_size) {
-        printf("[FST] Invalid FST entry count: %u\n", count);
+        Log(LOG_TYPE::LOG_ERROR, "[FST] Invalid FST entry count: %u\n", count);
         return -1;
     }
 
@@ -205,13 +206,13 @@ static int parse_apploader_fst(void)
     u32 root_parent = read_be32(fst + 4);
     u32 root_end = read_be32(fst + 8);
     if (!(root_type_name & 0x01000000u) || root_parent != 0 || root_end != count) {
-        printf("[FST] Invalid root directory entry\n");
+        Log(LOG_TYPE::LOG_ERROR, "[FST] Invalid root directory entry");
         return -1;
     }
 
     FstEntry *entries = (FstEntry *)calloc(count, sizeof(FstEntry));
     if (!entries) {
-        printf("[FST] Could not allocate %u FST entries\n", count);
+        Log(LOG_TYPE::LOG_ERROR, "[FST] Could not allocate %u FST entries\n", count);
         return -1;
     }
 
@@ -232,7 +233,7 @@ static int parse_apploader_fst(void)
             --depth;
         if (depth == 0) {
             free(entries);
-            printf("[FST] Directory stack underflow at entry %u\n", i);
+            Log(LOG_TYPE::LOG_ERROR, "[FST] Directory stack underflow at entry %u\n", i);
             return -1;
         }
 
@@ -246,7 +247,7 @@ static int parse_apploader_fst(void)
 
         if (name_offset >= strings_size) {
             free(entries);
-            printf("[FST] Invalid name offset at entry %u\n", i);
+            Log(LOG_TYPE::LOG_ERROR, "[FST] Invalid name offset at entry %u\n", i);
             return -1;
         }
 
@@ -254,15 +255,15 @@ static int parse_apploader_fst(void)
         size_t remaining = strings_size - name_offset;
         const char *terminator = (const char *)memchr(name, '\0', remaining);
         if (!terminator || terminator == name) {
-            printf("[FST] Invalid name string at entry %u\n", i);
-            printf("[FST]   FST address:       0x%08X\n", fst_address);
-            printf("[FST]   FST size:          %u\n", fst_size);
-            printf("[FST]   Entry count:       %u\n", count);
-            printf("[FST]   Table bytes:       %u\n", table_bytes);
-            printf("[FST]   String table size: %u\n", strings_size);
-            printf("[FST]   Name offset:       0x%06X\n", name_offset);
-            printf("[FST]   Remaining bytes:   %u\n", (u32)remaining);
-            printf("[FST]   Raw entry:");
+            Log(LOG_TYPE::LOG_ERROR, "[FST] Invalid name string at entry %u\n", i);
+            Log(LOG_TYPE::LOG_ERROR, "[FST]   FST address:       0x%08X\n", fst_address);
+            Log(LOG_TYPE::LOG_ERROR, "[FST]   FST size:          %u\n", fst_size);
+            Log(LOG_TYPE::LOG_ERROR, "[FST]   Entry count:       %u\n", count);
+            Log(LOG_TYPE::LOG_ERROR, "[FST]   Table bytes:       %u\n", table_bytes);
+            Log(LOG_TYPE::LOG_ERROR, "[FST]   String table size: %u\n", strings_size);
+            Log(LOG_TYPE::LOG_ERROR, "[FST]   Name offset:       0x%06X\n", name_offset);
+            Log(LOG_TYPE::LOG_ERROR, "[FST]   Remaining bytes:   %u\n", (u32)remaining);
+            Log(LOG_TYPE::LOG_ERROR, "[FST]   Raw entry:");
 
             free(entries);
             return -1;
@@ -270,7 +271,7 @@ static int parse_apploader_fst(void)
         size_t name_length = (size_t)(terminator - name);
         if (name_length > FST_MAX_NAME) {
             free(entries);
-            printf("[FST] Name too long at entry %u\n", i);
+            Log(LOG_TYPE::LOG_ERROR, "[FST] Name too long at entry %u\n", i);
             return -1;
         }
 
@@ -286,14 +287,14 @@ static int parse_apploader_fst(void)
                                entries[parent].path, name);
         if (written < 0 || (size_t)written >= sizeof(entry->path)) {
             free(entries);
-            printf("[FST] Full path too long at entry %u\n", i);
+            Log(LOG_TYPE::LOG_ERROR, "[FST] Full path too long at entry %u", i);
             return -1;
         }
 
         if (is_directory) {
             if (field2 != parent || field3 <= i || field3 > count || depth >= 64) {
                 free(entries);
-                printf("[FST] Invalid directory bounds at entry %u\n", i);
+                Log(LOG_TYPE::LOG_ERROR, "[FST] Invalid directory bounds at entry %u", i);
                 return -1;
             }
             entry->next_index = field3;
@@ -313,7 +314,7 @@ static int parse_apploader_fst(void)
     s_entry_count = count;
     s_file_count = files;
 
-    printf("[FST] Indexed %u entries (%u files, %u directories)\n",
+    Log("[FST] Indexed %u entries (%u files, %u directories)\n",
            s_entry_count, s_file_count, s_entry_count - s_file_count);
     return 0;
 }
@@ -361,7 +362,7 @@ static ssize_t read_partition_bytes_unlocked(u64 offset, void *destination, size
                                s_di_input, sizeof(s_di_input),
                                s_dvd_stage, read_length);
         if (result != 1) {
-            printf("[FST] /dev/di read failed: IOS_Ioctl=%d offset=0x%llX len=%u\n",
+            Log(LOG_TYPE::LOG_ERROR, "[FST] /dev/di read failed: IOS_Ioctl=%d offset=0x%llX len=%u\n",
                    result, (unsigned long long)aligned_position, read_length);
             return completed ? (ssize_t)completed : -1;
         }
@@ -644,7 +645,7 @@ static const devoptab_t s_fst_devoptab = {
 
 int Init_WiiFileSystemOps(void)
 {
-    printf("[FST] Initializing filesystem from apploader memory...\n");
+    Log("[FST] Initializing filesystem from apploader memory...");
 
     if (parse_apploader_fst() != 0)
         return -1;
@@ -652,7 +653,7 @@ int Init_WiiFileSystemOps(void)
     if (!s_read_mutex) {
         s32 mutex_result = LWP_MutexInit(&s_read_mutex, false);
         if (mutex_result < 0) {
-            printf("[FST] Failed to create disc-read mutex: %d\n", mutex_result);
+            Log(LOG_TYPE::LOG_ERROR, "[FST] Failed to create disc-read mutex: %d", mutex_result);
             return -1;
         }
     }
@@ -660,22 +661,22 @@ int Init_WiiFileSystemOps(void)
     if (s_di_fd < 0) {
         s_di_fd = IOS_Open(s_di_path, 2);
         if (s_di_fd < 0) {
-            printf("[FST] IOS_Open(/dev/di) failed: %d\n", s_di_fd);
+            Log(LOG_TYPE::LOG_ERROR, "[FST] IOS_Open(/dev/di) failed: %d", s_di_fd);
             return -1;
         }
-        printf("[FST] Opened /dev/di handle %d\n", s_di_fd);
+        Log("[FST] Opened /dev/di handle %d\n", s_di_fd);
     }
 
     if (!s_device_registered) {
         int slot = AddDevice(&s_fst_devoptab);
         if (slot < 0) {
-            printf("[FST] AddDevice(fst) failed: %d\n", slot);
+            Log(LOG_TYPE::LOG_ERROR, "[FST] AddDevice(fst) failed: %d", slot);
             return -1;
         }
         s_device_registered = true;
     }
 
-    printf("[FST] Filesystem ready: fst:/ (%u entries, %u files)\n",
+    Log("[FST] Filesystem ready: fst:/ (%u entries, %u files)\n",
            s_entry_count, s_file_count);
     return 0;
 }
